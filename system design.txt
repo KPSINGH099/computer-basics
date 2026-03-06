@@ -1,0 +1,4096 @@
+system design
+**************************************
+
+Scaling--->
+
+increasing capacity
+
+eg keep increasing size of book stpstore ---vertical scaling
+
+
+open multiple store multiple place --horizontal scaling
+
+vertical scaling not infinite
+
+
+
+disk 
+
+cpu 
+
+db 
+
+all size can increase
+
+same application can be deployed in differnt region
+
+Cost ($)
+ ^
+ |                                    *
+ |                                 *
+ |                              *
+ |                           *
+ |                        *
+ |                     *
+ |                 *
+ |             *
+ |         *
+ |     *
+ |   *
+ | *
+ +--------------------------------------> Memory (GB)
+   2     4     8     16     32     64     128
+
+
+*********************************************************************
+
+
+client server architeture
+
+client --request some peice of info
+
+
+book store example
+
+app hosted on somewhere on compuuter
+
+game server
+
+
+mail server
+
+total hit count
+
+people coming from differnt geographic
+
+
+
+
+advantage of this architecture
+
+central resource 
+
+
+scalibility
+
+
+flexibility to reach---deploy at one place using internet people can acess from anywhere
+
+
+
+disadvantage
+
+single point of failure
+
+
+
+backup we can can put 
+
+eg in case of db corruption,disk overflo
+
+
+
+netwkork congujgtion--slowness with increase in user
+
+security risk---just by hacking server
+password,encryption,two factor authentication
+
+
+************************************************************************
+
+LOAD BALANCING
+
+
+
+eg website too slow
+
+
+eg huge queq on counter 
+
+
+mulitiple lane we can have
+
+
+
+eg we have multiple counter 
+
+so any new user comes it likely to go on counter having less number of people 
+
+
+this is called load balancing 
+
+
+for computer as well we like to distribute load on differnt differnt computer 
+
+
+
+load bancer has information of all server and how many client connected
+
+   New Users
+      |
+ -------------------------------
+ |             |             |
+Counter 1    Counter 2    Counter 3
+   |             |             |
+  [🙂🙂]        [🙂]          [🙂🙂🙂]
+
+
+
+
+Round robbin we can give
+
+
+
+---keep on alloting req to each 
+
+server
+
+--waited
+
+
+based on server capacity we will  allot
+
+
+
+
+let say some server is efficient
+
+
+
+then we will give more req to serrver with good effiecnt
+
+
+
+
+
+--ip hashing
+
+--north america user will get better service  once connected with north america server
+
+
+
+Advantage
+
+
+high availability--let say server goes down it will take user from faulty to working server
+
+
+disadvantage
+
+
+can get very complex
+
+let say load balancer itself goes down
+
+
+security 
+
+
+***********************************************************************
+
+Caching
+
+
+--book store some of popular book we can store on front self {{bestseller }} section 
+
+--kind of memory or small database 
+
+--usuall small in capacity 
+
+--very fast 
+
+
+
+client     server      cache     db  
+
+
+                       {{beaking news}}
+
+
+Some keyterms 
+
+
+
+
+
+caxche hit --you are able to find the resource in your cache
+
+
+
+cache hit--unable to find the resorce in cache
+
+
+
+higher the value of cache hit better the system 
+
+
+
+
+insert new element && remove element 
+
+
+
+
+Cache eviction methods 
+
+
+Random eviction
+
+randomly remove some element
+
+
+FIFO ---Firstly added will get removed
+
+
+LFU{{least frequently used}}}---element with least hit count will be removed
+
+
+LRU{{least rexently used}}--eg when was particular element accesed remove it 
+
+
+
+
+Things to be careful
+
+
+
+on db update particular element we have to update in cache as well
+
+
+so we have to maintain consitency 
+
+
+
+like for various region we can have differnt server so we have to keep it cache sync
+
+
+
+security ---sesssions and credentials should be cache with caution  
+
+
+
+
+
+**********************************************************************
+
+
+Database
+
+SQL 
+
+NoSQL
+
+
+
+
+
+
+
+
+
+
+Eg bookstore use ledger
+
+effeicient data retreival
+
+
+**********************************************************************
+
+Creating diagram 
+
+
+
+we can have one master db & slave db 
+
+secondary db works as backup 
+
+
+we can replicate data from master db 
+
+
+we can have multiple db 
+
+
+reading can be perfoorm from slave db 
+
+
+
+single db can be single point of failure 
+
+--->some info can have shared storage
+
+
+---->we can have multiple data centre as well
+
+
+--->what if data centre itself goes down 
+
+
+-->we can r4oute user to other data centre 
+
+
+--> with session information inside shared storage
+
+
+************************************************************************
+
+
+database indexing 
+
+
+example dictionary 
+
+marking categoring data
+
+
+
+idexing method---primary index--one key as identifier 
+
+eg transaction table
+
+
+secondary indexing ---use another column
+
+
+composite--indexing based on multiple column
+
+
+
+hashing ---with hash function we can store at particular location
+
+
+
+with primary index  number of write will increase 
+
+
+adding index ---more space
+
+
+cleanup index usually 
+
+***********************************************************************
+
+Forward and reverse proxy
+
+
+
+certain website blocked in organization
+
+certain vpm certain proxies are configured 
+
+
+
+client --proxy---server
+
+to gain control on what information we are sharing 
+
+
+eg there may be scenerio where book present in warehouse --customer may not allowed to go 
+
+
+ client --forward proxy--internet
+
+forward proxy 
+
+
+based on rule 
+
+we   can decline request to gaming 
+
+we can log contents 
+
+traffic control---influx of request 
+
+enryption---incoming request can be encrypted
+
+
+
+even in case of vpn --we use proxy server
+
+
+Reverse proxy --a proxy that works on befalf of server 
+
+
+client on internet  ---proxy---resorce on private network
+
+
+using this we can defined list of all other resorce so they only acess
+
+
+Ddos---
+
+
+optimization---alogn with it can be used for caching
+
+
+************************************************************************
+
+LLD
+
+
+
+History of Programming 
+
+
+Machine langauge    binary code interact with CPU 
+
+0100101    -will be directly executed by CPU
+
+issues
+
+tedious process
+
+not scalable
+
+prone to error
+
+
+2.Assemble Level langauges--{{Pnemoic used}}
+
+english laungauge 
+
+MOV A,51H
+
+move 61H To regi8ster A
+
+
+tedious process
+
+not scalable{{Hardware badla code badla}}
+
+prone to error
+
+
+
+3.Procedural Programming
+
+everything expect oops
+
+like recipe book
+
+code --->set of instructions
+
+like C
+
+4.Object oriented Programming
+
+added features 
+
+-->Real world modeling 
+
+-->data security 
+
+-->highly scalable 
+
+
+EG UBER ,OLA ,ZOMATO
+
+
+objects interact ins real world 
+
+
+Object -->Characterstics
+
+----->behaviour 
+
+CAR--->
+
+characters
+
+Brand
+
+Model 
+
+wheels
+
+
+Behaviour
+
+Aceelarate()
+
+Start()
+
+Stop()
+
+Gearshit()
+
+Break()
+
+
+Class Car {};
+
+
+blueprint to create car 
+
+
+
+Let use Assembly 
+
+
+Car 
+brand
+model
+isEngineOn
+
+Start()
+stop()
+gearshift()
+
+
+
+
+string brand
+string model
+bool isEngineOn
+
+
+Start()
+stop()
+gearshift()
+
+
+Owner owns the car 
+
+
+Owner
+string Name
+
+Drive()
+
+
+void drive(brand ,model)
+{
+Start();
+gearshift();
+accelerate();
+
+}
+
+
+Let say we want to create car2
+
+
+Using oops
+
+
+class car {
+string brand
+string model
+bool isEngineOn
+
+
+Start()
+stop()
+gearshift()
+}
+
+
+class Owner {
+string Name
+
+car car;
+
+void drive(){}
+
+}
+
+
+
+
+
+Idealogy ----real world has object so in programming use object 
+
+
+***********************************************************************
+
+
+What is UML Diagrams | Class & Sequence Diagrams with Real Examples
+
+
+Let us we have idea to make app
+
+
+idea we want to share 
+
+
+1). we can write para
+
+2). Diagram 
+
+
+
+UML ---
+
+1.Structural
+
+{{it tells structure of app {{static diagram}}
+
+class diagram
+
+2. Behavioural
+
+Dynamic 
+
+Sequence Diagram
+both are 7 , 7 =14 
+
+
+************************************************************************
+
+Class Diagram 
+
+
+
+kon kon si classes hogi app me aur ek dusre se kaise interact hogi 
+
+
+Eg .
+
+
+
+Class: Car
+---------------------
+Attributes:
+- String brand
+- String model
+- int engineL
+
+---------------------
+Methods:
+- void startEngine()
+- void stop()
+- void accelerate()
+- void brake()
+
+
+
++---------------------+
+|       Car           |
++---------------------+
+| - brand : String    |
+| - model : String    |
+| - engineL : int     |
++---------------------+
+| + startEngine():vopid    |
+| + stop():void          |
+| + accelerate():void      |
+| + brake():void         |
++---------------------+
+
+
+
+
+
+
+
+Abstract class---has virtual function --reprenseted by <<abstract class>>
+
+
+Virtual function may be defined in child class 
+
+
+Access Modifier Comparison (UML)
+--------------------------------------------
+
+| Access Mod. | Within Class | From Child Class | Outside Class | UML Symbol |
+|-------------|--------------|------------------|----------------|------------|
+| Public      |     ✓        |        ✓         |       ✓        |     (+)    |
+| Protected   |     ✓        |        ✓         |       ✗        |     (#)    |
+| Private     |     ✓        |        ✗         |       ✗        |     (-)    |
+
+
+
+
+Associations---
+
+
+2 classes are connected 
+
+
+either by inherting 
+
+
+
+
+Class Association --->inheritance 
+
+Object Association--->simple 
+
+Aggregation --->
+
+composition---->
+
+
+all three called commonoly composition 
+
+
+
+inheritance 
+Class A{
+
+method1();
+} 
+
+
+
+class B:public A{
+
+method2()
+}
+
+
+
+main(){
+
+B *b =new B();
+
+}
+
+
+
+inheritance is relationship 
+
+
+
+
+Ex:
+
+
+Animal 
+
+
+COW
+
+TIGER 
+
+HUMAN 
+
+
+
+Cow is a Animal;
+
+
+is a ---is a relationship = inheritance
+
+
+inheritance Shown by -----> in UML Diagram 
+
+
+Composition===
+
+has a relationship 
+
+
+
+Simple Association 
+
+Arjun        House 
+
+
+   lives in a
+
+
+
+
+Relationship	Symbol in UML	Meaning
+Inheritance	▲ (hollow triangle)	"is-a" relationship
+Association	─── (solid line)	"has-a" or "uses" relationship
+
+
+
+
+Aggregation 
+
+
+Room 
+
+
+sofa 
+
+
+
+bed  
+
+
+
+chair 
+
+
+
+all three inside in room 
+
+
+Main object works as Aggregator{{Container}} --->
+
+
+
+
+
+Reprenseted by 
+----<>
+
+
+
+a part of relation 
+
+
+3. Composition
+
+
+Strongest for of relation 
+
+
+
+Ex 
+
+
+Chair 
+
+
+Arms
+
+Seat
+
+
+Wheels
+
+
+indepedently these can not exists this is also has -a relationship 
+
+
+repsented as solid diamond ----<<>>  
+
+
+
+Class A{
+
+method1();
+}
+
+
+Class B{
+
+A*a;
+
+B(){
+a=new A()
+}
+
+method2()
+}
+
+
+public static void main(String[] args) {
+    B b = new B();
+    b.method2();
+    b.a.method1();
+}
+
+
+
+
+************************************************************************
+
+
+Sequence Diagram
+
+
+it tells interaction between two objects 
+
+
+[A]  ---object is repsented like this 
+
+2- lifeline ---object , entity kb kb exist krega humare poore application me 
+
+objects lifeline is denoted by vertical | 
+
+
+
+      A         B         
+
+                          C
+      |         |         .
+      |         |         
+      |         
+      +---------+---------+
+               Base
+
+
+
+3 	Activation bar ---kb tak object active ragea
+
+
+4 Messages
+
+
+Asynchronous
+
+
+Synchronous message 
+
+
+Note 2 object tab tak hi message bhej payenge jab tak wo active h
+
+
+to denote simple message we use <<message>>
+
+
+
+asynchronous
+
+
+
+open arrow 
+
+<<message>>
+--------->
+
+
+it should be within activation bar 
+
+
+
+
+Create Message 
+
+while object creation which message is used called create message 
+Create Message                                    Destroy Message
+--------------                                    ---------------
+
+A                                                 A
+|                                                 |                                    B
+|                                                 |
+|  <<create>> ------------------> B               |  <<destroy>> ------------------>
+|                                                 |
+|                                                 
+
+
+destroy Message 
+
+
+
+
+
+Lost Message
+
+did nt reach to next object
+
+
+Found MSG
+
+
+source is unkown
+
+Lost Message                                      Found Msg
+------------                                      ---------
+
+A         B                                       A
+|         |                                       |
+|         |                                       |
+|  <<lost>> --------->  (bullet)                  (circle) <<F>> -------->
+|         |                                       |
+|         |                                       |
+
+
+***********************************************************************
+
+
+How to draw
+
+
+************************************************************************
+Solid priciples 
+
+Problems 
+
+Maintainbility ---->new feature should be easily maintainable 
+
+readibility---->
+
+
+bugs-->debugging
+
+
+Robert C Martin
+
+
+
+SOLID
+
+
+S--->Single Responsibility principle 
+
+
+(SRP)
+
+O---->Open close principle(OCP)
+
+L---->Liskov Substitution Principle (LSP)
+
+
+I--->Interface segregation princple(ISP)
+
+
+D	---->
+
+
+
+S--->Single Responsibility Principle 
+
+
+A class should have only one reason
+
+A class should do only one thing 
+
+
+
+
+
+Eg T v remote has button to handle tv 
+
+
+ac fan sab tv remote se nhi chalta
+
+
+
+Eg UML 
+
+Product---class           <1...-------------(has a)          Shopping Cart 
+
+
+price ;                                                      calculateprice();
+
+
+name;                                                         printinvoice();
+
+                                                                savetoDB();
+
+
+
+
+
+Shopping cart has multiple responsibilty like calculateprice , printinvoice,savetodb 
+
+kisi bhi method ka logic change krna ho to is class me change krna hoga
+
+
+
+Use Composition
+
+
+break Shopping cart into multiple classes
+
+
+
+
+                                       has a
+
+Shopping Cart                     <-----------CartInvoicePrinter 
+                                             shoppingcart sc;----->refernce to shopping cart class                         
+
+Calculatetotalprice();              printinvoice();                                 
+
+
+
+|
+|
+|
+|has a
+
+
+ Cartdbstorage
+
+  Shoppingcart sc;
+
+ savetodb();
+
+
+
+
+SRP Violated code
+
+
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+// Product class representing any item of any ECommerce.
+class Product {
+public:
+    string name;
+    double price;
+
+    Product(string name, double price) {
+        this->name = name;
+        this->price = price;
+    }
+};
+
+// Violating SRP: ShoppingCart is handling multiple responsibilities
+
+
+// Violating SRP: ShoppingCart is handling multiple responsibilities
+class ShoppingCart {
+private:
+    vector<Product*> products;
+
+public:
+    void addProduct(Product* p) {
+        products.push_back(p);
+    }
+
+    const vector<Product*>& getProducts() {
+        return products;
+    }
+
+    // 1. Calculates total price in cart.
+    double calculateTotal() {
+        double total = 0;
+        for (auto p : products) {
+            total += p->price;
+        }
+        return total;
+    }
+};
+
+
+
+int main() {
+    ShoppingCart* cart = new ShoppingCart();
+
+    cart->addProduct(new Product("Laptop", 1500));
+    cart->addProduct(new Product("Mouse", 50));
+
+    cart->printInvoice();
+    cart->saveToDatabase();
+
+    return 0;
+}
+
+
+
+************************************************************************
+
+SRP Followed
+
+
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+// Product class representing any item in eCommerce.
+class Product {
+public:
+    string name;
+    double price;
+
+    Product(string name, double price) {
+        this->name = name;
+        this->price = price;
+    }
+};
+
+
+// ShoppingCart: Only responsible for Cart related business logic.
+class ShoppingCart {
+private:
+    vector<Product*> products;
+
+public:
+    void addProduct(Product* p) {
+        products.push_back(p);
+    }
+
+    const vector<Product*>& getProducts() {
+        return products;
+    }
+
+    double calculateTotal() {
+        double total = 0;
+        for (auto p : products) {
+            total += p->price;
+        }
+        return total;
+    }
+};
+
+
+// ShoppingCartPrinter: Only responsible for printing invoices
+class ShoppingCartPrinter {
+private:
+    ShoppingCart* cart;
+
+public:
+    ShoppingCartPrinter(ShoppingCart* cart) {
+        this->cart = cart;
+    }
+
+    void printInvoice() {
+        cout << "Shopping Cart Invoice:\n";
+        for (auto p : cart->getProducts()) {
+            cout << p->name << " - $" << p->price << endl;
+        }
+        cout << "Total: $" << cart->calculateTotal() << endl;
+    }
+};
+
+
+// ShoppingCartStorage: Only responsible for saving cart to DB
+class ShoppingCartStorage {
+private:
+    ShoppingCart* cart;
+
+public:
+    ShoppingCartStorage(ShoppingCart* cart) {
+        this->cart = cart;
+    }
+
+    void saveToDatabase() {
+        cout << "Saving shopping cart to database..." << endl;
+    }
+};
+
+
+int main() {
+    ShoppingCart* cart = new ShoppingCart();
+
+    cart->addProduct(new Product("Laptop", 1500));
+    cart->addProduct(new Product("Mouse", 50));
+
+    ShoppingCartPrinter* printer = new ShoppingCartPrinter(cart);
+    printer->printInvoice();
+
+    ShoppingCartStorage* db = new ShoppingCartStorage(cart);
+    db->saveToDatabase();
+
+    return 0;
+}
+
+
+
+
+
+
+
+any number of method ---->sare method ka responsibility ek hi hona chahiye 
+
+
+its not like ek hi method
+
+
+
+************************************************************************
+O : Open -close principle
+
+
+A class should be open for extension
+
+but close for modification
+
+
+
+
+
+Product        1:many              Cart                                        Invoiceprinter
+
+
+name    <----------               calculateprice();                               printinvoice();
+
+price 
+
+
+
+DBStorage
+
+savetodb();
+
+
+
+--->requirement save to mongodb();
+
+---> savetifile();
+
+
+
+we wont add these methods directly inside DBstorage
+
+
+DBpersitance---is abstract class
+
+
+Cart
+
+
+
+|
+|    has a relation
+
+
+<<abstract>>
+DBpersitance;
+
+save();
+
+
+|---inherit
+
+|
+
+SavetoSQLDB                     SavetomongoDB       
+save();                               save();
+Savetofile
+save();
+
+
+
+
+
+
+
+
+sabka classes ka save alag h here method overriding is used
+
+
+
+Interface--->contract between class and client
+
+
+
+client     interface     class
+
+
+
+
+interface(abstract)--->
+
+
+sare methods ko virtual bna do
+
+
+[A]--->abstract class
+
+
+
+
+a1 a2 a3 are concrete class which inherits A.
+
+
+
+if A has method m1 to wo sbme hoga 
+
+
+
+A a=new a1();
+
+Code *********************
+
+
+OCP Violated
+
+
+
+#include <iostream>
+using namespace std;
+
+// Assume ShoppingCart is already defined
+class ShoppingCart {
+    // Placeholder for cart logic
+};
+
+class ShoppingCartStorage {
+private:
+    ShoppingCart* cart;
+
+public:
+    ShoppingCartStorage(ShoppingCart* cart) {
+        this->cart = cart;
+    }
+
+    void saveToSQLDatabase() {
+        cout << "Saving shopping cart to SQL DB..." << endl;
+    }
+
+    void saveToMongoDatabase() {
+        cout << "Saving shopping cart to Mongo DB..." << endl;
+    }
+
+    void saveToFile() {
+        cout << "Saving shopping cart to File..." << endl;
+    }
+};
+
+
+
+
+
+int main() {
+    ShoppingCart* cart = new ShoppingCart();
+
+    cart->addProduct(new Product("Laptop", 1500));
+    cart->addProduct(new Product("Mouse", 50));
+
+    ShoppingCartPrinter* printer = new ShoppingCartPrinter(cart);
+    printer->printInvoice();
+
+    ShoppingCartStorage* db = new ShoppingCartStorage(cart);
+    db->saveToSQLDatabase();
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+OCP Followed
+
+
+#include <iostream>
+using namespace std;
+
+class ShoppingCart {
+    // Assume ShoppingCart is defined elsewhere
+};
+
+class Persistence {
+public:
+    virtual void save(ShoppingCart* cart) = 0; // Pure virtual function
+    virtual ~Persistence() {} // Virtual destructor
+};
+
+
+
+class SQLPersistence : public Persistence {
+public:
+    void save(ShoppingCart* cart) override {
+        cout << "Saving shopping cart to SQL DB..." << endl;
+    }
+};
+
+
+
+class MongoPersistence : public Persistence {
+public:
+    void save(ShoppingCart* cart) override {
+        cout << "Saving shopping cart to MongoDB..." << endl;
+    }
+};
+
+
+class FilePersistence : public Persistence {
+public:
+    void save(ShoppingCart* cart) override {
+        cout << "Saving shopping cart to a file..." << endl;
+    }
+};
+
+
+int main() {
+    ShoppingCart* cart = new ShoppingCart();
+
+    Persistence* storage = new SQLPersistence();
+    storage->save(cart);
+
+    delete storage;
+    delete cart;
+
+    return 0;
+}
+
+
+
+
+************************************************************************L---->Liskov Subtitution Principle
+
+
+subclasses should be sustituted for their base classes
+
+
+
+[A]  Base class 
+^
+|
+
+[B]  sub class
+
+
+
+if there is any client (interface)
+
+
+to agar client A ko expect kr rha h 
+
+
+to hum wha B ko bhi pass kr ske
+
+
+
+A
+m1
+m2
+m3
+
+
+
+
+
+[B]
+
+m4 m5
+
+
+
+
+
+
+randommethod(A *a)
+
+ 
+a->m1()}
+
+
+
+A *a =new B();
+
+
+a->m1()
+
+
+
+
+
+
+
+
+
+
+
+
+Let us take example
+
+
+Client()      ------1 to many----------->                        <<abstract>>
+Vector <> account                                                  Account
+
+
+                                                                    deposit();
+                                                                  withdraw();
+
+
+
+^               
+^          
+^ is a relationship{{inheritance}}
+|
+|
+                        ^
+                        |
+                       |
+
+
+
+
+
+SavingAccount    CurrentAccount 
+
+
+
+
+
+Let say client want to open 
+
+
+
+FixedDepositAccount
+deposit();
+withdraw(){
+
+throw exception
+
+}
+
+
+
+
+now we can not call withdraw
+
+
+Let say client calls withdraw on Fixeddepositaccount
+
+
+
+
+
+here liskov will break
+
+since client does not know about exception code will break
+
+
+Option1--->
+
+we can make change in client code
+
+
+if(acc-->fixed)
+
+deposit();
+
+else
+
+deposit()
+
+withdraw();
+
+
+
+
+
+we can not make change since it will  break open close principle
+
+
+	Logically 
+
+FixeddepositACccount 
+
+
+
+should not 
+
+
+be child of 
+
+
+
+Account
+
+
+
+<<abstract>>
+NonwithdrawalAccount
+
+deposit();
+
+  
+    ^
+
+    |
+    |
+
+<<abstract>>
+withdrawalAccount
+
+withdraw();
+
+
+
+
+
+
+now currentaccount--->extens withdrawal account
+
+
+savingaccount--->extends withdrawal account
+
+
+fixeddepositaccount--->extends non withdrawal account
+
+
+
+
+Client                                                       
+
+nonwithdrawable Account()
+
+withdrawableaccount()
+
+
+
+Liscov break
+
+
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+// Base class
+class Account {
+public:
+    virtual void deposit(double amount) = 0;
+    virtual void withdraw(double amount) = 0;
+};
+
+
+
+
+class SavingAccount : public Account {
+private:
+    double balance;
+
+public:
+    SavingAccount() {
+        balance = 0;
+    }
+
+    void deposit(double amount) override {
+        balance += amount;
+        cout << "Deposited: " << amount << " in Savings Account. New Balance: " << balance << endl;
+    }
+
+    void withdraw(double amount) override {
+        if (balance >= amount) {
+            balance -= amount;
+            cout << "Withdrawn: " << amount << " from Savings Account. New Balance: " << balance << endl;
+        } else {
+            cout << "Insufficient funds in Savings Account!\n";
+        }
+    }
+};
+
+
+
+class FixedTermAccount : public Account {
+private:
+    double balance;
+
+public:
+    FixedTermAccount() {
+        balance = 0;
+    }
+
+    void deposit(double amount) override {
+        balance += amount;
+        cout << "Deposited: " << amount << " in Fixed Term Account. New Balance: " << balance << endl;
+    }
+
+    void withdraw(double amount) override {
+        throw logic_error("Withdrawal not allowed in Fixed Term Account!");
+    }
+};
+
+
+
+class BankClient {
+private:
+    vector<Account*> accounts;
+
+public:
+    BankClient(vector<Account*> accounts) {
+        this->accounts = accounts;
+    }
+
+    void processTransactions() {
+        for (Account* acc : accounts) {
+            acc->deposit(1000);  // All accounts allow deposits
+
+            // Assuming all accounts support withdrawal (LSP Violation)
+            try {
+                acc->withdraw(500);
+            } catch (const logic_error& e) {
+                cout << "Exception: " << e.what() << endl;
+            }
+        }
+    }
+};
+
+
+
+int main() {
+    vector<Account*> accounts;
+    accounts.push_back(new SavingAccount());
+    accounts.push_back(new CurrentAccount());
+    accounts.push_back(new FixedTermAccount());
+
+    BankClient* client = new BankClient(accounts);
+    client->processTransactions(); // Throws exception when withdrawing from FixedTermAccount
+
+    return 0;
+}
+
+
+
+
+***********************************************************************
+
+
+Liskov followed
+
+
+
+class DepositOnlyAccount {
+public:
+    virtual void deposit(double amount) = 0;
+    virtual ~DepositOnlyAccount() {}
+};
+
+
+class WithdrawableAccount : public DepositOnlyAccount {
+public:
+    virtual void withdraw(double amount) = 0;
+};
+
+
+class SavingAccount : public WithdrawableAccount {
+private:
+    double balance;
+
+public:
+    SavingAccount() {
+        balance = 0;
+    }
+
+    void deposit(double amount) override {
+        balance += amount;
+        cout << "Deposited: " << amount << " in Savings Account. New Balance: " << balance << endl;
+    }
+
+    void withdraw(double amount) override {
+        if (balance >= amount) {
+            balance -= amount;
+            cout << "Withdrawn: " << amount << " from Savings Account. New Balance: " << balance << endl;
+        } else {
+            cout << "Insufficient funds in Savings Account!\n";
+        }
+    }
+};
+
+
+class CurrentAccount : public WithdrawableAccount {
+private:
+    double balance;
+
+public:
+    CurrentAccount() {
+        balance = 0;
+    }
+
+    void deposit(double amount) override {
+        balance += amount;
+        cout << "Deposited: " << amount << " in Current Account. New Balance: " << balance << endl;
+    }
+
+    void withdraw(double amount) override {
+        balance -= amount;
+        cout << "Withdrawn: " << amount << " from Current Account. New Balance: " << balance << endl;
+    }
+};
+
+
+class FixedTermAccount : public DepositOnlyAccount {
+private:
+    double balance;
+
+public:
+    FixedTermAccount() {
+        balance = 0;
+    }
+
+    void deposit(double amount) override {
+        balance += amount;
+        cout << "Deposited: " << amount << " in Fixed Term Account. New Balance: " << balance << endl;
+    }
+};
+
+
+class BankClient {
+private:
+    vector<DepositOnlyAccount*> depositAccounts;
+    vector<WithdrawableAccount*> withdrawableAccounts;
+
+public:
+    BankClient(const vector<DepositOnlyAccount*>& deposits,
+               const vector<WithdrawableAccount*>& withdraws) {
+        depositAccounts = deposits;
+        withdrawableAccounts = withdraws;
+    }
+
+    void processDeposits() {
+        for (auto acc : depositAccounts) {
+            acc->deposit(1000);
+        }
+    }
+
+    void processWithdrawals() {
+        for (auto acc : withdrawableAccounts) {
+            acc->withdraw(500);
+        }
+    }
+};
+
+
+int main() {
+    vector<DepositOnlyAccount*> deposits;
+    vector<WithdrawableAccount*> withdraws;
+
+    deposits.push_back(new SavingAccount());
+    deposits.push_back(new CurrentAccount());
+    deposits.push_back(new FixedTermAccount());
+
+    withdraws.push_back(new SavingAccount());
+    withdraws.push_back(new CurrentAccount());
+
+    BankClient* client = new BankClient(deposits, withdraws);
+    client->processDeposits();
+    client->processWithdrawals();
+
+    return 0;
+}
+
+
+
+************************************************************************
+
+ho skta h 
+
+child class 
+
+galat way me inherit kre 
+
+
+
+child class should behave like like parent class
+
+
+
+
+---->Signature rule
+
+method name argument return type 
+
+
+
+broad --->parent class ((ancestor))
+
+narrow child cllasss
+
+
+
+
+class parent(){
+
+void solve(string s){}
+
+}
+
+
+class child public parent(){
+
+void solve(string s){}
+
+}
+
+
+
+
+Method signaure should no be change for method oveeriding 
+
+
+
+e.g solve should take string or its broader class
+
+
+this is imposed by langauge itself 
+
+
+
+
+2nd --Return type rule
+
+
+
+Animal
+
+^
+|    is-a
+|
+
+
+Dog
+
+
+
+
+
+
+
+Prent
+
+
+
+Child
+
+
+
+
+
+Class Parent {
+Animal  random(){
+  
+}
+
+}
+
+
+
+class child:public parent{
+
+DOg random(){
+}
+}
+
+
+
+
+We can return same or narrower class
+
+
+
+'if child we are returning then its called covariance
+
+
+
+
+
+
+3     Exception Rule
+
+
+
+
+
+[Parent]     m1()
+
+
+[Child]    m1()
+
+
+
+if m1 throws runtime--error
+
+child class can throw runtime--error 
+
+or its narrower class exception
+
+
+can not throw completely differnt class error 
+
+
+
+
+
+excpetion --logic-error  ---out of range
+          rubtime-error
+
+
+
+
+Why ?
+
+
+Client{
+
+try{
+p-->m1()
+}
+
+catch{ runtime error & e}
+
+}
+
+or complete
+
+
+
+
+
+#include <iostream>
+#include <stdexcept>
+
+using namespace std;
+
+// Exception Rule:
+// A subclass should throw fewer or narrower exceptions
+// (but not additional or broader exceptions) than the parent.
+// C++ does not enforce this. Hence no compilation error.
+
+/*
+    ├── std::logic_error          <── For logical errors detected before runtime
+    │   ├── std::invalid_argument <── Invalid function argument
+    │   ├── std::domain_error     <── Function argument domain error
+    │   ├── std::length_error     <── Exceeding valid length limits
+    │   └── std::out_of_range     <── Array or container index out of bounds
+
+    ├── std::runtime_error        <── For errors that occur at runtime
+        ├── std::range_error     <── Numeric result out of range
+        ├── std::overflow_error  <── Arithmetic overflow
+        └── std::underflow_error <── Arithmetic underflow
+*/
+
+class Parent {
+public:
+    virtual void getValue() noexcept(false) { // Parent throws logic_error
+        throw logic_error("Parent error");
+    }
+};
+
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+
+class Parent {
+public:
+    virtual void getValue() noexcept(false) {
+        throw logic_error("Parent error");
+    }
+};
+
+class Child : public Parent {
+public:
+    void getValue() noexcept(false) override {
+        throw out_of_range("Child error");
+    }
+};
+
+class Client {
+private:
+    Parent* p;
+
+public:
+    Client(Parent* p) {
+        this->p = p;
+    }
+
+    void takeValue() {
+        try {
+            p->getValue();
+        } catch (const logic_error& e) {
+            cout << "Logic error exception occurred: " << e.what() << endl;
+        }
+    }
+};
+
+int main() {
+    Parent* parent = new Child(); // Polymorphic substitution
+    Client* client = new Client(parent);
+    client->takeValue();
+
+    return 0;
+}
+
+
+
+
+
+
+
+***************************************
+
+Property Rule
+
+
+
+---> class invariant
+
+
+----->history constraint
+
+
+invariant---
+
+Rule --->should be true for class
+
+
+
+
+[Parent]
+
+
+invariant r1
+
+
+
+
+
+Account
+
+
+balance;      balance >=0    invariant
+
+
+
+
+
+CheatAccount
+
+
+balance=-1
+
+
+
+
+
+
+
+Code 
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+
+// Class Invariant:
+// Balance cannot be negative — must be enforced by all subclasses.
+
+class BankAccount {
+protected:
+    double balance;
+
+public:
+    BankAccount(double b) {
+        if (b < 0) throw invalid_argument("Balance can't be negative");
+        balance = b;
+    }
+
+    virtual void withdraw(double amount) {
+        if (balance - amount < 0) throw runtime_error("Insufficient funds");
+        balance -= amount;
+        cout << "Amount withdrawn. Remaining balance is " << balance << endl;
+    }
+};
+
+// ❌ Violates invariant: allows negative balance
+class CheatAccount : public BankAccount {
+public:
+    CheatAccount(double b) : BankAccount(b) {}
+
+    void withdraw(double amount) override {
+        balance -= amount; // LSP break! Negative balance allowed
+        cout << "Amount withdrawn. Remaining balance is " << balance << endl;
+    }
+};
+
+int main() {
+    BankAccount* bankAccount = new CheatAccount(100);
+    bankAccount->withdraw(150); // Violates invariant — balance becomes negative
+
+    return 0;
+}
+
+
+
+
+History Constraint
+
+
+
+History constraint should not be change
+
+
+Account 
+
+
+balance
+
+withdraw        withdrawal should always be used
+
+
+^
+|
+
+FixedDepositAccount
+
+withdrwla(){
+
+throw exception
+}
+
+
+
+
+
+
+
+
+
+
+Immutable class   --Final
+
+
+
+
+which can not be changed   
+
+
+
+Immutable method    --->Final
+
+
+
+
+
+
+
+
+Method Rule
+
+
+Precondtion
+
+
+
+contion which should be followed before running method
+
+
+P    m1
+
+
+C    m1
+
+
+
+precondtion can be weaken not streghten
+
+
+
+Parent m1()
+
+
+Child    m1()
+
+
+void m1 (int num){
+
+if(num >0 || num <5){
+}
+
+}
+
+
+Child
+
+void m1 (int num){
+
+if(num >0 || num <10){
+}
+
+}
+
+Code 
+
+
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+
+// Precondition Rule:
+// A subclass can weaken the precondition but cannot strengthen it.
+
+class User {
+public:
+    // Precondition: Password must be at least 8 characters long
+    virtual void setPassword(string password) {
+        if (password.length() < 8) {
+            throw invalid_argument("Password must be at least 8 characters long!");
+        }
+        cout << "Password set successfully" << endl;
+    }
+};
+
+class AdminUser : public User {
+public:
+    // Precondition: Password must be at least 6 characters (weaker than base class)
+    void setPassword(string password) override {
+        if (password.length() < 6) {
+            throw invalid_argument("Password must be at least 6 characters long!");
+        }
+        cout << "Password set successfully" << endl;
+    }
+};
+
+
+int main() {
+    User* user = new AdminUser();
+    user->setPassword("Admin1");  // Works fine: AdminUser allows shorter passwords
+    return 0;
+}
+
+
+
+Post condition 
+
+
+after running method
+
+constraint allowe not weak
+
+
+
+
+
+
+
+
+Eg.
+
+
+
+
+
+Car 
+
+Break();       // after break car should slow down 
+
+
+
+
+
+break(){
+
+speed -20;
+}
+
+
+
+
+
+
+ElectricCar
+break();      //spped decrease      charging increase
+
+
+
+Code 
+
+#include <iostream>
+using namespace std;
+
+// Base class
+class Car {
+protected:
+    int speed;
+
+public:
+    Car() {
+        speed = 0;
+    }
+
+    void accelerate() {
+        cout << "Accelerating" << endl;
+        speed += 20;
+    }
+
+    // Postcondition: Speed must reduce after brake
+    virtual void brake() {
+        cout << "Applying brakes" << endl;
+        speed -= 20;
+    }
+};
+
+// ✅ Subclass strengthens postcondition — does not violate LSP
+class HybridCar : public Car {
+private:
+    int charge;
+
+public:
+    HybridCar() : Car() {
+        charge = 0;
+    }
+
+    // Postcondition: Speed must reduce after brake
+    // Postcondition: Charge must increase
+    void brake() override {
+        cout << "Applying brakes" << endl;
+        speed -= 20;
+        charge += 10;
+    }
+};
+
+int main() {
+    Car* car = new HybridCar();
+    car->accelerate();
+    car->brake(); // Works fine — LSP respected
+
+    return 0;
+}
+
+
+***********************************************************************
+
+
+
+
+
+Interface segregation priciple
+
+
+--->Many client specific interface are better then one general purpose interface
+
+
+
+---> Client should not be forced to implement method they dont need 
+
+
+<<abstract class>>
+Shape
+area();
+volume();      every shape do not have volume here should not add volume  
+
+
+square       Rectangle      cube
+area()       area()         area()
+                            volume()  now need to make volume for every 3D figure
+
+
+
+
+
+
+how to correct it
+
+
+
+<<abstract class>>         <<abstract class>>
+2D Shape                      3D Shape 
+                               area();
+area();
+^                           volume();
+|                             |
+|
+
+
+square       Rectangle      cube
+area()       area()         area()
+                            Volume()
+
+
+
+
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+
+// ❌ Violates ISP: Single interface forces all shapes to implement volume()
+class Shape {
+public:
+    virtual double area() = 0;
+    virtual double volume() = 0; // Not applicable to 2D shapes
+};
+
+// Square is a 2D shape but must implement volume()
+class Square : public Shape {
+private:
+    double side;
+
+public:
+    Square(double s) : side(s) {}
+
+    double area() override {
+        return side * side;
+    }
+
+    double volume() override {
+        throw logic_error("Volume not applicable for Square");
+    }
+};
+
+// Rectangle is also a 2D shape but must implement volume()
+class Rectangle : public Shape {
+private:
+    double length, width;
+
+public:
+    Rectangle(double l, double w) : length(l), width(w) {}
+
+    double area() override {
+        return length * width;
+    }
+
+    double volume() override {
+        throw logic_error("Volume not applicable for Rectangle");
+    }
+};
+
+// ✅ Cube is a 3D shape — volume is valid
+class Cube : public Shape {
+private:
+    double side;
+
+public:
+    Cube(double s) : side(s) {}
+
+    double area() override {
+        return 6 * side * side;
+    }
+
+    double volume() override {
+        return side * side * side;
+    }
+};
+
+int main() {
+    Shape* square = new Square(5);
+    Shape* rectangle = new Rectangle(4, 6);
+    Shape* cube = new Cube(3);
+
+    cout << "Square Area: " << square->area() << endl;
+    cout << "Rectangle Area: " << rectangle->area() << endl;
+    cout << "Cube Area: " << cube->area() << endl;
+    cout << "Cube Volume: " << cube->volume() << endl;
+
+    return 0;
+}
+
+
+
+ISP Followed 
+
+
+#include <iostream>
+using namespace std;
+
+// ✅ ISP Followed: Separate interfaces for 2D and 3D shapes
+
+// Interface for 2D shapes
+class TwoDimensionalShape {
+public:
+    virtual double area() = 0;
+    virtual ~TwoDimensionalShape() {}
+};
+
+// Interface for 3D shapes
+class ThreeDimensionalShape {
+public:
+    virtual double area() = 0;
+    virtual double volume() = 0;
+    virtual ~ThreeDimensionalShape() {}
+};
+
+// Square implements only the 2D interface
+class Square : public TwoDimensionalShape {
+private:
+    double side;
+
+public:
+    Square(double s) : side(s) {}
+
+    double area() override {
+        return side * side;
+    }
+};
+
+// Rectangle implements only the 2D interface
+class Rectangle : public TwoDimensionalShape {
+private:
+    double length, width;
+
+public:
+    Rectangle(double l, double w) : length(l), width(w) {}
+
+    double area() override {
+        return length * width;
+    }
+};
+
+// Cube implements the 3D interface
+class Cube : public ThreeDimensionalShape {
+private:
+    double side;
+
+public:
+    Cube(double s) : side(s) {}
+
+    double area() override {
+        return 6 * side * side;
+    }
+
+    double volume() override {
+        return side * side * side;
+    }
+};
+
+int main() {
+    TwoDimensionalShape* square = new Square(5);
+    TwoDimensionalShape* rectangle = new Rectangle(4, 6);
+    ThreeDimensionalShape* cube = new Cube(3);
+
+    cout << "Square Area: " << square->area() << endl;
+    cout << "Rectangle Area: " << rectangle->area() << endl;
+    cout << "Cube Area: " << cube->area() << endl;
+    cout << "Cube Volume: " << cube->volume() << endl;
+
+    return 0;
+}
+
+
+
+
+
+************************************************************************
+
+Dependency inversion principle
+
+
+
+High leve module should not depend on low level module but rather both should depend on abstraction
+
+
+
+
+
+
+Application -----> database
+
+higoh level module    SQL MONGO (LL MODULE   //SYSTEM SE INTERACT))
+
+
+
+
+Application         Mongodb---mongo
+SQLDB sd();
+Mongodb md;
+                     Sqldb---SQL
+
+
+
+
+
+************************************************************************
+
+
+BUILD GOOGLE DOCS 
+
+
+
+Document editor
+
+
+--->frontend view 
+
+TEXT1
+
+TEXT2
+
+<<img>>
+
+
+
+
+it should be scalable like video,table,font,newline
+
+
+
+2 approches are here
+
+Top Down--->top most object will be created
+
+
+Bottom up--->small object first their dependecy then create big object
+
+
+UML
+
+_______________________
+Document Editor
+_______________________
+vector<string> elements;
+________________________
+addText(string text);
+addImage(string path);
+renderdocument();
+savetofile();
+_________________________
+
+
+
+
+
+either we can create 2 list 
+one for text and another for image
+
+but here problem willl come let suppose .user ading text then image then text if order not well defined will create issue;
+
+
+
+
+
+
+for text we can use string for image we can store path 
+
+
+Code 
+
+
+
+
+#include <iostream>
+#include <vector>
+#include <string>
+#include <fstream>
+using namespace std;
+
+class DocumentEditor {
+private:
+    vector<string> documentElements;
+    string renderedDocument;
+
+public:
+    // Adds text as a plain string
+    void addText(string text) {
+        documentElements.push_back(text);
+    }
+
+    // Adds an image represented by its file path
+    void addImage(string imagePath) {
+        documentElements.push_back(imagePath);
+    }
+
+    // Renders the document by checking the type of each element at runtime
+    string renderDocument() {
+        if (renderedDocument.empty()) {
+            string result;
+            for (auto element : documentElements) {
+                if (element.size() > 4 && 
+                    (element.substr(element.size() - 4) == ".jpg" ||
+                     element.substr(element.size() - 4) == ".png")) {
+                    result += "[Image: " + element + "]\n";
+                } else {
+                    result += element + "\n";
+                }
+            }
+            renderedDocument = result;
+        }
+        return renderedDocument;
+    }
+
+    // Saves the rendered document to a file
+    void saveToFile() {
+        ofstream file("document.txt");
+        if (file.is_open()) {
+            file << renderDocument();
+            file.close();
+            cout << "Document saved to document.txt" << endl;
+        } else {
+            cout << "Error: Unable to open file for writing." << endl;
+        }
+    }
+};
+
+int main() {
+    DocumentEditor editor;
+    editor.addText("Hello, world!");
+    editor.addImage("picture.jpg");
+    editor.addText("This is a document editor.");
+
+    cout << editor.renderDocument() << endl;
+
+    editor.saveToFile();
+
+    return 0;
+}
+
+
+
+
+
+
+Issue with design 
+
+breaking Single responsibility principle
+
+OCP--->we need to edit given class hence breaking
+
+
+
+_______________________
+Document Editor
+_______________________
+vector<string> elements;
+________________________
+addText(string text);
+addImage(string path);
+renderdocument();
+savetofile();
+_________________________
+
+
+
+
+to support video audio use polymorphism
+
+
+<<abstract>>              has a                          Document                                                     <-------- has a      DocumentEditor
+________________           (1...*)                      __________________________                                                      ________________________
+DocumentElement            one many                      vector(Document element);                                                       Document doc;
+_________________                                        addelement(Document element);                                                   Persitence Db;
+render();                                                  render();----> render will be called from text element or image element     ____________________________  
+_________________                                      _______________________________                                                     addText(string text);
+               |                                                                                                                           addImage(string image);
+               |    is a                                                                                                                  renderdoc();
+               |                                                                                                                            save();
+
+           Textelement                                                                                                                      |
+          _____________
+           render();                                                                                                                        |   has a
+         _______________ 
+                                                                                                                                            |
+
+
+
+persitance class to save file
+
+<<abstract>>--------------------------------------------------------------------------------------------------------------------------------
+____________
+Persitance
+____________
+save();
+
+^                  ^
+|                  |
+|                  | 
+
+SaveToFile        SaveToDB
+__________       ___________
+save();           save();
+
+
+
+
+
+SRP---followed
+OCP---followed newline tab element easily added
+Liskov--subtition followed
+Interface--followed
+
+
+
+________________________________________________________________________________________________________________________________________________________________
+
+Documenteditor
+
+addtext addimage render delegates to document
+
+and save delegates to persitence;
+
+
+_____________________________________________________________________________
+
+#include <iostream>
+#include <vector>
+#include <string>
+#include <fstream>
+using namespace std;
+
+// Base abstraction for document elements
+class DocumentElement {
+public:
+    virtual string render() = 0;
+    virtual ~DocumentElement() {}
+};
+
+// Concrete text element
+class TextElement : public DocumentElement {
+private:
+    string text;
+public:
+    TextElement(string text) : text(text) {}
+    string render() override {
+        return text;
+    }
+};
+
+// Concrete image element
+class ImageElement : public DocumentElement {
+private:
+    string imagePath;
+public:
+    ImageElement(string imagePath) : imagePath(imagePath) {}
+    string render() override {
+        return "[Image: " + imagePath + "]";
+    }
+};
+
+// Line break element
+class NewLineElement : public DocumentElement {
+public:
+    string render() override {
+        return "\n";
+    }
+};
+
+// Tab space element
+class TabSpaceElement : public DocumentElement {
+public:
+    string render() override {
+        return "\t";
+    }
+};
+
+// Document holds a collection of elements
+class Document {
+private:
+    vector<DocumentElement*> documentElements;
+public:
+    void addElement(DocumentElement* element) {
+        documentElements.push_back(element);
+    }
+
+    string render() {
+        string result;
+        for (auto element : documentElements) {
+            result += element->render();
+        }
+        return result;
+    }
+};
+
+// Persistence interface
+class Persistence {
+public:
+    virtual void save(string data) = 0;
+    virtual ~Persistence() {}
+};
+
+// File-based persistence
+class FileStorage : public Persistence {
+public:
+    void save(string data) override {
+        ofstream outFile("document.txt");
+        if (outFile) {
+            outFile << data;
+            outFile.close();
+            cout << "Document saved to document.txt" << endl;
+        } else {
+            cout << "Error: Unable to open file for writing." << endl;
+        }
+    }
+};
+
+// Placeholder for DB-based persistence
+class DBStorage : public Persistence {
+public:
+    void save(string data) override {
+        // Save to DB
+    }
+};
+
+// DocumentEditor manages client interactions
+class DocumentEditor {
+private:
+    Document* document;
+    Persistence* storage;
+    string renderedDocument;
+
+public:
+    DocumentEditor(Document* document, Persistence* storage)
+        : document(document), storage(storage) {}
+
+    void addText(string text) {
+        document->addElement(new TextElement(text));
+    }
+
+    void addImage(string imagePath) {
+        document->addElement(new ImageElement(imagePath));
+    }
+
+    void addNewLine() {
+        document->addElement(new NewLineElement());
+    }
+
+    void addTabSpace() {
+        document->addElement(new TabSpaceElement());
+    }
+
+    string renderDocument() {
+        if (renderedDocument.empty()) {
+            renderedDocument = document->render();
+        }
+        return renderedDocument;
+    }
+
+    void saveDocument() {
+        storage->save(renderDocument());
+    }
+};
+
+// Client usage example
+int main() {
+    Document* document = new Document();
+    Persistence* persistence = new FileStorage();
+
+    DocumentEditor* editor = new DocumentEditor(document, persistence);
+
+    // Simulate a client using the editor with common text formatting features
+    editor->addText("Hello, world!");
+    editor->addNewLine();
+    editor->addText("This is a real-world document editor example.");
+    editor->addNewLine();
+    editor->addTabSpace();
+    editor->addText("Indented text after a tab space.");
+    editor->addNewLine();
+    editor->addImage("picture.jpg");
+
+    // Render and display the final document
+    cout << editor->renderDocument() << endl;
+
+    editor->saveDocument();
+
+    return 0;
+}
+
+
+______________________________________________________________________________
+
+
+DocumentEditor
+
+has more than one reason
+
+\it can break \
+
+______________________________________________________________________________
+
+
+Model class -- a class having responsibilty of just performing crud operatiions
+
+
+______________________________________________________________________________
+
+priciple of least knowldge
+
+should communicate to immediate freind
+______________________________________________________________________________
+
+
+Strategy Design Pattern Explained with Real-World Example | Design Patterns in LLD
+
+
+
+
+
+Application will keep on evolve
+
+minimal code change minimal time required
+
+
+
+
+App-->
+
+static portion
+
+dynamic portion--
+
+keep on changing
+
+
+whichever keep on changing put aside 
+
+
+Strategy Design Pattern
+_________________________________________
+
+App--->
+
+to similute Rrobot
+
+
+
+
+Robot
+__________________________
+walk();
+talk();
+projection()/appearance()->abstract method
+
+| is a
+|
+
+
+Companionrobot  R            WorkerRobot R                 Sparrow r
+__________________          ________________               __________
+projection()                 projection()                   fly()
+                                                            projection();
+
+
+
+
+let say crow and other Robots have fly() so if other robots keep on coming 
+
+but it will break DRY feature;
+
+
+we can not put fly in other 
+
+
+
+
+
+or create flyable class 
+
+which is child of robot 
+
+
+
+
+
+
+Now let say we have new Robot which fly using jetROBOT
+
+
+so here fly method need to be override
+
+
+flywithjet 
+
+
+let say we have robot which can not walk and fly 
+
+
+so on
+
+we always need to keep on changing heirachy
+
+
+
+Strategy Design pattern
+
+_________________________
+
+Defines a family of Algorithm, put them into separate classes so that they can be changed at run time .
+
+
+________________
+
+Robot                        using has a relationship
+________________
+Talkable t;
+Walkable w;
+Flyable f;
+projection()
+________________
+
+
+
+_____>
+
+<<abstract>>------>concrete class              Notalk
+
+Talkable                NormalTalk            talk()
+talk()                   talk()
+
+
+<<abstract>>
+
+walkable
+walk()
+
+
+
+<<abstract>>
+
+flyable
+fly()
+
+
+we are using polymorphism here
+
+
+
+--->composition better than inhertiance
+
+
+
+
+client    ----has a  strategy ---
+                      run();
+concrerstraegy
+run();
+
+
+
+
+
+
+
+Eg 
+
+
+Payment System
+
+
+Sorting
+
+sort()
+
+
+Quicksort
+
+Mergesort()
+Insertuionsort();
+
+_____________________________________________________________________________
+
+Factory Design Pattern | Simple, Factory Method & Abstract Factory with Real-Life Examples
+
+
+
+Factory---Object creation class
+
+
+
+
+Object creation logic 
+
+
+&&  buisness logic should be seperate
+
+
+to keep code simple
+
+
+Client-----------Factory
+
+
+factory will return object
+
+
+3 types of Factory
+
+
+Simple 
+Factory method
+Abstract Factory method
+
+*****************************************************************************
+
+EG .
+
+
+
+we have Burger shop
+
+
+
+         <<abstract>>                              BurgerFactory
+           BURGER                                     createBurger(string type)
+
+                                            type can take basic standard premium based on that return basic objec
+          prepare();
+
+
+BasicBurger   Standard       Premium
+prepare()     prepare();     prepare();
+
+
+code 
+
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// --- Abstract Product ---
+class Burger {
+public:
+    virtual void prepare() = 0;
+    virtual ~Burger() {}
+};
+
+// --- Concrete Products ---
+class BasicBurger : public Burger {
+public:
+    void prepare() override {
+        cout << "Preparing Basic Burger with bun, patty, and ketchup!" << endl;
+    }
+};
+
+class StandardBurger : public Burger {
+public:
+    void prepare() override {
+        cout << "Preparing Standard Burger with bun, patty, cheese, and lettuce!" << endl;
+    }
+};
+
+class PremiumBurger : public Burger {
+public:
+    void prepare() override {
+        cout << "Preparing Premium Burger with gourmet bun, premium patty, cheese, lettuce, and bacon!" << endl;
+    }
+};
+
+// --- Simple Factory ---
+class BurgerFactory {
+public:
+    Burger* createBurger(string& type) {
+        if (type == "basic") {
+            return new BasicBurger();
+        } else if (type == "standard") {
+            return new StandardBurger();
+        } else if (type == "premium") {
+            return new PremiumBurger();
+        } else {
+            cout << "Invalid burger type!" << endl;
+            return nullptr;
+        }
+    }
+};
+
+// --- Client Code ---
+int main() {
+    string type = "standard";
+
+    BurgerFactory* myBurgerFactory = new BurgerFactory();
+    Burger* burger = myBurgerFactory->createBurger(type);
+
+    if (burger) {
+        burger->prepare();
+        delete burger;
+    }
+
+    delete myBurgerFactory;
+    return 0;
+}
+
+
+******************************************************************************
+
+
+Simple factory ---a dactory class which decides which concrete class to be instanciate 
+
+
+Factory Method
+
+
+
+
+
+
+
+
+
+
+EG .
+
+
+
+we have Burger shop
+
+
+                                                    <<abstract>>
+         <<abstract>>                              BurgerFactory                                                        singhBurgerFactory        KingBurgerFactory 
+           BURGER                                 createBurger(string type)                                              createburger()             createburger()
+
+                                            type can take basic standard premium based on that return basic objec
+          prepare();
+
+
+BasicBurger   Standard       Premium
+prepare()     prepare();     prepare();
+
+
+
+
+
+
+
+
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// --- Product Interface ---
+class Burger {
+public:
+    virtual void prepare() = 0;
+    virtual ~Burger() {}
+};
+
+// --- Concrete Products ---
+class BasicBurger : public Burger {
+public:
+    void prepare() override {
+        cout << "Preparing Basic Burger with bun, patty, and ketchup!" << endl;
+    }
+};
+
+class StandardBurger : public Burger {
+public:
+    void prepare() override {
+        cout << "Preparing Standard Burger with bun, patty, cheese, and lettuce!" << endl;
+    }
+};
+
+class PremiumBurger : public Burger {
+public:
+    void prepare() override {
+        cout << "Preparing Premium Burger with gourmet bun, premium patty, cheese, lettuce, and secret sauce!" << endl;
+    }
+};
+
+// --- Wheat Variants ---
+class BasicWheatBurger : public Burger {
+public:
+    void prepare() override {
+        cout << "Preparing Basic Wheat Burger with bun, patty, and ketchup!" << endl;
+    }
+};
+
+class StandardWheatBurger : public Burger {
+public:
+    void prepare() override {
+        cout << "Preparing Standard Wheat Burger with bun, patty, cheese, and lettuce!" << endl;
+    }
+};
+
+class PremiumWheatBurger : public Burger {
+public:
+    void prepare() override {
+        cout << "Preparing Premium Wheat Burger with gourmet bun, premium patty, cheese, lettuce, and secret sauce!" << endl;
+    }
+};
+
+// --- Factory Interface ---
+class BurgerFactory {
+public:
+    virtual Burger* createBurger(string& type) = 0;
+    virtual ~BurgerFactory() {}
+};
+
+// --- Concrete Factory: SinghBurger ---
+class SinghBurger : public BurgerFactory {
+public:
+    Burger* createBurger(string& type) override {
+        if (type == "basic") return new BasicBurger();
+        else if (type == "standard") return new StandardBurger();
+        else if (type == "premium") return new PremiumBurger();
+        else {
+            cout << "Invalid burger type!" << endl;
+            return nullptr;
+        }
+    }
+};
+
+// --- Concrete Factory: KingBurger ---
+class KingBurger : public BurgerFactory {
+public:
+    Burger* createBurger(string& type) override {
+        if (type == "basic") return new BasicWheatBurger();
+        else if (type == "standard") return new StandardWheatBurger();
+        else if (type == "premium") return new PremiumWheatBurger();
+        else {
+            cout << "Invalid burger type!" << endl;
+            return nullptr;
+        }
+    }
+};
+
+// --- Client Code ---
+int main() {
+    string type = "basic";
+
+    BurgerFactory* myFactory = new KingBurger();
+    Burger* burger = myFactory->createBurger(type);
+
+    if (burger) {
+        burger->prepare();
+        delete burger;
+    }
+
+    delete myFactory;
+    return 0;
+}
+
+
+
+
+          +------------------+
+          |   BurgerFactory  |<--------------------+
+          |------------------|                     |
+          | +createBurger()  |                     |
+          +------------------+                     |
+                 ^                                  ^
+                 |                                  |
+     +-------------------+              +-------------------+
+     |    SinghBurger     |              |    KingBurger     |
+     +-------------------+              +-------------------+
+     | +createBurger()   |              | +createBurger()   |
+     +-------------------+              +-------------------+
+
+          +------------------+
+          |     Burger       |<-------------------------------+
+          |------------------|                                |
+          | +prepare()       |                                |
+          +------------------+                                |
+                 ^                                             ^
+     +-------------------+       +-------------------+       +-------------------+
+     |   BasicBurger      |       | StandardBurger    |       | PremiumBurger     |
+     +-------------------+       +-------------------+       +-------------------+
+     | +prepare()        |       | +prepare()        |       | +prepare()        |
+     +-------------------+       +-------------------+       +-------------------+
+
+     +------------------------+  +------------------------+  +------------------------+
+     | BasicWheatBurger       |  | StandardWheatBurger     |  | PremiumWheatBurger     |
+     +------------------------+  +------------------------+  +------------------------+
+     | +prepare()             |  | +prepare()             |  | +prepare()             |
+     +------------------------+  +------------------------+  +------------------------+
+
+
+
+
+*****************************************************************************************************
+Singleton Design Pattern | Thread-Safe, Lazy & Eager Initialization + Real Use Cases
+
+
+Singleton----class only one instance can be created
+
+
+if dubara instaciate kre to wo pehla object return krde
+
+_____________________
+    A
+_____________________
+
+
+
+
+
+
+_____________________
+
+
+A * a =new A();---here we are calling constructor   ---work of constructor is to instaciate it 
+
+if constructor not supplied then langauges like c++/java use its own constructor
+
+
+Heap-----used to store non primitive object
+
+
+Stack---used to store primitive int , char , bool
+
+
+So a will be stored in Heap;
+
+
+a * pointer will be store in stack which will refer to location which is stored in heap;
+
+
+Code 
+
+
+#include<iostream>
+using namespace std;
+
+class Singleton {
+public:
+    Singleton() {
+        cout << "Singleton Constructor called. New Object created." << endl;
+    }
+};
+
+int main() {
+    Singleton* s1 = new Singleton();
+    Singleton* s2 = new Singleton();
+
+    cout << (s1 == s2) << endl;
+}
+
+
+
+Singleton Constructor called. New Object created.
+Singleton Constructor called. New Object created.
+0
+
+
+
+
+*************************************
+Let us modify code
+
+
+#include<iostream>
+using namespace std;
+
+class Singleton {
+private:
+    Singleton() {
+        cout << "Singleton Constructor called. New Object created." << endl;
+    }
+
+public:
+    static Singleton* getInstance() {
+        return new Singleton();
+    }
+};
+
+int main() {
+    Singleton* s1 = Singleton::getInstance();
+    Singleton* s2 = Singleton::getInstance();
+
+    cout << (s1 == s2) << endl;
+}
+
+
+
+Singleton Constructor called. New Object created.
+Singleton Constructor called. New Object created.
+0
+
+
+
+
+
+
+
+#include<iostream>
+using namespace std;
+
+class Singleton {
+private:
+    static Singleton* instance;
+
+    Singleton() {
+        cout << "Singleton Constructor called. New Object created." << endl;
+    }
+
+public:
+    static Singleton* getInstance() {
+        if(instance == nullptr) {
+            instance = new Singleton();
+        }
+        return instance;
+    }
+};
+
+Singleton* Singleton::instance = nullptr;
+
+int main() {
+    Singleton* s1 = Singleton::getInstance();
+    Singleton* s2 = Singleton::getInstance();
+
+    cout << (s1 == s2) << endl;
+}
+
+
+
+
+Singleton Constructor called. New Object created.
+1
+
+
+
+
+
+Note : its not thread safe
+
+
+
+Lock concept can be used here 
+
+
+
+Locking /unlocking mechanism can be used]
+
+
+
+
+#include <iostream>
+#include <mutex>
+using namespace std;
+
+class Singleton {
+private:
+    static Singleton* instance;
+    static mutex mtx;
+
+    // Private constructor
+    Singleton() {
+        cout << "Singleton Constructor Called!" << endl;
+    }
+
+public:
+    // Thread-safe access to the single instance
+    static Singleton* getInstance() {
+        lock_guard<mutex> lock(mtx); // Lock for thread safety
+        if (instance == nullptr) {
+            instance = new Singleton();
+        }
+        return instance;
+    }
+};
+
+// Initialize static members
+Singleton* Singleton::instance = nullptr;
+mutex Singleton::mtx;
+
+int main() {
+    Singleton* s1 = Singleton::getInstance();
+    Singleton* s2 = Singleton::getInstance();
+
+    cout << "Are both instances same? " << (s1 == s2) << endl;
+
+    return 0;
+}
+
+
+
+
+
+
+#include <iostream>
+#include <mutex>
+using namespace std;
+
+class Singleton {
+private:
+    static Singleton* instance;
+    static mutex mtx;
+
+    // Private constructor
+    Singleton() {
+        cout << "Singleton Constructor Called!" << endl;
+    }
+
+public:
+    // Double-checked locking for thread-safe lazy initialization
+    static Singleton* getInstance() {
+        if (instance == nullptr) {
+            lock_guard<mutex> lock(mtx);
+            if (instance == nullptr) {
+                instance = new Singleton();
+            }
+        }
+        return instance;
+    }
+};
+
+// Initialize static members
+Singleton* Singleton::instance = nullptr;
+mutex Singleton::mtx;
+
+int main() {
+    Singleton* s1 = Singleton::getInstance();
+    Singleton* s2 = Singleton::getInstance();
+
+    cout << "Are both instances same? " << (s1 == s2) << endl;
+
+    return 0;
+}
+
+
+
+
+Great question Kishan 💡 — the double if check in the Singleton pattern is essential when using multithreading, and here's why:
+
+🔐 Problem: Race Condition in Single if
+If you only use:
+
+cpp
+if (instance == nullptr) {
+    lock_guard<mutex> lock(mtx);
+    instance = new Singleton();
+}
+Then multiple threads could pass the first if check simultaneously before any of them acquires the lock. This leads to:
+
+Multiple threads entering the block
+
+Multiple instances being created
+
+❌ Singleton broken
+
+✅ Solution: Double-Checked Locking
+cpp
+if (instance == nullptr) {              // First check (no lock)
+    lock_guard<mutex> lock(mtx);        // Lock acquired
+    if (instance == nullptr) {          // Second check (with lock)
+        instance = new Singleton();     // Safe creation
+    }
+}
+The first check avoids locking if the instance already exists — improves performance.
+
+The second check ensures only one thread creates the instance — ensures correctness.
+
+🧠 Analogy
+Think of it like checking if a room is empty before entering. You peek first (no lock), then unlock the door and peek again (with lock) before stepping in — just in case someone entered while you were unlocking.
+
+
+
+**************************************************************************************
+
+Eager initialization
+
+#include <iostream>
+#include <mutex>
+using namespace std;
+
+class Singleton {
+private:
+    static Singleton* instance;
+
+    Singleton() {
+        cout << "Singleton Constructor Called!" << endl;
+    }
+
+public:
+    static Singleton* getInstance() {
+        return instance;
+    }
+};
+
+// Initialize static members
+Singleton* Singleton::instance = new Singleton();
+
+int main() {
+    Singleton* s1 = Singleton::getInstance();
+    Singleton* s2 = Singleton::getInstance();
+
+    cout << (s1 == s2) << endl;
+}
+
+
+
+
+Eager intialization---use it in case of less object 
+**************************************************************************************
+Real world usage
+
+
+1)logging system
+
+use only one object to print
+
+2)Database connection
+
+
+3)Configution Manager
+
+eg API KEY 
+
+
+
+
+EG . differnt players in GAME Can not use singleton
+
+
+
+**************************************************************************************
+Build Zomato Food Delivery App | System Design
+
+
+Functional Requirements
+1. User can search for Restaurants based on location.
+2. User can add items to Cart.
+3. User can checkout by Making Payment.
+4. User should be Notified once order placed successfully.
+
+
+
+
+User--->palateform-->multiple restaurent-->cart--->order place {{pickup order/ delivery order}}-->Payment
+
+
+User 
+
+deliver agent point of view---
+
+
+
+let us create user point of view 
+
+once payment done 
+
+sucess notification done
+
+
+LLD Question
+
+Bottom up 
+
+Top down
+
+************************************************************************
+
+
+<<singleton>>                      (1..*)       <<model>>
+Restaurent manager   Restaurent<>----has a--->MenuItem
+
+crud restaren;         int id;               int code;
+vector<restaurent>   string name;          string name;
+searchbylocation();   string addr;          double price;
+                      vector <MenuItem>
+                         menue;
+
+
+Restaurent manager has multiple restaurent this is aggregation relation 1 to many 
+
+
+Mostly managers have sinleton 
+
+
+<<model>>
+   USER    ----->          Cart
+int id;                Restaurent res;
+string name;          Vector<Menuitem > item;
+string addr;           total;
+cart cart;             addtocart();
+
+
+
+cart & restaurent can idependtly exits;
+cart can not exist without user;
+
+<<abstract>>
+
+Order
+int id;
+Restarent res;
+vector<Menuitem>;
+user user;
+paymentstrategy ps;
+gettype()-->delivery/pickup
+^               ^
+|               |
+|               |
+deliveryorder   pickuporder
+gettype();     gettype();
+
+Order has user;  simple association
+
+
+for payment using strategy design pattern
+<<abstract>>
+Paymentstrategy
+pay();
+
+
+
+Netbanking     UPI     Creditcard
+pay()          pay()     pay()
+
+
+
+
+
+strict compostion between Restuarent && Menuitem;
+
+
+create small objects
+&& draw relationship between them;
+
+
+
+
+
+
+https://www.linkedin.com/jobs/search-results/?currentJobId=4348921957&keywords=nodejs%20posted%20in%20the%20past%2024%20hours%202%20years%20in%20india&origin=JOB_SEARCH_PAGE_JOB_FILTER&referralSearchId=TSWwEBFFw2hdrPfU%2Bce4iA%3D%3D&f_TPR=r604800&f_C=86813252%2C157240%2C3843%2C2508619%2C1044%2C11902%2C1680%2C1283%2C207140%2C34378035%2C26781%2C8493%2C18123%2C86468956%2C5140%2C12161%2C13629866%2C3067%2C5521%2C1009%2C3586%2C6339%2C2315800%2C1028%2C4897%2C1353%2C2525300%2C1033%2C64194795%2C1073%2C164361%2C16198010%2C164182%2C6282%2C16924927%2C4661%2C18535%2C5034%2C12770%2C1318%2C4300%2C6005%2C1756%2C210064%2C10893%2C1115%2C1038&f_AL=true
+
+
+
+693be4954328fb201bb824c9

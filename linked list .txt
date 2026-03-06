@@ -1,0 +1,1163 @@
+linked list 
+
+Reverse linked list data iterative 
+
+
+
+private Node getNodeAt(int idx){
+    Node temp = head;
+    for (int i = 0; i < idx; i++) {
+        temp = temp.next;
+    }
+    return temp;
+}
+
+public void reverseDI() {
+    int li = 0;
+    int ri = size - 1;
+
+    while(li < ri){
+        Node left = getNodeAt(li);
+        Node right = getNodeAt(ri);
+
+        // Swap the data
+        int temp = left.data;
+        left.data = right.data;
+        right.data = temp;
+
+        // Move the pointers
+        li++;
+        ri--;
+    }
+}
+
+
+
+
+
+
+***********************************************
+
+
+Reverse pointer iterative 
+
+
+10k-> 20k-> 30k-> 40k->null
+
+
+h 10k
+t 40k
+s 4
+
+
+reverse pointer
+
+
+
+expected 
+h 40k
+t 10k 
+s 4
+
+
+where h=head t =tail 
+
+
+take previous p 
+current c 
+
+poniters
+
+
+public void reversePI(){
+    Node prev = null;
+    Node curr = head;
+
+    while(curr != null){
+        Node next = curr.next; // 1. Save the next node
+
+        curr.next = prev;     // 2. Reverse the link (current node points back to previous)
+
+        prev = curr;          // 3. Move 'prev' forward
+        curr = next;          // 4. Move 'curr' forward
+    }
+
+    // Update head and tail references
+    Node temp = head;
+    head = tail;
+    tail = temp;
+}
+
+
+
+
+
+
+
+
+*********************************************************************************************
+
+
+
+
+Remove at index in linked list 
+
+
+
+Special cases
+
+remove 0 
+
+remove last 
+
+size 0
+
+size 1 
+
+update head and tail
+
+
+
+
+Soln -->stop temperary poointer before index
+
+Apologies for the misunderstanding. I will now provide a **rough, text-based diagram** that you can easily copy and paste into a simple notepad or text editor, illustrating the linked list structure and the pointer change for **deleting a node**.
+
+This diagram represents a singly linked list where we are deleting the node labeled **[DELETE ME]**.
+
+```
+// Linked List State Before Deletion
+// The "Next" arrow (----->) indicates the 'next' pointer.
+
+[Node A] -----> [Node B/PREV] -----> [Node C/DELETE ME] -----> [Node D/AFTER] -----> [Node E] -----> NULL
+
+// Pointers involved:
+// - Node B/PREV is the node before the target.
+// - Node C/DELETE ME is the node being removed.
+// - Node D/AFTER is the node following the target.
+
+--------------------------------------------------------------------------------------------------
+
+// Linked List State After Deletion
+// The pointer from [Node B/PREV] has been updated to bypass [Node C].
+
+[Node A] -----> [Node B/PREV] --------------------------------> [Node D/AFTER] -----> [Node E] -----> NULL
+                                   ^
+                                   |
+                                   |  (The new 'next' pointer for Node B)
+                                   
+// Node C is now detached (removed) from the list chain.
+
+--------------------------------------------------------------------------------------------------
+
+// The core operation (Code Equivalent):
+
+// If 'prev' points to [Node B]:
+// prev.next = prev.next.next;
+```
+
+
+
+
+public void removeAt(int idx) {
+    // 1. Check for Invalid Index
+    if(idx < 0 || idx >= size){
+        System.out.println("Invalid arguments");
+    } 
+    // 2. Case: Remove First Node (idx == 0)
+    else if(idx == 0){
+        removeFirst();
+    } 
+    // 3. Case: Remove Last Node (idx == size - 1)
+    else if(idx == size - 1){
+        removeLast();
+    } 
+    // 4. Case: Remove Middle Node
+    else {
+        // Find the node *before* the one to be removed
+        Node temp = head;
+        for(int i = 0; i < idx - 1; i++){
+            temp = temp.next;
+        }
+        
+        // Bypass the node to be removed
+        temp.next = temp.next.next;
+        
+        // Decrement size
+        size--;
+    }
+}
+
+
+
+
+**********************************************************************************************
+
+
+
+
+Linked list to Stack 
+
+
+
+
+point to remember ---> remove last is On operation so using remove first operation 
+
+
+
+
+
+public static class LLToStackAdapter {
+    LinkedList<Integer> list;
+
+    public LLToStackAdapter() {
+        list = new LinkedList<>();
+    }
+
+    int size() {
+        return list.size();
+    }
+
+    void push(int val) {
+        list.addFirst(val);
+    }
+
+    int pop() {
+        if (size() == 0){
+            System.out.println("Stack underflow");
+            return -1; // Standard way to indicate error for int return
+        } else {
+            return list.removeFirst();
+        }
+    }
+
+    int top() {
+        // write your code here
+        if (size() == 0) {
+            System.out.println("Stack underflow");
+            return -1;
+        } else {
+            return list.getFirst();
+        }
+    }
+}
+
+
+
+
+
+
+********************************************************************************************
+
+Linked list to queque adapter 
+
+
+
+
+Queue behaves FIFO 
+
+
+use addlast 
+
+use removeFirst 
+
+
+because both O1 operation 
+
+
+
+public static class LLToQueueAdapter {
+    LinkedList<Integer> list;
+
+    public LLToQueueAdapter() {
+        list = new LinkedList<>();
+    }
+
+    int size() {
+        return list.size();
+    }
+
+    void add(int val) {
+        list.addLast(val);
+    }
+
+    int remove() {
+        if(size() == 0){
+            System.out.println("Queue underflow");
+            return -1;
+        } else {
+            return list.removeFirst();
+        }
+    }
+
+    int peek() {
+        // write your code here
+        if (size() == 0) {
+            System.out.println("Queue underflow");
+            return -1;
+        } else {
+            return list.getFirst();
+        }
+    }
+}
+
+
+**********************************************************************************************
+
+
+
+
+
+Kth Node from the end of linked list 
+
+
+dont use size 
+
+ use iterative solution 
+
+
+soln ---> use two pointer approch take two pointer slow and fast 
+
+intially both will point to head 
+
+
+when fast moved to k th point 
+
+now start moving both slow and fast when fast will be at last 
+
+
+slow will give ans 
+
+
+public int kthFromLast(int k){
+    // write your code here
+
+    // 1. Initialize two pointers: slow (s) and fast (f)
+    Node s = head;
+    Node f = head;
+
+    // 2. Move the fast pointer 'k' steps ahead
+    for(int i = 0; i < k; i++){
+        f = f.next;
+    }
+
+    // 3. Move both pointers until the fast pointer reaches the tail
+    while(f != tail){
+        s = s.next; // s moves one step
+        f = f.next; // f moves one step (maintaining the 'k' gap)
+    }
+
+    // 4. Return the data of the slow pointer
+    return s.data;
+}
+
+
+
+
+
+
+********************************************************************************************
+
+
+Mid of linked list 
+
+
+
+Soln -> move fast twice fast 
+
+
+in case of even length linked list 
+
+return mid from first half adding this condition to meet same condition --> f.next.next != null    
+
+
+since we are not using size property
+
+
+
+
+public int mid(){
+    // Initialize two pointers: slow (s) and fast (f)
+    Node s = head;
+    Node f = head;
+
+    // Move 's' one step and 'f' two steps until 'f' or 'f.next' is null
+    while(f.next != null && f.next.next != null){
+        s = s.next;        // Slow pointer moves 1 step
+        f = f.next.next;   // Fast pointer moves 2 steps
+    }
+
+    // Return the data of the slow pointer (which is at the middle)
+    return s.data;
+}
+
+
+************************************************************************************************************
+
+
+Merge two sorted linked list 
+
+
+oroginal list shpuld not impacted
+
+
+public static LinkedList mergeTwoSortedLists(LinkedList l1, LinkedList l2) {
+    // Pointers to traverse the nodes of the input lists
+    Node one = l1.head;
+    Node two = l2.head;
+
+    // The new linked list to store the merged result
+    LinkedList res = new LinkedList();
+
+    // Loop until one of the lists runs out of nodes
+    while (one != null && two != null) {
+        if (one.data < two.data) {
+            // Add the smaller element from list 1
+            res.addLast(one.data);
+            one = one.next; // Move pointer 'one' to the next node
+        } else {
+            // Add the smaller element from list 2
+            res.addLast(two.data);
+            two = two.next; // Move pointer 'two' to the next node
+        }
+    }
+
+    // Append the remaining nodes of the list that is not empty
+    while (one != null) {
+        res.addLast(one.data);
+        one = one.next;
+    }
+    
+    while (two != null) {
+        res.addLast(two.data);
+        two = two.next;
+    }
+
+    return res;
+}
+
+
+
+
+
+**********************************************************************************************
+
+
+Merge Sort a Linked list 
+
+
+find mid of linked list 
+
+
+recursively keep on finding mid and keep on calling mersort on two half 
+
+
+while returning we will be having two soreted linked list 
+
+
+call mergetwosorted linked list 
+
+
+while returning
+
+
+https://prepbytes.com/blog/merge-sort-on-a-singly-linked-list/
+
+
+Let the unsorted list be: [ 8, 4, 7, 3, 6, 2, 5, 1 ]
+
+1. Divide (Breaking Down)
+The list is recursively split into single-element sub-lists.
+
+[ 8, 4, 7, 3, 6, 2, 5, 1 ]
+             |
+             V
+  [ 8, 4, 7, 3 ]   [ 6, 2, 5, 1 ]
+       |                 |
+       V                 V
+  [ 8, 4 ] [ 7, 3 ]   [ 6, 2 ] [ 5, 1 ]
+       |      |          |        |
+       V      V          V        V
+[8] [4]  [7] [3]    [6] [2]  [5] [1]
+2. Conquer (Merging and Sorting)
+The single-element lists are merged back in sorted order.
+
+[8] [4]  [7] [3]    [6] [2]  [5] [1]
+ | /    | /        | /    | /
+ V      V          V      V
+[4, 8] [3, 7]     [2, 6] [1, 5]
+   | /               | /
+   V                 V
+[ 3, 4, 7, 8 ]   [ 1, 2, 5, 6 ]
+       |             /
+       \           /
+        \         /
+         V       V
+  [ 1, 2, 3, 4, 5, 6, 7, 8 ]   <-- Final Sorted List
+
+
+
+
+
+public static Node midNode(Node head, Node tail) {
+    Node f = head;
+    Node s = head;
+
+    while (f != tail && f.next != tail) {
+        f = f.next.next;
+        s = s.next;
+    }
+
+    return s;
+}
+
+public static LinkedList mergeSort(Node head, Node tail) {
+    if (head == tail) {
+        LinkedList br = new LinkedList();
+        br.addLast(head.data);
+        return br;
+    }
+
+    Node mid = midNode(head, tail);
+
+    LinkedList fsh = mergeSort(head, mid);
+    LinkedList ssh = mergeSort(mid.next, tail);
+
+    LinkedList mergedList = mergeTwoSortedLists(fsh, ssh);
+    
+    return mergedList;
+}
+
+
+
+
+
+*********************************************************************************************
+
+
+
+Remove duplicates in sorted linked list 
+
+
+tme should be linear 
+
+
+space constant
+
+
+
+and return new linked list 
+
+
+take pointer which points to first linked list 
+
+
+remove first 
+
+
+&& add last  at second linked list 
+
+
+if get firt && get last is same data just remove first 
+
+public void removeDuplicates(){
+    LinkedList res = new LinkedList();
+
+    while(this.size() > 0){
+        int val = this.getFirst();
+        this.removeFirst(); 
+
+        if(res.size() == 0 || res.tail.data != val){
+            res.addLast(val);
+        }
+    }
+
+    this.head = res.head;
+    this.tail = res.tail;
+    this.size = res.size;
+}
+
+
+
+
+**********************************************************************************************
+
+
+
+
+Odd Even Link list
+
+
+
+2 -> 9 -> 7 -> 8 -> 1 -> 6 -> 5 -> 4
+
+
+9 -> 7 -> 1 -> 5 -> 2 -> 8 -> 6 -> 4
+
+
+
+Relative order should not be changed 
+
+
+take two linked list named ood even 
+
+
+if number is odd add last in odd 
+
+if even add in even list 
+
+
+at end 
+
+make odd tail -> head of even 
+
+
+public void oddEven(){
+    LinkedList odd = new LinkedList();
+    LinkedList even = new LinkedList();
+
+    while(this.size > 0){
+        int val = this.getFirst();
+        this.removeFirst();
+        
+        if(val % 2 == 0){
+            even.addLast(val);
+        } else {
+            odd.addLast(val);
+        }
+    }
+
+    if(odd.size > 0 && even.size > 0){
+        odd.tail.next = even.head;
+        this.head = odd.head;
+        this.tail = even.tail;
+        this.size = odd.size + even.size;
+    } else if (odd.size > 0) {
+        this.head = odd.head;
+        this.tail = odd.tail;
+        this.size = odd.size;
+    } else if (even.size > 0) {
+        this.head = even.head;
+        this.tail = even.tail;
+        this.size = even.size;
+    }
+}
+
+
+
+
+if(odd.size > 0 && even.size > 0){
+        odd.tail.next = even.head;
+        this.head = odd.head;
+        this.tail = even.tail;
+        this.size = odd.size + even.size;
+    } else if (odd.size > 0){
+        this.head = odd.head;
+        this.tail = odd.tail;
+        this.size = odd.size;
+    } else if (even.size > 0){
+        this.head = even.head;
+        this.tail = even.tail;
+        this.size = even.size;
+    }
+
+
+
+
+**********************************************************************************************
+
+
+
+K reverse in linked list 
+
+
+let say k=3
+
+
+make group of 3 nd  reverse it if group of 3 not possible leave that group 
+
+1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 11
+
+
+3 -> 2 -> 1 -> 6 -> 5 -> 4 -> 9 -> 8 -> 7 -> 10 -> 11
+
+
+soln -->take two pointers {{if that size =k change poniters}}
+
+
+to reverse element removefirst addfirst 
+
+
+addfirst --->add at first 
+
+public void kReverse(int k) {
+    LinkedList prev = null;
+    
+    while(this.size > 0) {
+        LinkedList curr = new LinkedList();
+        for(int i = 0; i < k; i++) {
+            int val = this.getFirst();
+            this.removeFirst();
+            curr.addFirst(val);
+        }
+        
+        if(prev == null) {
+            prev = curr;
+        } else {
+            prev.tail.next = curr.head;
+            prev.tail = curr.tail;
+            prev.size += curr.size;
+        }
+    }
+}
+
+
+
+
+public void kReverse(int k) {
+    LinkedList prev = null;
+    
+    while(this.size > 0) {
+        LinkedList curr = new LinkedList();
+        
+        if(this.size >= k) {
+            for(int i = 0; i < k; i++) {
+                int val = this.getFirst();
+                this.removeFirst();
+                curr.addFirst(val);
+            }
+        } else {
+            int os = this.size;
+            for(int i = 0; i < os; i++) {
+                int val = this.getFirst();
+                this.removeFirst();
+                curr.addLast(val);
+            }
+        }
+        
+        if(prev == null) {
+            prev = curr;
+        } else {
+            prev.tail.next = curr.head;
+            prev.tail = curr.tail;
+            prev.size += curr.size;
+        }
+    }
+    
+    this.head = prev.head;
+    this.tail = prev.tail;
+    this.size = prev.size;
+}
+
+
+
+
+
+
+**********************************************************************************************
+
+
+
+
+Display reverse recursive 
+
+
+
+private void displayReverseHelper(Node node){
+    if(node == null){
+        return;
+    }
+    displayReverseHelper(node.next);
+    System.out.print(node.data + " ");
+}
+
+public void displayReverse(){
+    displayReverseHelper(head);
+    System.out.println();
+}
+
+
+
+
+********************************************************************************************
+
+
+
+Reverse link list using recursion using pointer 
+
+
+change pointer here
+
+
+actual link list to be reversed 
+
+
+
+private void reversePRHelper(Node node){
+    if(node == null){
+        return;
+    }
+    reversePRHelper(node.next);
+    
+    if(node == tail){
+        // nothing to do
+    } else {
+        node.next.next = node;
+    }
+}
+
+public void reversePR(){
+    reversePRHelper(head);
+    head.next = null;
+    Node temp = head;
+    head = tail;
+    tail = temp;
+}
+
+
+
+
+
+********************************************************************************************
+ 
+reverse linked list data not pointer 
+
+
+10->20->30->40
+
+O(n)
+
+using recursion 
+
+
+h  10k
+t  50k
+s  5
+
+
+Soln--> normal recursion + Static Variable concept have to be used here 
+
+after mid point we do not need to swap values otherwise we will get original linked list 
+
+
+Node rleft;
+
+    public void reverseDR() {
+        rleft = head;
+        reverseDRHelper(head, 0);
+    }
+
+    public void reverseDRHelper(Node right, int floor) {
+        if (right == null) {
+            return;
+        }
+
+        reverseDRHelper(right.next, floor + 1);
+
+      
+            int temp = right.data;
+            right.data = rleft.data;
+            rleft.data = temp;
+
+            rleft = rleft.next;
+     
+    }
+} 
+
+
+
+
+using recursion go to last node 
+
+and swap using static variable concept
+
+
+to avoid double swap we need if condition 
+
+
+
+Node rleft;
+
+    public void reverseDR() {
+        rleft = head;
+        reverseDRHelper(head, 0);
+    }
+
+    public void reverseDRHelper(Node right, int floor) {
+        if (right == null) {
+            return;
+        }
+
+        reverseDRHelper(right.next, floor + 1);
+
+        if (floor >=size / 2) {
+            int temp = right.data;
+            right.data = rleft.data;
+            rleft.data = temp;
+
+            rleft = rleft.next;
+        }
+    }
+}
+
+
+
+
+this if condition depends on even /odd size 
+********************************************************************************************
+
+
+is linked list pallindrom
+
+
+using recursion
+
+aage piche se same
+
+
+
+1→2→3→2→1→null
+
+
+X	Y	Z	Z	Y	X
+
+
+
+
+// Assuming this code is part of a larger LinkedList class structure.
+// The Node class and 'head' variable are assumed to be defined elsewhere.
+
+// private class Node {
+//     int data;
+//     Node next;
+// }
+// private Node head;
+
+Node pleft;
+
+public boolean IsPalindrome() {
+    pleft = head;
+    return IsPalindromeHelper(head);
+}
+
+private boolean IsPalindromeHelper(Node right) {
+    if (right == null) {
+        return true;
+    }
+
+    boolean rres = IsPalindromeHelper(right.next);
+    
+    // Check if the recursive call for the right side already failed
+    if (rres == false) {
+        return false;
+    } 
+    // If rres is true, compare the data
+    else if (pleft.data != right.data) {
+        return false;
+    } 
+    // If data matches, move the left pointer forward
+    else {
+        pleft = pleft.next;
+        return true;
+    }
+}
+
+
+
+
+
+
+**********************************************************************************************
+
+
+Fold a linked list 
+
+
+
+L 
+0
+​
+ →L 
+1
+​
+ →L 
+2
+​
+ →L 
+3
+​
+ →⋯→L 
+n−1
+​
+ →L 
+n
+​
+Original List	Reordered (Folded) List
+1→2→3→4	          1→4→2→3
+1→2→3→4→5	1→5→2→4→3
+
+
+
+
+public class FoldLinkedList {
+
+    private class Node {
+        int data;
+        Node next;
+
+        public Node(int data) {
+            this.data = data;
+            this.next = null;
+        }
+    }
+
+    private Node head;
+    private int size;
+
+    Node fleft;
+
+    public void fold() {
+        fleft = head;
+        foldHelper(head, 0);
+    }
+
+    private void foldHelper(Node right, int floor) {
+        if (right == null) {
+            return;
+        }
+
+        foldHelper(right.next, floor + 1);
+
+        if (floor > size / 2) {
+            Node temp = fleft.next;
+            fleft.next = right;
+            right.next = temp;
+            fleft = temp;
+        } else if (floor == size / 2) {
+           tail = right;
+        tail.next = null;
+        }
+    }
+}
+
+
+
+
+**********************************************************************************************
+
+
+
+Add two linked list 
+
+Problem Statement: Add Two Numbers Represented by Linked Lists (Forward Order)
+You are given two non-empty singly linked lists representing two non-negative integers. The digits are stored in forward order (most significant digit first), and each of their nodes contains a single digit.
+
+Your task is to add the two numbers and return the sum as a new linked list, with the result also stored in forward order.
+
+Assume the two numbers do not contain any leading zero, except the number 0 itself.
+
+Example
+Input:
+
+List 1: 3→4→2 (Represents the number 342)
+
+List 2: 4→6→5 (Represents the number 465)
+
+Operation:
+
+342
++465
+807
+​
+ 
+​
+note sizes can be differnt 
+
+
+
+lentgh can be differnt 
+
+
+
+
+
+Soln-->
+
+
+store addrs of node and place value 
+
+if place value of 1st is more increase 2nd list by 1 
+
+
+if same increase place value of both 
+
+
+while returning since place value is sae addition perform 
+
+store carry in static variable 
+
+addtion will be saved in result linked list by doind addfirst operation
+
+
+
+
+
+public class AddTwoLists {
+
+    private static class Node {
+        int data;
+        Node next;
+    }
+
+    private static class LinkedList {
+        Node head;
+        int size;
+    }
+
+    public static int addListHelper(Node one, int pv1, Node two, int pv2, LinkedList res) {
+        if (one == null && two == null) {
+            return 0;
+        }
+
+        int oc = 0;
+
+        if (pv1 > pv2) {
+            oc = addListHelper(one.next, pv1 - 1, two, pv2, res);
+        } else if (pv1 < pv2) {
+            oc = addListHelper(one, pv1, two.next, pv2 - 1, res);
+        } else {
+            oc = addListHelper(one.next, pv1 - 1, two.next, pv2 - 1, res);
+
+        int oc = addListHelper(one.next, pv1 - 1, two.next, pv2 - 1);
+        int data = one.data + two.data + oc;
+
+        int nd = data % 10;
+        int nc = data / 10;
+
+        res.addFirst(nd);
+        return nc;
+        }
+        
+ 
+    }
+
+
+//upper function is returing carry
+
+    public static LinkedList addTwoLists(LinkedList one, LinkedList two) {
+        LinkedList res = new LinkedList();
+        
+        int oc = addListHelper(one.head, one.size, two.head, two.size, res);
+
+        // Logic to handle the final carry 'oc' and prepend a node 
+        // to 'res' if oc > 0 would go here.
+
+        return res;
+    }
+}
+
+
+
+****************************************************************************************************
+
+

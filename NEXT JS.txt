@@ -1,0 +1,135 @@
+NEXT JS
+
+***************************************************
+
+Route.js 
+
+
+export function GET() {
+  console.log("Running GET route handler.");
+  return new Response("Hello World");
+}
+
+
+Response is contruction function 
+
+import todosData from "../todos";
+
+export function GET() {
+  console.log("Running GET route handler.");
+  return new Response(JSON.stringify(todosData), {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+}
+**************************************************
+
+GET BY ID
+
+import todos from "../../../todos";
+
+export async function GET(_, { params }) {
+  const { id } = await params;
+  const todo = todos.find((todo) => id == todo.id);
+
+  if (!todo) {
+    return Response.json({ error: "Todo not found" });
+  }
+  
+  return Response.json(todo);
+}
+
+
+**************************************************************************************************************
+POST 
+
+
+from network we are sending stream of data instantly it is not available as js object hence request.json
+
+
+
+// route.js inside app/todos
+
+import todos from "../../../todos";
+
+export function GET() {
+  return Response.json(todos);
+}
+
+export async function POST(request) {
+  const todo = await request.json(); // <-- This is where the magic happens
+  // In a real app, you would add the 'todo' to the 'todos' array/database here
+  return Response.json(todo);
+}
+
+
+
+**************************************************************************************************************
+
+JSON.stringify(obj,['field1','field2'],1)
+
+--3rd argument is indentaion /n + space 
+
+**************************************************************************************************************
+
+Patch --when only one field we need to modify 
+
+export async function PUT(request, { params }) {
+  const editTodoData = await request.json();
+  const { id } = await params;
+  const todo = todos.find((todo) => id === todo.id);
+
+  console.log(todo);
+
+  const editedTodo = { ...todo, ...editTodoData };
+
+  todos.push(editedTodo);
+
+  await writeFile("todos.json", JSON.stringify(todos, null, 2));
+  
+  return Response.json(editedTodo);
+}
+
+**************************************************************************************************************
+
+DELETE 
+
+
+if we are not using request then we can mark first argu ment with _
+
+
+export async function DELETE(_, { params }) {
+  const { id } = await params;
+  const todoIndex = todos.findIndex((todo) => id === todo.id);
+
+  todos.splice(todoIndex, 1);
+  await writeFile("todos.json", JSON.stringify(todos, null, 2));
+  
+  return Response.json(null, {
+    status: 204,
+  });
+}
+
+
+**************************************************************************************************************
+
+Monggose connection 
+
+
+import mongoose from "mongoose";
+
+const DB_URI = "mongodb://admin:admin@localhost";
+
+await mongoose.connect(DB_URI);
+console.log("Database connected!");
+
+const db = mongoose.connection.db;
+
+export default db;
+
+
+**************************************************************************************************************
+
+
+

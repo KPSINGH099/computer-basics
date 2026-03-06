@@ -1,0 +1,96 @@
+spring boot 
+
+
+gradle --depency manager
+
+gradle init 
+
+
+
+Class: User
+------------
+- String userId
+- String name
+- String hashedPassword
+- List<Ticket> ticketsBooked
+
+
+Class: Ticket
+--------------
+- String ticketId
+- String userId
+- String source
+- String destination
+- DateTime dateOfTravel
+- Train train
+
+
+Class: Train
+-------------
+- String trainId
+- String trainName
+
+
+
+package com.ticket_booking.model;
+
+import java.util.List;
+
+public class User {
+    private String name;
+    private String password;
+    private String hashedPassword;
+    private List<Ticket> ticketsBooked;
+    private String userId;
+
+    // Getters and Setters (optional)
+    // Constructors (optional)
+}
+
+
+
+
+package com.ticket_booking.model;
+
+import java.util.Date;
+
+public class Ticket {
+    private String ticketId;
+    private String userId;
+    private String source;
+    private String destination;
+    private Date dateOfTravel;
+    private Train train;
+
+    // Getters and Setters (optional)
+    // Constructors (optional)
+}
+
+
+
+
+
+package com.ticket_booking.model;
+
+import java.sql.Time;
+import java.util.List;
+import java.util.Map;
+
+public class Train {
+    private String trainId;
+    private String trainName;
+    private List<Integer> seats;
+    private Map<String, Time> stationTimes;
+
+    // Getters and Setters (optional)
+    // Constructors (optional)
+}
+
+
+
+when everything inside same package so we can import it 
+
+
+
+****************************************************************
+

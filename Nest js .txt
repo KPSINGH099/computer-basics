@@ -1,0 +1,1711 @@
+Nest js 
+
+
+Typescript first --->js 
+
+js executed by nodejs 
+
+
+it uses modular approach 
+
+
+
+module controller 
+
+depedecy injection 
+
+
+flexitibity 
+
+
+express or fastify we can use 
+
+
+
+Testing 
+
+
+
+Test driver developen
+
+
+it is growing community
+
+
+Microservice ready 
+
+
+leading nodejs framework
+
+
+
+ability to 
+
+
+\*********************************************************************\
+
+
+#02 Setting up Development Environment | Nest JS Project & Modules 
+
+
+
+install nest js cli 
+
+
+npm install -g @nestjs/cli
+
+
+nest --version
+
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+nest new <project-name> -create next js project
+
+
+
+npm 
+yarn 
+pnpm 
+
+
+any of these package manager we can use 
+
+
+npm run start:dev
+
+
+localhost:3000
+*******************************************************************************
+
+in src folder we have file main.ts 
+
+
+so this file will be runing first
+
+Main.ts
+
+
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module';
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  await app.listen(3000);
+}
+bootstrap();
+
+*********************************************************************************
+'
+
+
+controller
+import { Controller, Get } from '@nestjs/common';
+import { AppService } from './app.service';
+
+@Controller()
+export class AppController {
+  constructor(private readonly appService: AppService) {}
+
+  @Get()
+  getHello(): string {
+    return this.appService.getHello();
+  }
+}
+
+
+************************************************************************
+
+service
+
+
+import { Injectable } from '@nestjs/common';
+
+@Injectable()
+export class AppService {
+  getHello(): string {
+    return 'Hello World!';
+  }
+}
+
+
+
+***********************************************************************
+
+
+
+
+package.json--metadata about project
+
+script
+dependecy
+dev depedecy
+
+desciption
+
+name of project
+
+author
+
+
+node dist/main-->so given code is compiled to js code that is available in this mode
+
+
+
+TSCONFIG.JSON
+
+
+configuration file for typescript
+
+
+
+eg
+target 
+
+
+
+which version 
+
+output directory
+
+
+nest-cli.json
+
+
+config file for nest js project
+
+
+test folder---unit and integration test
+
+
+************************************************************************
+
+import { Module } from '@nestjs/common';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+
+@Module({
+  imports: [],
+  controllers: [AppController],
+  providers: [AppService],
+})
+export class AppModule {}
+
+
+***********************************************************************
+
+
+
+
+How Nest JS App Bootstraps | Nest JS Project & Modules |
+
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module';
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  await app.listen(3000);
+}
+bootstrap();
+
+
+
+
+from main.ts all other components of nest js are bootstrapped
+
+
+Nestfactory ---is imported
+
+appmodule is also imported
+
+
+bootstrap function is created and run asyncronously 
+
+
+on nestfactory we are calling create method
+
+
+
+on that method we are passing root module of our application as argument
+
+
+this is going to create instace of appmodule
+
+
+so that nestjs instance is aware of appmodule
+
+
+@module--is decorator
+
+
+
+
+import { Module } from '@nestjs/common';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+
+@Module({
+  imports: [],
+  controllers: [AppController],
+  providers: [AppService],
+})
+export class AppModule {}
+
+
+
+
+user defined modules must be inside import array 
+
+
+
+every module 
+
+has 2 important 
+
+module controller 
+
+&& 
+
+services
+
+
+
+
+import { Controller, Get } from '@nestjs/common';
+import { AppService } from './app.service';
+
+@Controller()
+export class AppController {
+  constructor(private readonly appService: AppService) {}
+
+  @Get()
+  getHello(): string {
+    return this.appService.getHello();
+  }
+}
+
+
+
+
+
+inside appcontroller class  we are injecting instace of app service class
+
+
+export class AppController {
+  constructor(private readonly appService: AppService) {}
+
+
+by calling constructor like this 
+
+
+*********************************************************************
+
+
+#06 What is a Module | Nest JS Project & Modules | A Complete Nest JS Course
+
+
+
+Modules are the fundamental building-block of a NestJS application. 
+They encapsulate related controllers, services, providers, and other components. 
+They promote code organization, reusability, and testability.
+
+Key Concepts of NestJS Modules:
+- Modularity: Modules break down the application into smaller, self-contained units, making it easier to manage and understand.
+- Dependency Injection: NestJS uses dependency injection to provide modules with the necessary dependencies, promoting loose coupling and testability.
+- Providers: Providers can be services, controllers, or other classes that are managed by the module.
+- Exports: Modules can export providers and other components that can be used by other modules.
+
+
+
+
+
+users.module.ts
+
+
+auth.module.ts
+
+
+Module Structure Example (User.Module.ts):
+
+- Module (users.module.ts)
+- Controller (users.controller.ts)
+- Service (users.service.ts)
+- Test File (users.controller.spec.ts)
+- Model (users.entity.ts)
+
+
+
+*************************************************************************************
+
+
+
+entity--model file
+
+with mogodb schema.ts
+
+
+for typeorm use entity file
+
+************************************
+NestJS Module Guidelines:
+
+- Module File: Create a file with the module name. By convention, the module file name should include "module" in it, which specifies that the file contains a module class.
+
+- Module Class: A module is simply a TypeScript class decorated with the @Module decorator.
+
+- Import Module: The module class must be imported into the root module of your NestJS application.
+
+
+two differnt user modules can be also connected
+
+
+***********************************************************************
+
+
+How to Create a Module | Nest JS Project & Modules |
+
+
+NestJS Modular Architecture Flow:
+
+- Main.ts → Entry point of the application
+- AppModule → Root module that imports other modules
+- UserModule → Feature module imported by AppModule
+- TweetModule → Feature module imported by AppModule
+- UserModule ↔ TweetModule → Mutual dependency or interaction
+
+
+
+
+inside src folder
+
+
+
+crete new folder
+
+
+let say call it users
+
+users.module.ts
+
+
+user define module
+
+import { Module } from "@nestjs/common";
+
+@Module({})
+export class UserModule {}
+
+
+
+
+
+
+Appmodule
+
+
+
+import { Module } from '@nestjs/common';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+
+@Module({
+  imports: [],
+  controllers: [AppController],
+  providers: [AppService],
+})
+export class AppModule {}
+
+
+
+import user module into appmodule
+
+
+import { Module } from '@nestjs/common';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+import { UserModule } from './users/users.module';
+
+@Module({
+  imports: [UserModule],
+  controllers: [AppController],
+  providers: [AppService],
+})
+export class AppModule {}
+
+
+
+
+using nest js cli also we can create module
+
+
+nest g module <module name>
+
+it will automatically create empty module and import
+
+************************************
+
+How to Create a Controller | Nest JS Project & Modules
+
+
+
+create file with name
+
+
+users.controller.ts
+
+
+
+
+@controller should be used
+
+
+
+import { Controller } from "@nestjs/common";
+
+@Controller()
+export class UsersController {
+}
+
+
+
+
+
+
+we can also pass path ---to this controller
+
+
+
+question how to make nest js aware about usercontroller 
+
+
+import inside usermodule
+
+
+ussers.modle.ts
+
+import { Module } from "@nestjs/common";
+import { UsersController } from "./users.controller";
+
+@Module({
+  controllers: [UsersController]
+})
+export class UsersModule {
+
+}
+
+
+we can also create controller using cli
+
+
+nest g controller tweet
+
+
+automatically tweet.controller.ts file created 
+
+
+
+*********************************************************************
+
+Working with Route Decorators | Nest JS Project & Modules
+
+
+
+import { Controller, Get } from "@nestjs/common";
+
+@Controller('users')
+export class UsersController {
+
+    @Get()
+    getUsers() {
+        return 'You made a GET request to get all users!';
+    }
+}
+
+
+
+Note method name could be anything but we uses getusers because it is more descriptive
+
+
+
+
+@GET 
+@POST
+@PUT
+
+
+
+
+***********************************************************************
+
+12 How to Create a Service | Nest JS Project & Modules
+
+
+export class UsersService {
+    users: { id: number, name: string, age: number, gender: string, isMarried: boolean }[] = [
+        { id: 1, name: 'john', age: 28, gender: 'male', isMarried: false },
+        { id: 2, name: 'mark', age: 32, gender: 'male', isMarried: true }
+    ]
+
+    getAllUsers() {
+        return this.users;
+    }
+
+    getUserById(id: number) {
+        return this.users.find(x => x.id === id);
+    }
+
+    createUser(user: { id: number, name: string, age: number, gender: string, isMarried: boolean }) {
+        this.users.push(user);
+    }
+}
+
+
+NOW TO USE IT inside controller class 
+
+we can create instance of user service class inside user controller 
+
+
+but like this we it will create tightly coupled
+
+
+
+we can ask nest js to inject instance of user service class whenver it is required in user controller 
+
+
+
+
+
+
+import { Controller, Get, Post } from "@nestjs/common";
+import { UsersService } from "./users.service";
+
+// http://localhost:3000/users
+
+@Controller('users')
+export class UsersController {
+
+  @Get()
+  getUsers() {
+    const usersService = new UsersService();
+    return usersService.getAllUsers();
+  }
+
+  @Post()
+  createUser() {
+    return 'A new user has been created!';
+  }
+}
+
+
+
+
+
+************************************************************************
+
+Reading Route Parameter Value | Nest JS Project & Modules |
+
+
+eg GETUSERBYID
+
+
+users/male/location
+
+
+@Get(':id/:name/:gender?')
+getUserById() {
+}
+
+
+
+
+gender is optional here
+
+
+
+@Get(':id/:name/:gender?')
+getUserById(@Param() param: any) {
+  console.log(param);
+}
+
+
+
+
+{ id: '1', name: 'john', gender: 'male' }
+
+
+
+
+@Get(':id/:name/:gender?')
+getUserById(@Param('id') param: any) {
+  console.log(param);
+}
+
+
+
+we are assigning value of id parameter to param here 
+
+
+
+
+import { Controller, Get, Param } from "@nestjs/common";
+
+@Controller('users')
+export class UsersController {
+
+  @Get(':id/:name/:gender?')
+  getUserById(
+    @Param('id') id: string,
+    @Param('name') name: string,
+    @Param('gender') gender?: string,   // optional
+  ) {
+    console.log('ID:', id);
+    console.log('Name:', name);
+    console.log('Gender:', gender);
+
+    return { id, name, gender };
+  }
+}
+
+************************************************************************
+
+
+adding + will convert it to number type
+
+
+import { Controller, Get, Param } from "@nestjs/common";
+import { UsersService } from "./users.service";
+
+@Controller('users')
+export class UsersController {
+
+  @Get(':id')
+  getUserById(@Param('id') id: any) {
+    const usersService = new UsersService();
+    usersService.getUserById(+id); // +id converts string to number
+  }
+}
+
+
+
+
+************************************************************************
+
+
+Reading Query String Value | Nest JS Project & Modules | A Complete Nest JS Course
+
+
+
+Why Both Exist
+Route params → identify which resource you want.
+
+Query params → specify how you want that resource or collection.
+
+Think of it like this:
+
+/users/101 → “Give me user with ID 101.”
+
+/users?gender=male&isMarried=false → “Give me all users filtered by gender and marital status.”
+
+
+
+@Get(':id/:name/:gender?')
+
+
+
+
+
+
+
+in query params if we dont have value for given  filter then it will return all response 
+
+
+
+import { Controller, Get, Query } from "@nestjs/common";
+import { UsersService } from "./users.service";
+
+@Controller('users')
+export class UsersController {
+
+  @Get()
+  getUsers(@Query() query: any) {
+    const usersService = new UsersService();
+    console.log(query);
+    return usersService.getAllUsers();
+  }
+}
+
+
+
+so all query should be printed 
+
+
+
+users?gender=male&ismale=true
+
+import { Controller, Get, Query } from "@nestjs/common";
+import { UsersService } from "./users.service";
+
+@Controller('users')
+export class UsersController {
+
+  @Get()
+  getUsers(@Query('gender') gender: any) {
+    const usersService = new UsersService();
+    console.log(gender);
+    return usersService.getAllUsers();
+  }
+}
+
+
+
+here we are just extracting gender from query 
+
+
+
+******************************************************************************
+
+What are Pipes in Nest JS | Pipes & Dependency Injection 
+
+
+Pipes in NestJS:
+- Functions that run before controller methods.
+- They can transform or validate incoming data.
+- Purpose: ensure data is clean, safe, and in the right format.
+
+Common uses:
+1. Validation → check if data meets rules (e.g., id must be a number).
+2. Transformation → convert data into correct type (e.g., string "123" → number 123).
+3. Sanitization → remove unwanted or unsafe values.
+
+Examples:
+- ParseIntPipe → converts string to number.
+- ValidationPipe → checks DTOs against class-validator rules.
+
+Flow:
+Request → Pipe → Controller Method
+
+
+
+incomin req-->users/191/------>other layers---->pipes---->controller
+
+
+
+
+
+******************************************************************************
+
+
+Built in Pipes of Nest JS | Nest JS Pipes & Dependency Injection |
+
+
+
+
+validationpipe---to create custom pipe
+
+parseintpipe---converts a value to integer type
+
+
+parsefloatpipe
+
+parseboolpipe
+
+parsearraypipe
+
+
+
+parsearraypipe
+
+parseuuidpipe
+
+
+parseenuumpipe
+
+
+
+import { Controller, Get, Param, ParseIntPipe } from "@nestjs/common";
+import { UsersService } from "./users.service";
+
+@Controller('users')
+export class UsersController {
+  constructor(private readonly usersService: UsersService) {}
+
+  @Get(':id')
+  getUserById(@Param('id', ParseIntPipe) id: number) {
+    return this.usersService.getUserById(id);
+  }
+}
+
+
+
+
+implemets pagination
+
+
+users?limit=10&page=1
+
+show 10 users in page 1
+
+import { Controller, Get, Query, ParseIntPipe } from "@nestjs/common";
+import { UsersService } from "./users.service";
+
+@Controller('users')
+export class UsersController {
+  constructor(private readonly usersService: UsersService) {}
+
+  @Get()
+  getUsers(
+    @Query('limit', ParseIntPipe) limit: number,
+    @Query('page', ParseIntPipe) page: number,
+  ) {
+    console.log(limit, page);
+    return this.usersService.getAllUsers();
+  }
+}
+
+
+
+
+
+let say if users?limit=10&page=1 this query param not provided use default value 
+
+import { Controller, Get, Query, ParseIntPipe, DefaultValuePipe } from "@nestjs/common";
+import { UsersService } from "./users.service";
+
+@Controller('users')
+export class UsersController {
+  constructor(private readonly usersService: UsersService) {}
+
+  @Get()
+  getUsers(
+    @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+  ) {
+    console.log(limit, page);
+    return this.usersService.getAllUsers();
+  }
+}
+
+
+****************************************************************************************************************************************
+
+
+
+
+to validate large request body 
+
+
+
+DTO---->dto is nothing but typescript class 
+
+here we specify the properties which we want to recieve for give request 
+
+
+
+
+
+inside users folder 
+
+
+create dto folder 
+
+create-user.dto.ts
+
+
+for creating user we can have differnt dto 
+
+
+differnt dto for fetching user
+
+differnt dto for deleting 
+
+
+create-user.dto.ts
+
+export class CreateUserDto {
+  id: number;
+  name: string;
+  gender: string;
+  email: string;
+  isMarried: boolean;
+}
+
+
+
+npm i class-validator
+
+
+
+
+Now each of these decorators take options argument to configure error message 
+
+
+import { IsEmail, IsNotEmpty, IsOptional, IsString, MinLength } from "class-validator";
+
+export class CreateUserDto {
+  id: number;
+
+  @IsString({ message: 'Name should be a string value.' })
+  @IsNotEmpty()
+  @MinLength(3)
+  name: string;
+
+  @IsString()
+  @IsOptional()
+  gender?: string;
+
+  @IsEmail()
+  email: string;
+
+  isMarried: boolean;
+}
+
+
+
+isoptional means isoptional;
+
+*****************************************************************************************************************************************
+
+Connecting DTO to Route Method | Pipes & Dependency Injection
+
+
+
+npm i class transformer
+
+
+import validationpipe
+
+
+import { Controller, Post, Body, ValidationPipe } from '@nestjs/common';
+import { CreateUserDto } from './dtos/create-user.dto';
+
+@Post()
+createUser(@Body(new ValidationPipe()) user: CreateUserDto) {
+  this.usersService.createUser(user);
+  return 'A new user with id ' + user.id + ' has been created!';
+}
+
+
+
+******************************************************************************
+
+Global Pipes | Pipes & Dependency Injection | A Complete Nest JS Course
+
+
+
+to make given class validator 
+
+
+global validator
+
+
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module';
+import { ValidationPipe } from '@nestjs/common';
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  app.useGlobalPipes(new ValidationPipe());
+  await app.listen(3000);
+}
+bootstrap();
+
+
+
+
+
+
+
+
+matlab har bar ek ek controller k pass jake hume ye validationpipe nhi set krna hoga kyki ab gloabbly set ho gya h lets use the provided dto
+
+
+
+
+******************************************************************************
+Configuring Validation Pipe | Pipes & Dependency Injection
+
+
+{
+  "id": 4,
+  "name": "john",
+  "email": "john@gmail.com",
+  "gender": "male",
+  "isMarried": false,
+  "age": 20
+}
+
+
+
+
+
+let say with given dto we have given new field in object 
+
+ just use this syntax
+
+
+in main.ts
+
+  app.useGlobalPipes(new ValidationPipe({
+    whitelist: true,
+  }));
+
+
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module';
+import { ValidationPipe } from '@nestjs/common';
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  
+  app.useGlobalPipes(new ValidationPipe({
+    whitelist: true,
+  }));
+
+  await app.listen(3000);
+}
+bootstrap();
+
+
+
+with this configuration since we have extra param our app will throw error
+
+app.useGlobalPipes(new ValidationPipe({
+    whitelist: true,
+    forbidNonWhitelisted: true,
+  }));
+
+
+
+
+@Post()
+createUser(@Body() user: CreateUserDto) {
+  // this.usersService.createUser(user);
+  console.log(typeof user);
+  return 'A new user has been created!';
+}
+
+
+
+
+
+o/p
+
+
+
+object
+
+
+
+
+
+app.useGlobalPipes(new ValidationPipe({
+    whitelist: true,
+    forbidNonWhitelisted: true,
+    transform: true,
+  }));
+
+
+
+
+//now it will get validated as well transformded 
+
+now o/p is createUser
+
+******************************************************************************
+
+
+ Using DTO with Route Parameter | Pipes & Dependency Injection 
+
+
+import { Controller, Get, Query, Param, ParseBoolPipe, ParseIntPipe, DefaultValuePipe } from "@nestjs/common";
+import { UsersService } from "./users.service";
+
+@Controller('users')
+export class UsersController {
+  constructor(private readonly usersService: UsersService) {}
+
+  @Get(':isMarried?')
+  getUsers(
+    @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+    @Param('isMarried', ParseBoolPipe) isMarried: boolean,
+  ) {
+    console.log(isMarried);
+    return this.usersService.getAllUsers();
+  }
+}
+
+
+
+
+so even if i have make this route param as optional but if i am using pipie here it will make it as required only our is basicaally going to thrown an errror 
+
+
+
+so create dto
+
+
+get-user-param-dto
+
+import { IsBoolean, IsOptional } from "class-validator";
+
+export class GetUserParamDto {
+  @IsBoolean()
+  @IsOptional()
+  isMarried: boolean;
+}
+
+
+
+
+import { Controller, Get, Query, Param, ParseIntPipe, DefaultValuePipe } from "@nestjs/common";
+import { UsersService } from "./users.service";
+import { GetUserParamDto } from "./dtos/get-user-param.dto";
+
+@Controller('users')
+export class UsersController {
+  constructor(private readonly usersService: UsersService) {}
+
+  @Get(':isMarried?')
+  getUsers(
+    @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+    @Param() param: GetUserParamDto,
+  ) {
+    console.log(param);
+    return this.usersService.getAllUsers();
+  }
+}
+
+
+
+
+user/true
+
+
+still we will get error because by default we get it as string 
+
+
+in route param
+
+so convert to bollean at dto level
+
+
+
+import { IsBoolean, IsOptional } from "class-validator";
+import { Type } from "class-transformer";
+
+export class GetUserParamDto {
+  @IsBoolean()
+  @IsOptional()
+  @Type(() => Boolean)
+  isMarried: boolean;
+}
+
+
+
+******************************************************************************
+
+Using Mapped Types with DTO | Pipes & Dependency Injection |
+
+
+to organize dto in better way 
+
+
+patch -->partially update a resource
+
+create user dto can not be used here 
+
+only specific 
+
+need to send
+
+
+
+
+{
+  "id": 4,
+  "name": "john",
+  "email": "john@gmail.com",
+  "gender": "male",
+  "isMarried": false,
+  "age": 20
+}
+
+
+
+REQ
+
+
+URL:
+http://localhost:3000/users
+
+Request Body (PATCH):
+{
+  "email": "john1@gmail.com",
+  "isMarried": true
+}
+
+
+
+
+export class CreateUserDto {
+  id: number;
+
+  @IsString({ message: 'Name should be a string value.' })
+  @IsNotEmpty()
+  @MinLength(3)
+  name: string;
+
+  @IsString()
+  @IsOptional()
+  gender?: string;
+
+  @IsEmail()
+  email: string;
+
+  isMarried: boolean;
+}
+
+
+Now crete user dto is something like this so app will throw error 
+
+⚡ Behavior when sending less than DTO fields
+If you send fewer fields than defined in the DTO, no error is thrown as long as those missing fields are marked @IsOptional().
+
+If a field is required (no @IsOptional()), then validation will fail and NestJS will throw a BadRequestException.
+
+
+Not because of main.ts 
+
+but because of dto
+
+
+import { IsBoolean, IsEmail, IsNotEmpty, IsNumber, IsOptional, IsString, MinLength } from "class-validator";
+
+export class UpdateUserDto {
+  @IsNumber()
+  @IsOptional()
+  id?: number;
+
+  @IsString({ message: 'Name should be a string value.' })
+  @IsNotEmpty()
+  @MinLength(3, { message: 'Name should have a minimum of 3 characters.' })
+  @IsOptional()
+  name?: string;
+
+  @IsString()
+  @IsOptional()
+  gender?: string;
+
+  @IsEmail()
+  @IsOptional()
+  email?: string;
+
+  @IsBoolean()
+  isMarried: boolean;
+}
+
+import { Controller, Patch, Body } from "@nestjs/common";
+import { UpdateUserDto } from "./dtos/update-user.dto";
+
+@Controller('users')
+export class UsersController {
+  @Patch()
+  updateUser(@Body() body: UpdateUserDto) {
+    console.log(body);
+    // Example: call service to update user
+    // return this.usersService.updateUser(body);
+  }
+}
+
+
+
+
+
+DRY PRINCIPLE IS BREAKE HERE 
+
+
+
+
+
+So used mapped type 
+
+
+
+npm i @nestjs/mapped-types
+
+
+
+now it will take all the properties of createuserdto
+
+
+and add it to updateuserdto class 
+
+
+and it will maintain all validations added as properties on createuserdto
+
+
+and each properties of updateuserdto will be optional
+
+
+import { PartialType } from "@nestjs/mapped-types";
+import { CreateUserDto } from "./create-user.dto";
+
+export class UpdateUserDto extends PartialType(CreateUserDto) {}
+
+
+
+
+******************************************************************************
+Understanding Dependency Injection | Pipes & Dependency Injection | 
+
+
+so instance create krk explicitly call krna isse tightly coupled bna deta h 
+
+
+import { Controller, Get, Query, Param, ParseIntPipe, DefaultValuePipe } from "@nestjs/common";
+import { UsersService } from "./users.service";
+import { GetUserParamDto } from "../dtos/get-user-param.dto";
+import { UpdateUserDto } from "../dtos/update-user.dto";
+
+@Controller('users')
+export class UsersController {
+  usersService: UsersService;
+
+  constructor() {
+    this.usersService = new UsersService();
+  }
+
+  @Get(':isMarried')
+  getUsers(
+    @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+    @Param() param: GetUserParamDto,
+  ) {
+    console.log(param);
+    return this.usersService.getAllUsers();
+  }
+}
+
+
+
+
+nest js se depedecy injection krwayenge 
+
+
+For usercontroller class user service is its dependecy 
+
+
+nest js should inject its depedency automatically
+
+Dependency injection is a software design pattern that involves passing dependencies (objects or services) into an object rather than the object creating them itself. This promotes loose coupling, making the code more modular, testable, and maintainable.
+
+
+make   service claasss injectable
+
+
+
+user.service.ts
+
+import { Injectable } from "@nestjs/common";
+
+@Injectable()
+export class UsersService {
+  users: { id: number, name: string, email: string, gender: string, isMarried: boolean }[] =
+  [
+    {id: 1, name: 'john', email: 'john@gmail.com', gender: 'male', isMarried: false},
+    {id: 2, name: 'mark', email: 'mark@gmail.com', gender: 'male', isMarried: true},
+    {id: 3, name: 'sarah', email: 'sarah@gmail.com', gender: 'female', isMarried: false}
+  ]
+
+  getAllUsers() {
+    return this.users;
+  }
+
+  getUserById(id: number) {
+    return this.users.find(x => x.id === id);
+  }
+
+  createUser(user: { id: number, name: string, email: string, gender: string, isMarried: boolean }) {
+    this.users.push(user);
+  }
+}
+
+
+
+@Injectable this class can be injectable to any other class by nest js
+
+
+we also need to provide the service from somewhere 
+
+
+
+
+
+
+user.module.ts
+
+
+
+import { Module } from "@nestjs/common";
+import { UsersController } from "./users.controller";
+import { UsersService } from "./users.service";
+
+@Module({
+  controllers: [UsersController],
+  providers: [UsersService]
+})
+export class UsersModule {
+
+}
+
+
+
+Now inject it inside user controller 
+
+
+export class UsersController {
+  constructor(private usersService: UsersService) {
+
+  }
+}
+
+here userservice property is assigned 
+
+
+******************************************************************************
+
+******************************************************************************
+
+ypes of Dependency in Nest JS | Pipes & Dependency Injection | 
+
+
+
+
+******************************************************************************
+we can use 
+
+any db 
+
+here 
+
+
+
+
+client--->controller---service--ORM--DB
+
+
+ORM is used by service 
+
+
+to perform crud operation 
+
+
+ROLE OF service is to pass relavant information of db 
+
+
+
+TYPEORM ---SQL{{even this is also can handle mongodb}}
+
+MYSQL--
+
+
+
+MONGOOSE--Mongodb 
+
+
+
+Other orms 
+prisma
+mikrorm
+sequelize 
+
+
+
+What is ORM ?
+
+Object Relation Mapping
+
+
+ORM CAN BE DEVIDED INTO 2 PARTS 
+
+1st part we write typescript code 
+
+2 is SQL QUERY 
+
+
+
+now typeorm will generate SQL QUERY  BASED ON OUR TYPESCRIPT CODE 
+
+
+
+******************************************************************************
+
+Connecting to PostgreSQL Database | Working with SQL Database
+
+
+
+npm install typeorm @nestjs/typeorm pg 
+
+
+pg ---datanase driver 
+
+
+
+
+
+
+
+
+etity 
+
+
+based on this tables will created in database 
+
+
+
+syncronize ---only in dev mode automatically create schema 
+
+
+import { Module } from '@nestjs/common';
+import { AppController } from './app.controller';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { AppService } from './app.service';
+import { UsersModule } from './users/users.module';
+import { TweetModule } from './tweet/tweet.module';
+import { AuthModule } from './auth/auth.module';
+
+@Module({
+  imports: [UsersModule, TweetModule, AuthModule, TypeOrmModule.forRoot({
+    type: 'postgres',
+    entities: [],
+    synchronize: true
+  })],
+  controllers: [AppController],
+  providers: [AppService],
+})
+export class AppModule {}
+
+
+
+in app.module.ts
+
+import { Module } from '@nestjs/common';
+import { AppController } from './app.controller';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { AppService } from './app.service';
+import { UsersModule } from './users/users.module';
+import { TweetModule } from './tweet/tweet.module';
+import { AuthModule } from './auth/auth.module';
+
+@Module({
+  imports: [
+    UsersModule, 
+    TweetModule, 
+    AuthModule, 
+    TypeOrmModule.forRoot({
+      type: 'postgres',
+      entities: [],
+      synchronize: true,
+      host: 'localhost',
+      port: 5432,
+      username: 'postgres',
+      password: 'admin1234',
+      database: 'nestjs'
+    })
+  ],
+  controllers: [AppController],
+  providers: [AppService],
+})
+export class AppModule {}
+
+
+
+
+inside .forroot method we give configuration
+
+
+************************************************************************
+
+
+
+Asynchronous Connection | Working with SQL Database 
+
+
+
+
+
+
+Gemini said
+Here is the notepad-friendly text version of the content from the screenshots provided:
+
+Synchronous Connection
+A synchronous connection establishes a direct, immediate link between your application and the database.
+
+When your code requests data, the execution halts until the database responds.
+
+This blocking behavior can impact application performance, especially with time-consuming queries.
+
+
+
+
+
+.forrootasync method call it 
+
+
+import { Module } from '@nestjs/common';
+import { AppController } from './app.controller';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { AppService } from './app.service';
+import { UsersModule } from './users/users.module';
+import { TweetModule } from './tweet/tweet.module';
+import { AuthModule } from './auth/auth.module';
+
+@Module({
+  imports: [
+    UsersModule, 
+    TweetModule, 
+    AuthModule, 
+    TypeOrmModule.forRootAsync({
+      useFactory: () => ({
+        type: 'postgres',
+        entities: [],
+        synchronize: true,
+        host: 'localhost',
+        port: 5432,
+        username: 'postgres',
+        password: 'admin1234',
+        database: 'nestjs'
+      })
+    })
+  ],
+  controllers: [AppController],
+  providers: [AppService],
+})
+export class AppModule {}
+
+
+
+
+
+this method also allow depedecy injection 
+************************************************************************
+
+Understanding Repository Pattern | Working with SQL Database
+
+
+Repository Pattern
+The Repository Pattern is a design pattern that acts as an intermediate between your business logic & the ORM.
+
+It provides an abstraction layer for accessing and manipulating data in the database.
+
+
+
+
+
+
+entity.ts
+repositry.ts
+
+

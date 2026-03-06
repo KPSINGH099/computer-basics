@@ -1,0 +1,1211 @@
+Array
+
+
+Need to do
+check variation of sum & diff of array problem
+
+
+
+declaration --->int [] marks;
+allocation of space --->marks=new int[5];
+
+declaraction + allocation can be together as well;
+
+Q1.----span of array----
+
+diffenrcen between max and min
+
+O(N)
+
+1. declare two variable max and min
+
+2. loop through array to find element which is max than max 
+& less than min
+
+
+Q2.----------Find element in array---------------
+
+1 . loop through array return index
+
+
+Q3-------------Bar Chart------------------imp
+
+array=[3,2,1] create bar like this
+
+*
+*  *
+*  * * 
+
+imagine as 2d array
+
+O(n) ----square
+
+1 find the max of array
+
+2 if element >
+
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> array = {3, 2, 1};
+    int max_height = 0;
+
+    // Find the maximum height
+    for (int val : array) {
+        if (val > max_height)
+            max_height = val;
+    }
+
+    // Loop from top (max_height) to bottom (1)
+    for (int row = max_height; row >= 1; --row) {
+        for (int col = 0; col < array.size(); ++col) {
+            if (array[col] >= row)
+                cout << "* ";
+            else
+                cout << "  ";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+
+
+solution ---https://www.youtube.com/watch?v=L-0IxqvYQKs&list=PL-Jc9J83PIiHOV7lm2uSw4ZiVsIRsGS6r&index=24
+
+
+
+Q4-------sum of two aray------
+
+1 .if size of array same
+
+let x=[1,2,3,4]
+let y=[1,2,3,4]
+
+let sum=Array(4).fill(0);
+
+let i=0;
+let j=0;
+let z=0
+
+while(i<x.length && j<y.length ){
+    
+    sum[z]=x[i]+y[j];
+    i++;
+    j++;
+    z++;
+}
+
+console.log(sum)
+
+
+----imp----
+in js how do i declare array of length 4 and intialize with all 0
+
+let arr = Array(4).fill(0);
+
+
+C----int arr[4] = {0};  // initializes all elements to 0
+
+C++---#include <vector>
+std::vector<int> arr(4, 0);  // size 4, all initialized to 0
+
+
+Q4-------diff of two aray------
+
+1 .if size of array same
+
+
+Q5------reverse array
+
+let x=[1,2,3,4]
+let i=x.length-1;
+let arr = Array(4).fill(0);
+let j=0;
+
+while(i>=0 && j<arr.length){
+    arr[j]=x[i];
+    j++;
+    i--;
+}
+
+console.log(arr)
+
+
+-----imp without using arr--
+
+
+let x = [1, 2, 3, 4];
+let i = 0;
+let j = x.length - 1;
+
+while (i < j) {
+    // Swap elements
+    let temp = x[i];
+    x[i] = x[j];
+    x[j] = temp;
+    
+    i++;
+    j--;
+}
+
+console.log(x); // [4, 3, 2, 1]
+
+
+
+let x = [1, 2, 3, 4];
+let i = 0, j = x.length - 1;
+
+while (i < j) {
+    [x[i], x[j]] = [x[j], x[i]];
+    i++;
+    j--;
+}
+
+console.log(x); // [4, 3, 2, 1]
+
+
+
+
+
+Q6.imp-------Rotate an array-----------
+
+
+
+
+
+k >n k <n   k<0
+
+
+a b c d e f g h
+
+
+
+Q7-----inverse array----
+
+swapp value with position
+
+
+0    1     2    3     4
+3    4     1    2     0
+
+
+0     1    2    3     4
+       2         0     1
+
+
+let x=[3,1,2,0]
+let arr = Array(4).fill(0);
+for (let i=0;i<x.length;i++){
+    arr[x[i]]=i;
+}
+console.log(arr)
+
+
+
+
+Q8imp------------subarray of array
+
+
+
+a b c
+
+a
+a b 
+a b c
+b
+b c
+c
+
+ #include <iostream>
+#include <vector>
+
+using namespace std;
+
+void generateSubarrays(vector<int>& arr) {
+    int n = arr.size();
+    
+    for (int i = 0; i < n; i++) {  // Start index
+        for (int j = i; j < n; j++) {  // End index
+            vector<int> subarray;
+            for (int k = i; k <= j; k++) {  // Collect elements
+                subarray.push_back(arr[k]);
+            }
+
+            // Print the subarray
+            cout << "[ ";
+            for (int num : subarray) {
+                cout << num << " ";
+            }
+            cout << "]" << endl;
+        }
+    }
+}
+
+int main() {
+    vector<int> arr = {1, 2, 3};
+    
+    generateSubarrays(arr);
+
+    return 0;
+}
+
+
+
+
+Q9imp--------------subset---------------------------
+a b c
+
+- - -
+- - c
+- b -
+- b c
+
+
+
+2---pow --n
+
+basically print binary from 0 to 2 pow
+
+Q10-------------binary search-------------
+
+let arrr = [1, 2, 3, 4, 5, 6, 7, 8];
+
+function binarySearch(arr, ele) {
+    let low = 0;
+    let high = arr.length - 1;
+
+    while (low <= high) {
+        let mid = Math.floor((low + high) / 2); // Mid should be recalculated in each iteration
+
+        if (arr[mid] === ele) {
+            return mid;
+        } else if (ele < arr[mid]) {
+            high = mid - 1;
+        } else {
+            low = mid + 1;
+        }
+    }
+
+    return -1; // Return -1 if the element is not found
+}
+
+
+let y=binarySearch(arrr,5);
+
+console.log(y)
+
+
+
+Q11----------Ceil and Floor------------------
+
+ciel just bigger
+
+floor just lesser number
+
+52
+
+ceil---60
+
+floor
+
+
+
+same binar search is applied
+
+
+
+let say floor=-infint
+
+let say ceil =int
+
+
+
+
+
+10 20 30 40 50 60 70 80 90
+
+
+
+
+ele 61
+
+mid=50
+
+ele>mid
+
+low=mid+1  ===floor
+
+new mid= 80
+
+ele<mid
+
+high=mid-1 ===ceil
+
+
+Q12-------------First index and last index-------
+
+
+10 20 20 20 30 40 50 60 60 60 70 70
+
+
+find first and last occurence of element using binary search
+
+last index---- first ans u get mark it as 
+
+again search in another bigger half if you got ans then 
+
+
+last point is low =high=mid
+
+Q13------------count of array in sorted array-------------
+
+last occurence - first occurence +1
+
+
+Q14--------------2D Arrays-----------------------------
+
+declaration----int[][] arr
+
+arr=new int[3][4]----->3 rows 4 column
+
+
+
+
+Row\Col |  0  1  2  3
+--------+-------------
+   0    |  0  0  0  0
+   1    |  0  0  0  0
+   2    |  0  0  0  0
+
+
+
+Memory view ---arr=new int[3][4]----->3 rows 4 column
+
+3 arrays bnao jo 4 4 4 size k arrays ka adress krennge
+
+
+
+arr ---> [ &arr[0], &arr[1], &arr[2] ]
+
+arr[0] ---> [ arr[0][0], arr[0][1], arr[0][2], arr[0][3] ]
+arr[1] ---> [ arr[1][0], arr[1][1], arr[1][2], arr[1][3] ]
+arr[2] ---> [ arr[2][0], arr[2][1], arr[2][2], arr[2][3] ]
+
+
+
+
+arr[0] = address of arr[0][0]
+arr[1] = address of arr[1][0]
+arr[2] = address of arr[2][0]
+
+
+
+
+
+Note in C	++ escape seqence must be   std::cout << "\n ";  under quotation 
+
+
+
+----------input and print it --------------------------------------------
+
+// Online C++ compiler to run C++ program online
+#include <iostream>
+
+int main() {
+    std::cout << "Try programiz.pro\n";
+
+    int m, n;
+    std::cin >> m >> n;
+
+    std::cout << "Try programiz.pro " << m << " " << n;
+
+   int arr[m][n];
+   
+   int x;
+   for (int i=0;i<m;i++){
+       for (int j=0;j<n;j++){
+          std::cin >> x;
+          arr[i][j]=x;
+       }
+   }
+
+
+ for (int i=0;i<m;i++){
+       for (int j=0;j<n;j++){
+          std::cout << arr[i][j] <<" ";
+          
+       }
+       std::cout << "\n ";
+
+   }
+    return 0;
+}
+
+
+
+
+Q15------------------Missing Number in aarray-----------------
+
+N =5
+
+1 , 2 , 4 ,5 
+
+Algo 2
+
+number which is not present in array
+
+1 sum of array 
+
+2 sum of array using n(n-1)/2
+
+step 2 - step 1
+
+
+Algo 1
+1. for given array create hash array with index 1 to 6 intialize with 0
+
+2 . while looping through above array mark 1 if element is present
+
+3 reiterate which is 0 thats ans 
+
+
+ Step 1: Create hash array from 1 to N (N=5), size = N+1 => size = 6 (index 0 to 5)
+Initialize hash[] = {0, 0, 0, 0, 0, 0}
+
+Step 2: Iterate input array and mark presence
+Input array: [1, 2, 4, 5]
+
+  -> Read 1 => hash[1] = 1  -> hash[] = {0, 1, 0, 0, 0, 0}
+  -> Read 2 => hash[2] = 1  -> hash[] = {0, 1, 1, 0, 0, 0}
+  -> Read 4 => hash[4] = 1  -> hash[] = {0, 1, 1, 0, 1, 0}
+  -> Read 5 => hash[5] = 1  -> hash[] = {0, 1, 1, 0, 1, 1}
+
+Step 3: Iterate hash[1..N] and find index with 0
+  -> hash[1] = 1  -> present
+  -> hash[2] = 1  -> present
+  -> hash[3] = 0  -> missing (Answer)
+  -> hash[4] = 1
+  -> hash[5] = 1
+
+Output: Missing number = 3
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int N = 5;
+    int arr[] = {1, 2, 4, 5};
+    
+    // Step 1: Create hash array
+    int hash[N+1] = {0}; // Initialized with 0
+    
+    // Step 2: Mark presence
+    for (int i = 0; i < N-1; i++) {
+        hash[arr[i]] = 1;
+    }
+    
+    // Step 3: Find missing number
+    for (int i = 1; i <= N; i++) {
+        if (hash[i] == 0) {
+            cout << "Missing number is: " << i << endl;
+            break;
+        }
+    }
+    
+    return 0;
+}
+
+Algo 3 using XOR 
+
+
+a^a ----xor of same number is 0
+
+0^a------0 Xor number is a
+
+
+XOR1------1^2^3^4^5
+
+XOR2------1^2^4^5
+
+XOR1*XOR2----1^2^3^4^5)*1^2^4^5--->3
+1^1=0
+
+0^3-3
+
+
+
+
+Q16 ------------Max consecutive number of 1s -----------------
+
+arr[]= [1, 1 , 0 , 0 ,0 , 1, 1, 1, 0 ,1]
+
+max consecutive 3
+
+Bruteforce
+iterate through array
+
+count=0 maxi=0
+
+if ele=1 count ++
+
+if ele =0 count=0
+
+maxi=max(maxi,count)
+
+
+
+
+
+
+Initialize: count = 0, maxi = 0
+
+Iterate through array:
+
+Index 0: arr[0] = 1  
+  -> count = count + 1 => count = 1  
+  -> maxi = max(maxi, count) => maxi = 1
+
+Index 1: arr[1] = 1  
+  -> count = count + 1 => count = 2  
+  -> maxi = max(maxi, count) => maxi = 2
+
+Index 2: arr[2] = 0  
+  -> count = 0  
+  -> maxi = 2
+
+Index 3: arr[3] = 0  
+  -> count = 0  
+  -> maxi = 2
+
+Index 4: arr[4] = 0  
+  -> count = 0  
+  -> maxi = 2
+
+Index 5: arr[5] = 1  
+  -> count = count + 1 => count = 1  
+  -> maxi = max(maxi, count) => maxi = 2
+
+Index 6: arr[6] = 1  
+  -> count = count + 1 => count = 2  
+  -> maxi = max(maxi, count) => maxi = 2
+
+Index 7: arr[7] = 1  
+  -> count = count + 1 => count = 3  
+  -> maxi = max(maxi, count) => maxi = 3
+
+Index 8: arr[8] = 0  
+  -> count = 0  
+  -> maxi = 3
+
+Index 9: arr[9] = 1  
+  -> count = count + 1 => count = 1  
+  -> maxi = max(maxi, count) => maxi = 3
+
+Final Output: maxi = 3
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int arr[] = {1, 1, 0, 0, 0, 1, 1, 1, 0, 1};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    int count = 0;
+    int maxi = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] == 1) {
+            count++;
+            if (count > maxi)
+                maxi = count;
+        } else {
+            count = 0;
+        }
+    }
+
+    cout << "Maximum consecutive 1s: " << maxi << endl;
+
+    return 0;
+}
+
+
+
+
+Q17----------find the number that appears once and another which appears twice------------------------
+
+arr=[1,1,2,3,3,4,4]
+
+
+
+Outer loop i from 0 to n-1
+
+Step-by-step:
+
+i = 0: arr[0] = 1
+    Inner loop j from 0 to n-1:
+        j=0: arr[0]=1 -> count=1
+        j=1: arr[1]=1 -> count=2
+        j=2: arr[2]=2 -> count unchanged
+        j=3: arr[3]=3 -> count unchanged
+        j=4: arr[4]=3 -> count unchanged
+        j=5: arr[5]=4 -> count unchanged
+        j=6: arr[6]=4 -> count unchanged
+    count=2 -> not unique
+
+i = 1: arr[1] = 1 (already checked, but brute force checks again)
+    Same as above: count=2 -> not unique
+
+i = 2: arr[2] = 2
+    Inner loop:
+        j=0: arr[0]=1 -> count unchanged
+        j=1: arr[1]=1 -> count unchanged
+        j=2: arr[2]=2 -> count=1
+        j=3: arr[3]=3 -> count unchanged
+        j=4: arr[4]=3 -> count unchanged
+        j=5: arr[5]=4 -> count unchanged
+        j=6: arr[6]=4 -> count unchanged
+    count=1 -> unique element found: 2
+
+**Answer: 2**
+
+(Brute force may continue, but we can break after first unique element if needed.)
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int arr[] = {1, 1, 2, 3, 3, 4, 4};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    for (int i = 0; i < n; i++) {
+        int count = 0;
+        for (int j = 0; j < n; j++) {
+            if (arr[i] == arr[j]) {
+                count++;
+            }
+        }
+        if (count == 1) {
+            cout << "The number that appears once is: " << arr[i] << endl;
+            break;
+        }
+    }
+
+    return 0;
+}
+
+
+
+
+
+Algo 2 use hashing 
+
+
+use array with size=max element
+
+
+
+Input: arr[] of size n
+
+Step 1: Find maximum element in arr[]
+    max_element = arr[0]
+    For i from 1 to n-1:
+        if arr[i] > max_element:
+            max_element = arr[i]
+
+Step 2: Create hash array of size (max_element + 1), initialize with 0
+
+Step 3: Iterate through arr[]
+    For i from 0 to n-1:
+        hash[arr[i]] += 1
+
+Step 4: Iterate through hash array
+    For i from 1 to max_element:
+        if hash[i] == 1:
+            Output i as the number that appears once
+            break
+
+
+
+
+
+Step 1: Find maximum element in arr[]
+max_element = 4
+
+Step 2: Create hash array of size max_element+1 => size = 5
+Initialize hash[] = {0, 0, 0, 0, 0}
+
+Step 3: Iterate arr[] and update frequency
+
+  arr[0] = 1 -> hash[1] += 1  -> hash[] = {0, 1, 0, 0, 0}
+  arr[1] = 1 -> hash[1] += 1  -> hash[] = {0, 2, 0, 0, 0}
+  arr[2] = 2 -> hash[2] += 1  -> hash[] = {0, 2, 1, 0, 0}
+  arr[3] = 3 -> hash[3] += 1  -> hash[] = {0, 2, 1, 1, 0}
+  arr[4] = 3 -> hash[3] += 1  -> hash[] = {0, 2, 1, 2, 0}
+  arr[5] = 4 -> hash[4] += 1  -> hash[] = {0, 2, 1, 2, 1}
+  arr[6] = 4 -> hash[4] += 1  -> hash[] = {0, 2, 1, 2, 2}
+
+Step 4: Iterate hash[] to find element with count 1
+
+hash[1] = 2 -> not unique  
+hash[2] = 1 -> unique -> answer = 2  
+hash[3] = 2  
+hash[4] = 2
+
+Output: 2
+
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int arr[] = {1, 1, 2, 3, 3, 4, 4};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    // Step 1: Find max element
+    int max_element = arr[0];
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > max_element) {
+            max_element = arr[i];
+        }
+    }
+
+    // Step 2: Create hash array
+    int hash[max_element + 1] = {0};
+
+    // Step 3: Count frequencies
+    for (int i = 0; i < n; i++) {
+        hash[arr[i]]++;
+    }
+
+    // Step 4: Find element with count 1
+    for (int i = 1; i <= max_element; i++) {
+        if (hash[i] == 1) {
+            cout << "The number that appears once is: " << i << endl;
+            break;
+        }
+    }
+
+    return 0;
+}
+
+
+
+
+Algo 3 if array contains -ve or very big number use map
+unorder or order map both we can pick 
+
+Algo 4 use XOR	
+
+
+Q18------------------------longest subarray with sum k---------------------
+
+subarray -----contiguous part of array
+
+Algo 1 create all subarray
+
+for each element create subarray 
+We will use brute force:
+
+Generate all subarrays using two loops
+
+Check sum of each subarray
+
+If sum == K, check its length and update answer
+
+
+
+// Input: arr[] of size n
+
+for (int i = 0; i < n; i++) {
+    for (int j = i; j < n; j++) {
+        // Subarray from index i to j
+        // You can process or print the subarray here
+
+        for (int k = i; k <= j; k++) {
+            print arr[k];
+        }
+
+        print newline;
+    }
+}
+
+i = 0
+
+j = 0: arr[0..0] => [1]
+j = 1: arr[0..1] => [1, 2]
+j = 2: arr[0..2] => [1, 2, 3]
+j = 3: arr[0..3] => [1, 2, 3, 4]
+
+
+
+
+
+
+Algo 2  legth variable
+
+sum 
+
+if sum >k discard element
+
+
+
+Q19imp---------------Range Addition-----------------
+
+You are given an array of size n initialized with 0.
+You are also given multiple operations of the form:
+
+
+ Problem Statement
+You are given an array of size n initialized with 0.
+
+You are given q queries.
+
+Each query is of the form:
+query[] = {l, r, val}
+where you need to add val to all elements from index l to r (inclusive).
+
+After all queries, print the final array.
+
+
+Approach: Use Difference Array
+1️⃣ Create a diff[] array of size n+1 initialized with 0.
+
+2️⃣ For each query {l, r, val}:
+
+3️⃣ After all queries, build the final array using prefix sum of diff[].
+
+
+
+Algo 
+
+O(n)
+
+n=5
+
+n+1 ---size
+
+0 0 0 0 0 0
+0 1 2 3 4 5
+
+Q1[1,3,2]
+
+1) on starting index +2 (+val)
+
+2) on ending index +1 -2 (-val)
+
+3) prefix sum
+
+
+
+
+why
+
+since we are doing prefix sum we are addind up all the impacts
+
+
+ impact
+
+
+
+
+Q20---------------------
+
+
+
+
+
+2D ARRAY
+
+
+Q1 ------------MATRIX MULTIPLICATION--------------------
+
+
+
+2 --ROWS
+
+3 COLUMN
+
+
+10 0 0
+
+0  1 20
+
+
+3 ROWS
+
+4 COLUMN
+
+
+10 1 1 1
+20 1 1 1
+3 2 0 30
+
+
+OUTPUT-----2*4
+
+1ST ROW * 1ST COLUMN
+
+
+
+for(int i=0;i<m;i++)
+int sum=0;
+{
+for(int j=0;j<n;j++)
+{
+a[i][j]
+(for int k=0;k<x;k++)
+{
+sum+=a[i][j]*b[j][k]
+
+
+}
+}
+c[i][j]=sum;
+}
+
+[ a11  a12  a13 ]
+[ a21  a22  a23 ]
+2 *3
+3*4
+
+[ b11  b12  b13  b14 ]
+[ b21  b22  b23  b24 ]
+[ b31  b32  b33  b34 ]
+
+
+[ c11  c12  c13  c14 ]
+[ c21  c22  c23  c24 ]
+
+real solun ----i,j denotes for product matrix
+
+
+for(int i=0;i<m;i++)
+int sum=0;
+{
+for(int j=0;j<n;j++)
+{
+
+r1=c1
+
+for(int k=0;k<r1;k++)
+{
+
+prd[i][j]+=one[i][k]*two[k][j]
+
+
+
+
+Matrix A (2x3):
+[ a11  a12  a13 ]
+[ a21  a22  a23 ]
+
+Matrix B (3x2):
+[ b11  b12 ]
+[ b21  b22 ]
+[ b31  b32 ]
+
+Matrix C = A * B (2x2):
+[ c11  c12 ]
+[ c21  c22 ]
+
+Where:
+c11 = a11*b11 + a12*b21 + a13*b31
+c12 = a11*b12 + a12*b22 + a13*b32
+
+c21 = a21*b11 + a22*b21 + a23*b31
+c22 = a21*b12 + a22*b22 + a23*b32
+
+
+
+
+
+
+
+Q2---------Wave traversal
+
+
+
+3 4
+
+
+
+11 12 13 14
+21 22 23 24
+31 32 33 34 
+
+
+Column 0 (↓): 11 → 21 → 31  
+Column 1 (↑): 32 → 22 → 12  
+Column 2 (↓): 13 → 23 → 33  
+Column 3 (↑): 34 → 24 → 14
+
+
+↓     ↑     ↓     ↑
+11   12   13   14
+↓     ↑     ↓     ↑
+21   22   23   24
+↓     ↑     ↓     ↑
+31   32   33   34
+
+
+
+o/p  11 21 31 32 22 12 13 23 33 34 24 14
+
+
+
+rows +
+
+rows -
+
+
+in even column rows will go from min to max
+
+in odd column it will go from max to min
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int row = 3, column = 4;
+    int matrix[3][4] = {
+        {11, 12, 13, 14},
+        {21, 22, 23, 24},
+        {31, 32, 33, 34}
+    };
+
+    cout << "Wave Traversal:" << endl;
+
+    for (int j = 0; j < column; j++) {
+        if (j % 2 == 0) {
+            // Traverse down for even columns
+            for (int i = 0; i < row; i++) {
+                cout << matrix[i][j] << " ";
+            }
+        } else {
+            // Traverse up for odd columns
+            for (int i = row - 1; i >= 0; i--) {
+                cout << matrix[i][j] << " ";
+            }
+        }
+    }
+
+    return 0;
+}
+
+
+Q3--------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+------------------vector
+
+
+
+
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> v; // creates an empty vector of ints
+}
+
+
+
+ Initialization
+
+
+std::vector<int> v1;                         // Empty vector
+std::vector<int> v2(5);                      // Vector with 5 elements (default-initialized to 0)
+std::vector<int> v3(5, 10);                  // {10, 10, 10, 10, 10}
+std::vector<int> v4 = {1, 2, 3, 4};          // Using initializer list
+std::vector<int> v5(v4);                     // Copy constructor
+
+
+
+
+| Method                  | Description                   |
+| ----------------------- | ----------------------------- |
+| `v.size()`              | Returns current size          |
+| `v.capacity()`          | Returns the capacity          |
+| `v.empty()`             | Checks if vector is empty     |
+| `v.push_back(val)`      | Adds `val` at the end         |
+| `v.pop_back()`          | Removes last element          |
+| `v.insert(pos, val)`    | Inserts `val` at `pos`        |
+| `v.erase(pos)`          | Erases element at `pos`       |
+| `v.clear()`             | Removes all elements          |
+| `v.resize(n)`           | Resizes to `n` elements       |
+| `v.front()`             | Returns first element         |
+| `v.back()`              | Returns last element          |
+| `v.at(i)`               | Safe access at index `i`      |
+| `v[i]`                  | Fast access at index `i`      |
+| `v.begin()` / `v.end()` | Iterator to beginning / end   |
+| `v.assign(n, val)`      | Assigns `val` to `n` elements |
+| `v.swap(v2)`            | Swaps contents with `v2`      |
+
+
+
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> v;
+
+    v.push_back(10);
+    v.push_back(20);
+    v.push_back(30);
+
+    cout << "Size: " << v.size() << endl;        // 3
+    cout << "First Element: " << v.front() << endl;  // 10
+    cout << "Last Element: " << v.back() << endl;    // 30
+
+    v.pop_back();  // removes 30
+
+    for (int x : v) {
+        cout << x << " ";    // 10 20
+    }
+
+    return 0;
+}
+
+
+
+terating through a vector
+
+for (int i = 0; i < v.size(); ++i)
+    cout << v[i] << " ";
+
+for (auto it = v.begin(); it != v.end(); ++it)
+    cout << *it << " ";
+
+for (int x : v)
+    cout << x << " ";
+
+
+

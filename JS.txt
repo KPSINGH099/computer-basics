@@ -1,0 +1,2948 @@
+🧱 A. Basics (1–15)
+
+What are the different data types in JavaScript?
+
+What is the difference between let, var, and const?
+
+What is hoisting in JavaScript?
+
+What is the difference between == and ===?
+
+What are truthy and falsy values?
+
+What is type coercion?
+
+What is the difference between null and undefined?
+
+Explain typeof null returning 'object'.
+
+What is the difference between function declaration and function expression?
+
+What are template literals?
+
+What is NaN? How to check if a value is NaN?
+
+What is the difference between slice() and splice()?
+
+What are default parameters in functions?
+
+How can you convert a string to a number?
+
+What is the use strict directive?
+
+🧩 B. Functions & Scope (16–30)
+
+What is the difference between global scope and block scope?
+
+What are closures? Give an example.
+
+Explain lexical scope.
+
+What are higher-order functions?
+
+What are pure functions?
+
+What are immediately invoked function expressions (IIFE)?
+
+Explain the concept of callback functions.
+
+What is recursion?
+
+What is the difference between shallow copy and deep copy?
+
+What happens when you return a function from another function?
+
+How can you memoize a function?
+
+What are arrow functions and how are they different from normal functions?
+
+Can arrow functions be used as constructors?
+
+What is the purpose of the arguments object?
+
+How does variable shadowing work in JS?
+
+⚙️ C. Objects & Prototypes (31–45)
+
+What is an object in JavaScript?
+
+How do you create objects?
+
+What is the difference between dot and bracket notation?
+
+How do you clone an object?
+
+What is the this keyword?
+
+How does this behave in arrow functions vs normal functions?
+
+What is the prototype chain?
+
+What is the difference between __proto__ and prototype?
+
+What does Object.create() do?
+
+What is prototypal inheritance?
+
+How can you check if an object has a property?
+
+How does Object.assign() work?
+
+Explain the difference between Object.freeze() and Object.seal().
+
+What is a constructor function?
+
+How can you implement inheritance manually using prototypes?
+
+🧮 D. Arrays & Iteration (46–60)
+
+What are the most used array methods in JavaScript?
+
+Difference between map(), filter(), and reduce()?
+
+What parameters do map(), filter(), and reduce() take?
+
+Difference between for, for...in, and for...of loops?
+
+What is the difference between find() and findIndex()?
+
+How do you remove duplicates from an array?
+
+How do you flatten a nested array?
+
+What is the difference between some() and every()?
+
+What is the difference between push(), pop(), shift(), unshift()?
+
+What is the difference between includes() and indexOf()?
+
+How to merge two arrays?
+
+How to convert an array-like object to an array?
+
+How to check if a variable is an array?
+
+How to sort numbers correctly in an array?
+
+What is array destructuring?
+
+🚀 E. ES6+ Features (61–75)
+
+What are ES6 modules?
+
+Difference between import and require()?
+
+What are arrow functions?
+
+What are template literals?
+
+What is object destructuring?
+
+What are rest and spread operators?
+
+What are Map and Set objects?
+
+What is Symbol?
+
+What is Promise?
+
+What is the difference between var, let, and const again in terms of hoisting?
+
+What are generators?
+
+What are iterators?
+
+What is optional chaining (?.)?
+
+What are default exports vs named exports?
+
+What is dynamic import?
+
+⚡ F. Asynchronous JavaScript (76–90)
+
+What is synchronous vs asynchronous code?
+
+What is the event loop?
+
+What are microtasks and macrotasks?
+
+What are callbacks?
+
+What are Promises and their states?
+
+How do you handle errors in Promises?
+
+What does Promise.all() do?
+
+What does Promise.race() do?
+
+What does Promise.any() do?
+
+What is async/await?
+
+How do you handle errors in async/await?
+
+What is the difference between setTimeout, setInterval, and requestAnimationFrame?
+
+Explain “callback hell” and how to avoid it.
+
+What is the difference between concurrency and parallelism?
+
+How does the call stack work in JavaScript?
+
+🌐 G. Browser & DOM (91–105)
+
+What is the DOM?
+
+Difference between document.querySelector() and getElementById()?
+
+What are event bubbling and capturing?
+
+What is event delegation?
+
+How to prevent default behavior of an event?
+
+How to stop event propagation?
+
+What is localStorage, sessionStorage, and cookies?
+
+What is the difference between synchronous and asynchronous scripts?
+
+How to make an AJAX call in JavaScript?
+
+What is Fetch API?
+
+What is CORS?
+
+What is debounce and throttle?
+
+What are Web Workers?
+
+What is the Shadow DOM?
+
+What are custom events in JavaScript?
+
+🧠 H. Advanced & Misc (106–120)
+
+What is currying in JavaScript?
+
+What is memoization?
+
+What is functional programming?
+
+What are modules and how do they work?
+
+What is garbage collection in JS?
+
+What is a WeakMap and WeakSet?
+
+How does JavaScript handle memory management?
+
+What are polyfills?
+
+What are service workers?
+
+What are data attributes (data-*)?
+
+What are tagged template literals?
+
+What is dynamic typing?
+
+What are transpilers like Babel used for?
+
+What are optional parameters and default values?
+
+How do you debug JavaScript code?
+
+💥 I. Coding & Trick Questions (121–135)
+
+What will be output of [] + [], [] + {}, and {} + []?
+
+Why does 0.1 + 0.2 !== 0.3?
+
+What will typeof NaN return?
+
+What is output of console.log(typeof null)?
+
+What is the difference between shallow and deep copy (with example)?
+
+How to empty an array without reassigning it?
+
+What is the output of console.log(a); let a = 5;?
+
+Why does console.log([] == false) return true?
+
+What happens when you do delete obj.prop?
+
+What is the difference between call(), apply(), and bind()?
+
+What is the output of console.log(1 + "2" + "2")?
+
+How to detect if a function is async?
+
+What is a microtask queue?
+
+Why does JavaScript have a single thread?
+
+What happens if you return inside a try and also in a finally block?
+
+
+1. What are the different data types in JavaScript?
+
+Answer:
+
+Primitive types: string, number, boolean, null, undefined, symbol, bigint
+
+Non-primitive: object (includes arrays, functions, dates, etc.)
+
+
+
+***************************************************
+
+var → Function Scoped
+
+It’s visible throughout the entire function where declared — even outside blocks.
+
+function demoVar() {
+  if (true) {
+    var x = 10;
+  }
+  console.log(x); // ✅ Works, prints 10
+}
+demoVar();
+
+
+
+
+let → Block Scoped
+
+let is visible only inside the block {} where declared.
+
+function demoLet() {
+  if (true) {
+    let y = 20;
+    console.log("Inside block:", y); // 20
+  }
+  console.log("Outside block:", y); // ❌ ReferenceError
+}
+demoLet();
+
+
+🧮 3️⃣ Hoisting Behavior
+🔸 var — hoisted with initialization = undefined
+console.log(a); // ✅ undefined (hoisted)
+var a = 5;
+console.log(a); // 5
+
+
+Internally, JS does:
+
+var a; // hoisted
+console.log(a); // undefined
+a = 5;
+
+
+🔹 let and const — hoisted but uninitialized (Temporal Dead Zone)
+
+Before initialization, variable exists in memory but is inaccessible → accessing it throws ReferenceError.
+
+console.log(b); // ❌ ReferenceError (TDZ)
+let b = 10;
+
+
+Same for const:
+
+console.log(c); // ❌ ReferenceError (TDZ)
+const c = 20;
+
+
+**************************************************************************************************************
+
+
+🧩 Difference between var, let, and const
+Keyword	Scope	Redeclare	Reassign	Hoisted	Temporal Dead Zone
+var	Function scope	✅ Yes	✅ Yes	Yes (initialized with undefined)	❌ No TDZ
+let	Block scope	❌ No	✅ Yes	Yes (but uninitialized, TDZ applies)	✅ Yes
+const	Block scope	❌ No	❌ No	Yes (but uninitialized, TDZ applies)	✅ Yes
+
+
+**************************************************************************************************************
+What is hoisting?
+
+Answer: JS moves declarations to the top of their scope during compilation.
+
+console.log(a); // undefined
+var a = 5;
+
+
+Here, var a is hoisted, but its initialization (=5) is not.
+
+
+
+
+**************************************************************************************************************
+🧠 What is Hoisting?
+Definition:
+Hoisting is JavaScript’s behavior of moving declarations (not initializations) to the top of their scope (either global or function scope) during the compile phase.
+✅ Only declarations are hoisted — not assignments.
+
+⚙️ 1️⃣ Variable Hoisting — var
+var declarations are hoisted and initialized with undefined at the top of their scope.
+console.log(a); // ✅ undefined
+var a = 5;
+console.log(a); // 5
+
+Internally, JS does this:
+var a;          // declaration hoisted
+console.log(a); // undefined
+a = 5;          // initialization remains in place
+
+➡️ So a exists before its definition but holds undefined.
+
+🧩 2️⃣ Hoisting with let and const
+Both let and const are also hoisted,
+but they are not initialized — they live in a Temporal Dead Zone (TDZ) from the start of the block until the declaration line is executed.
+console.log(x); // ❌ ReferenceError
+let x = 10;
+
+console.log(y); // ❌ ReferenceError
+const y = 20;
+
+So:
+
+
+They’re technically hoisted (memory allocated)
+
+
+But accessing before declaration → ReferenceError (TDZ)
+
+
+Initialization happens only when the line of code executes
+
+
+
+🧮 3️⃣ Function Hoisting
+There are two main kinds of function hoisting:
+
+
+Function Declarations
+
+
+Function Expressions (including arrow functions)
+
+
+
+A. Function Declarations — Fully Hoisted
+Entire function body is hoisted to the top of its scope.
+sayHello(); // ✅ Works
+
+function sayHello() {
+  console.log("Namaste 🙏");
+}
+
+Internally, JS behaves like:
+function sayHello() { console.log("Namaste 🙏"); }
+sayHello();
+
+✅ So function declarations are fully hoisted (definition + body).
+
+B. Function Expressions — Partially Hoisted
+If assigned to a variable (var, let, or const), only the variable declaration is hoisted, not the function value.
+🟢 With var:
+sayHi(); // ❌ TypeError: sayHi is not a function
+
+var sayHi = function() {
+  console.log("Hi!");
+};
+
+Internally:
+var sayHi;       // hoisted
+sayHi();         // ❌ sayHi = undefined → not callable
+sayHi = function() { console.log("Hi!"); };
+
+🔵 With let or const:
+sayHey(); // ❌ ReferenceError (TDZ)
+let sayHey = function() {
+  console.log("Hey!");
+};
+
+So:
+
+
+var → hoisted as undefined
+
+
+let/const → hoisted but uninitialized (TDZ)
+
+
+
+C. Arrow Functions — Same as Function Expressions
+They’re also not hoisted like declarations.
+greet(); // ❌ ReferenceError
+const greet = () => console.log("Hello!");
+
+Reason → it’s just a variable assignment, and the variable is in the TDZ until initialized.
+
+🧱 4️⃣ Class Hoisting
+Classes are hoisted, but like let and const, they are not initialized.
+Accessing them before declaration gives a ReferenceError.
+const obj = new Person(); // ❌ ReferenceError: Cannot access 'Person' before initialization
+
+class Person {}
+
+Internally, class declarations behave like:
+
+
+Declaration hoisted
+
+
+Initialization deferred until execution
+
+
+Inside the class, methods are not hoisted out of class body
+
+
+
+🔍 5️⃣ Function vs Variable Hoisting Conflict
+If both a variable and function have the same name — function wins because function declarations are hoisted before variable assignments.
+console.log(foo); // ✅ [Function: foo]
+
+var foo = 5;
+function foo() {
+  console.log("Hello");
+}
+console.log(foo); // 5
+
+Explanation:
+
+
+JS first hoists function declarations
+
+
+Then hoists variable declarations (ignored if same name)
+
+
+Variable assignment (foo = 5) happens during execution
+
+
+
+📜 6️⃣ Example Summary
+TypeHoisted?Initialized?Access Before Declarationvar✅ Yesundefined✅ Returns undefinedlet✅ Yes❌ (TDZ)❌ ReferenceErrorconst✅ Yes❌ (TDZ)❌ ReferenceErrorfunction declaration✅ Fully✅ Yes✅ Worksfunction expression✅ Variable onlydepends on var/let/constvar→TypeError / let→RefErrorarrow function✅ Variable onlydepends on var/let/constvar→TypeError / let→RefErrorclass✅ Yes❌ (TDZ)❌ ReferenceError
+
+⚡ 7️⃣ Ultimate Example (All in One)
+console.log(a);    // undefined  (var hoisted)
+console.log(b);    // ReferenceError (TDZ)
+console.log(c);    // ReferenceError (TDZ)
+console.log(sum()); // ✅ works (function hoisted)
+
+var a = 1;
+let b = 2;
+const c = 3;
+
+function sum() {
+  return a + b + c;
+}
+
+var sayHi = function() { console.log("Hi"); }; // var hoisted as undefined
+const arrow = () => console.log("Arrow");      // const hoisted, TDZ
+class Test {}                                  // class hoisted, TDZ
+
+
+🧩 8️⃣ Conceptual Flow
+When JavaScript executes a file:
+
+
+Compilation Phase
+
+
+Memory is allocated for variables, functions, classes.
+
+
+Declarations hoisted to top.
+
+
+
+
+Execution Phase
+
+
+Code runs line by line.
+
+
+Variables initialized and assigned values.
+
+
+
+
+
+✅ Key Takeaways
+
+
+All declarations (var, let, const, function, class) are hoisted.
+
+
+Only var and function declarations are usable before declaration.
+
+
+let, const, and class live in the Temporal Dead Zone (TDZ) until their line executes.
+
+
+Function declarations are fully hoisted;
+function expressions & arrow functions follow their variable’s hoisting behavior.
+
+
+
+**************************************************************************************************************
+
+What are truthy and falsy values?
+
+Falsy values: false, 0, '', null, undefined, NaN
+Everything else is truthy.
+
+if ("hello") console.log("truthy"); // prints
+
+**************************************************************************************************************
+6. What is type coercion?//type conversion
+
+
+Automatic conversion of one type to another.
+
+"5" - 2 // 3   (string → number)
+"5" + 2 // "52" (number → string)
+
+
+⚙️ Types of Coercion
+
+There are two kinds:
+
+Implicit coercion → done automatically by JS
+
+Explicit coercion → done manually by developer (using Number(), String(), etc.)
+
+
+🧩 Example 1 — + operator (string concatenation)
+
+If one operand is a string, JS converts the other to string.
+
+console.log("5" + 2);   // "52"
+console.log(2 + "5");   // "25"
+console.log("Hello" + true);  // "Hellotrue"
+
+
+🔸 Reason → + operator prefers string concatenation when a string is present.
+
+🧩 Example 2 — -, *, / operators (numeric)
+
+All arithmetic operators (except +) force operands to numbers.
+
+console.log("5" - 2);  // 3   (string → number)
+console.log("6" * "2"); // 12 (both strings → numbers)
+console.log("10" / 2); // 5
+console.log("10px" - 2); // NaN  (string not numeric)
+
+Boolean Coercion?
+
+When a value is used in a place that expects a boolean (true or false) — like inside
+an if, while, ||, &&, or ! — JavaScript automatically converts (coerces) it into a boolean.
+
+
+Example 1 — if condition
+if ("hello") {
+  console.log("This runs");
+}
+
+if (0) {
+  console.log("This does NOT run");
+}
+
+✅ Example 2 — Using Boolean() function
+
+You can test how values are coerced using the built-in Boolean() function:
+
+console.log(Boolean(""));      // false  → empty string is falsy
+console.log(Boolean("0"));     // true   → non-empty string is truthy
+console.log(Boolean(0));       // false  → zero is falsy
+console.log(Boolean(1));       // true   → any non-zero number is truthy
+console.log(Boolean([]));      // true   → array is truthy (even if empty)
+console.log(Boolean({}));      // true   → object is truthy
+console.log(Boolean(null));    // false  → null is falsy
+console.log(Boolean(undefined)); // false → undefined is falsy
+console.log(Boolean(NaN));     // false  → NaN is falsy
+console.log(Boolean("false")); // true   → non-empty string
+
+
+
+✅ Example 3 — Logical NOT ! operator
+
+! flips a value to its opposite boolean:
+
+console.log(!"hello"); // false → because "hello" is truthy
+console.log(!0);       // true  → because 0 is falsy
+console.log(![]);      // false → because [] is truthy
+console.log(!null);    // true  → because null is falsy
+
+✅ Example 4 — Logical OR || and AND &&
+
+These operators also use boolean coercion internally.
+
+console.log("" || "default");    // "default" → "" is falsy, so take second value
+console.log("user" || "default"); // "user"   → first truthy value returned
+
+console.log(0 && "next");        // 0 → falsy, so AND stops and returns 0
+console.log(1 && "next");        // "next" → both true, returns last value
+
+**************************************************************************************************************
+
+7. Difference between null and undefined
+
+null: explicitly set by user (intentional empty value)
+
+undefined: automatically assigned when variable not initialized
+
+let a;       // undefined
+let b = null; // null
+
+**************************************************************************************************************
+
+Difference between function declaration and function expression
+// Declaration - hoisted
+function greet() { console.log("Hi"); }
+
+// Expression - not hoisted
+const greet2 = function() { console.log("Hello"); };
+
+**************************************************************************************************************
+0. What are template literals?
+
+Use backticks (`) for string interpolation & multiline strings.
+
+let name = "Kishan";
+console.log(`Hello ${name}, welcome!`);
+**************************************************************************************************************
+11. What is NaN and how to check for it?
+
+NaN = Not a Number (invalid numeric operation)
+
+Number("abc"); // NaN
+isNaN("abc");  // true
+Number.isNaN("abc"); // false (strict check)
+
+
+**************************************************************************************************************
+
+🧩 slice() vs splice() in JavaScript
+Feature	slice(start, end)	splice(start, deleteCount, ...addItems)
+Modifies original array?	❌ No	✅ Yes
+Purpose	Extracts a section (returns new array)	Removes / replaces / adds elements
+Return value	New subarray	Removed elements
+Parameters	start, end (end not included)	start, deleteCount, optional new items
+🔹 Example 1 — slice()
+let arr = [1, 2, 3, 4, 5];
+let sliced = arr.slice(1, 3);
+
+console.log("sliced:", sliced);  // [2, 3]
+console.log("original:", arr);   // [1, 2, 3, 4, 5]  (unchanged)
+
+
+📘 Explanation:
+slice(1, 3) → starts at index 1 (value 2), stops before index 3 (value 4).
+So result is [2, 3].
+Original array is untouched.
+
+🔹 Example 2 — splice() (remove elements)
+let arr = [1, 2, 3, 4, 5];
+let removed = arr.splice(1, 2);
+
+console.log("removed:", removed); // [2, 3]
+console.log("original:", arr);    // [1, 4, 5]
+
+
+📘 Explanation:
+splice(1, 2) → start at index 1, remove 2 elements → removes [2, 3].
+Array becomes [1, 4, 5].
+
+So yes — in your question, it removes 2 elements starting from index 1 (not index 1 and 2 itself, but 2 items total).
+
+🔹 Example 3 — splice() (remove + add new)
+let arr = [10, 20, 30, 40, 50];
+arr.splice(2, 2, 99, 100);
+
+console.log(arr); // [10, 20, 99, 100, 50]
+
+
+📘 Explanation:
+
+Start at index 2 (value 30)
+
+Remove 2 elements → [30, 40]
+
+Add 99 and 100 in their place
+
+🔹 Example 4 — splice() (only add, deleteCount = 0)
+let arr = ["a", "b", "c"];
+arr.splice(1, 0, "x", "y");
+
+console.log(arr); // ["a", "x", "y", "b", "c"]
+
+
+📘 Explanation:
+At index 1, remove 0 items, and insert "x", "y".
+So items are added without deleting anything.
+
+⚡ Summary
+Action	Method	Changes Original	Example	Result
+Get subarray	slice(1,3)	❌	[1,2,3,4] → [2,3]	[1,2,3,4]
+Remove items	splice(1,2)	✅	[1,2,3,4] → [1,4]	[1,4]
+Replace items	splice(2,1,99)	✅	[1,2,3] → [1,2,99]	[1,2,99]
+Insert items	splice(1,0,"x")	✅	[1,2] → [1,"x",2]	[1,"x",2]
+
+
+**************************************************************************************************************
+🧠 1. What happens with negative indexes?
+🔹 slice() with negative index
+let arr = [10, 20, 30, 40, 50];
+console.log(arr.slice(-3));      // [30, 40, 50]
+console.log(arr.slice(-4, -1));  // [20, 30, 40]
+
+
+✅ Explanation:
+
+Negative index = count from the end
+-1 → last element
+-2 → second last, etc.
+
+slice(-4, -1) means “from 4th last up to but not including last”.
+
+🔹 splice() with negative index
+let arr = [10, 20, 30, 40, 50];
+arr.splice(-2, 1);
+console.log(arr); // [10, 20, 30, 50]
+
+
+✅ Explanation:
+
+-2 → start from the 2nd last element (40)
+
+remove 1 element → removes [40]
+
+🧩 Negative indexes work for both, but splice() still mutates the array, while slice() doesn’t.
+
+🧠 2. What if end > array length?
+let arr = [1, 2, 3];
+console.log(arr.slice(1, 10)); // [2, 3]
+
+
+✅ Explanation:
+If end goes beyond array length, slice() just takes till the end — no error, no crash.
+
+🧠 3. What if start > array length?
+let arr = [1, 2, 3];
+console.log(arr.slice(5)); // []
+console.log(arr.splice(5, 1)); // []
+
+
+✅ Explanation:
+
+slice(5) → empty array (nothing to take)
+
+splice(5, 1) → no element to remove (returns empty array)
+
+🧠 4. What if deleteCount > remaining elements?
+let arr = [1, 2, 3];
+arr.splice(1, 10);
+console.log(arr); // [1]
+
+
+✅ Explanation:
+Removes all elements after index 1, but doesn’t throw an error.
+
+🧠 5. What if deleteCount is omitted in splice()?
+let arr = [1, 2, 3, 4];
+arr.splice(2);
+console.log(arr); // [1, 2]
+
+
+✅ Explanation:
+Omitting deleteCount means “remove everything from start till end”.
+
+🧠 6. What if start is negative in splice() but beyond array length?
+let arr = [1, 2, 3];
+arr.splice(-10, 1);
+console.log(arr); // [2, 3]
+
+
+✅ Explanation:
+-10 is treated as 0 (since it goes beyond array start).
+So it starts removing from the beginning.
+
+🧠 7. What does slice() return when start > end?
+let arr = [1, 2, 3, 4];
+console.log(arr.slice(3, 1)); // []
+
+
+✅ Explanation:
+If start is greater than end, slice() just returns an empty array (no error).
+
+🧠 8. What happens if we use splice() with only one argument?
+let arr = [1, 2, 3, 4];
+let removed = arr.splice(2);
+console.log(removed); // [3, 4]
+console.log(arr);     // [1, 2]
+
+
+✅ Explanation:
+
+splice(2) means “start at index 2 and delete everything till end”.
+
+So [3, 4] removed, [1, 2] remains.
+
+🧠 9. How do you clone an array using slice()?
+let arr = [1, 2, 3];
+let copy = arr.slice();
+copy.push(4);
+
+console.log(arr);  // [1, 2, 3]
+console.log(copy); // [1, 2, 3, 4]
+
+
+✅ Explanation:
+slice() without arguments copies the entire array (shallow clone).
+
+🧠 10. What happens if we use splice() on an empty array?
+let arr = [];
+console.log(arr.splice(0, 1)); // []
+console.log(arr);              // []
+
+
+✅ Explanation:
+Safe to call, returns empty array — doesn’t throw.
+
+⚡ Quick Recap
+Case	slice() behavior	splice() behavior
+Negative index	Counts from end	Counts from end
+start > length	Returns []	Returns []
+end > length	Up to end	N/A
+Omit deleteCount	N/A	Deletes till end
+No args	Copy array	Delete all elements
+start > end	[]	Deletes 0 elements
+Affects original	❌	✅
+
+**************************************************************************************************************
+13. What are default parameters?
+
+Default values for missing arguments.
+
+function greet(name="Guest") {
+  console.log("Hi", name);
+}
+greet(); // Hi Guest
+
+**************************************************************************************************************
+14. How to convert a string to a number?
+Number("42");
++"42";
+parseInt("42");
+**************************************************************************************************************
+What is "use strict"?
+
+"use strict" is a directive that tells JavaScript to run your code in strict mode —
+a safer version of JavaScript that catches silent errors and prevents bad practices.
+
+You enable it by putting it at the top of a file or inside a function:
+
+"use strict";
+
+let x = 10; // ✅ Works fine
+
+⚡ Without Strict Mode
+
+Let’s look at what happens normally (without "use strict"):
+
+x = 10; // ❗ we never declared x with let/var/const
+console.log(x); // 10
+
+
+✅ This code runs — but JS silently creates a global variable x.
+
+That’s dangerous because:
+
+It can overwrite other variables.
+
+It pollutes the global scope.
+
+It makes debugging harder.
+
+⚡ With Strict Mode
+
+Now turn on "use strict":
+
+"use strict";
+
+x = 10; // ❌ Error: x is not defined
+
+
+🚫 Now JS throws an error —
+because you didn’t explicitly declare x with let, var, or const.
+
+This helps you avoid accidentally creating global variables.
+
+✅ Where to use "use strict"
+
+You can use it:
+
+At the top of a file → applies to the whole script.
+
+Inside a function → applies only to that function.
+
+function test() {
+  "use strict";
+  y = 5; // ❌ Error: y not defined
+}
+test();
+
+🧩 Other things "use strict" catches
+1️⃣ Duplicate variable names
+"use strict";
+let a = 10;
+let a = 20; // ❌ SyntaxError: Identifier 'a' has already been declared
+
+2️⃣ Using reserved words
+"use strict";
+let public = 10; // ❌ Error: Unexpected strict mode reserved word
+
+3️⃣ Assigning to a read-only property
+"use strict";
+const obj = {};
+Object.defineProperty(obj, "x", { value: 10, writable: false });
+obj.x = 20; // ❌ TypeError
+
+4️⃣ Deleting undeletable things
+"use strict";
+delete Object.prototype; // ❌ TypeError
+
+5️⃣ this inside a function (default undefined)
+
+In non-strict mode, this inside a function refers to the global object (window in browsers).
+
+function showThis() {
+  console.log(this);
+}
+showThis(); // window (non-strict)
+
+
+In strict mode:
+
+"use strict";
+function showThis() {
+  console.log(this);
+}
+showThis(); // undefined
+
+
+✅ Strict mode avoids accidentally using this in the global scope.
+
+⚙️ Why Developers Use It
+
+Helps you write cleaner, safer code
+
+Makes debugging easier
+
+Prevents silent mistakes
+
+Used automatically in ES6 modules and classes
+**************************************************************************************************************
+
+A directive is a special instruction written as a string literal at the very top of a script or a function.
+
+
+use strict---directive
+
+**************************************************************************************************************
+17. What are arrow functions?
+
+Shorter syntax for functions (no own this, arguments, or prototype).
+
+const add = (a, b) => a + b;
+console.log(add(2, 3)); // 5
+**************************************************************************************************************
+
+What is globalThis?
+
+globalThis is a standard way to access the global object in JavaScript,
+no matter where your code runs — browser, Node.js, or Web Worker.
+
+Before globalThis, we had:
+
+Environment	Global Object
+Browser	window
+Node.js	global
+Web Worker	self
+
+👉 But now, instead of remembering all that — you can simply use globalThis.
+
+✅ Example 1: Basic Usage
+globalThis.x = 42;
+
+console.log(x);            // ✅ 42
+console.log(globalThis.x); // ✅ 42
+
+
+🧠 Explanation:
+
+You can set variables or functions on the global scope.
+
+Works in Node.js and browsers the same way.
+
+✅ Example 2: Works Across Environments
+In Node.js:
+globalThis.name = "Kishan";
+console.log(globalThis.name); // "Kishan"
+
+**************************************************************************************************************
+normal function arrow function this 
+
+const person = {
+  name: "Kishan",
+  normalFunc: function () {
+    console.log("Normal:", this.name);
+  },
+  arrowFunc: () => {
+    console.log("Arrow:", this.name);
+  },
+};
+
+person.normalFunc(); // ✅ "Normal: Kishan"
+person.arrowFunc();  // ❌ "Arrow: undefined" (or window.name in browser)
+
+
+
+normalFunc → this refers to person (object that called it).
+
+arrowFunc → this is taken lexically (from outer/global scope).
+
+So in objects, arrow functions don’t bind this — they just inherit it.
+
+Example 2: arguments Object
+function normalFunction() {
+  console.log("Normal arguments:", arguments);
+}
+
+const arrowFunction = () => {
+  console.log("Arrow arguments:", arguments);
+};
+
+normalFunction(1, 2, 3); // ✅ [1, 2, 3]
+arrowFunction(1, 2, 3);  // ❌ ReferenceError: arguments is not defined
+
+
+🧠 Explanation:
+
+Normal functions have a built-in arguments object.
+
+Arrow functions don’t — they rely on outer scope if one exists.
+If you need to collect arguments in an arrow function, use rest parameters:
+
+const arrow = (...args) => console.log(args);
+arrow(1, 2, 3); // ✅ [1, 2, 3]
+
+
+function User(name) {
+  this.name = name;
+}
+
+const user1 = new User("Kishan");
+console.log(user1.name); // ✅ "Kishan"
+
+const UserArrow = (name) => {
+  this.name = name;
+};
+
+// ❌ Error: UserArrow is not a constructor
+const user2 = new UserArrow("Singh");
+
+
+🧠 Explanation:
+
+Normal functions can be used as constructors (via new), because they have a prototype.
+
+Arrow functions don’t have prototype → can’t be used with new.
+
+Arrow functions don’t have their own this.
+They inherit this from the scope where they are created (lexical scope).
+
+So if an arrow function is inside another function,
+it takes this from that outer function — not from the object or caller.
+
+⚡ Example 1: Arrow inside a normal function (lexical this)
+const user = {
+  name: "Kishan",
+  showThis: function () {
+    console.log("Outer (normal) this.name:", this.name); // "Kishan"
+
+    const arrow = () => {
+      console.log("Inner (arrow) this.name:", this.name);
+    };
+
+    arrow(); // arrow uses same `this` as outer function
+  },
+};
+
+user.showThis();
+
+
+✅ Output:
+
+Outer (normal) this.name: Kishan
+Inner (arrow) this.name: Kishan
+
+
+🧠 Explanation:
+
+showThis() is a normal function → its this = user (because called by user.showThis()).
+
+The arrow inside doesn’t create a new this.
+It inherits this from showThis(), so this.name still = "Kishan".
+
+⚡ Example 2: Arrow in global scope (outer = global)
+const arrowGlobal = () => {
+  console.log(this === globalThis); // true (in Node)
+};
+
+arrowGlobal();
+
+
+✅ Output (in Node.js):
+
+true
+
+
+🧠 Explanation:
+
+The arrow function is defined in the global scope,
+so it inherits this from the global context → globalThis in Node / window in browsers.
+
+⚡ Example 3: Arrow inside setTimeout
+const person = {
+  name: "Kishan",
+  greet: function () {
+    setTimeout(() => {
+      console.log(`Hello, ${this.name}`);
+    }, 1000);
+  },
+};
+
+person.greet(); // ✅ "Hello, Kishan"
+
+
+🧠 Explanation:
+
+The arrow function inside setTimeout inherits this from greet() (which is person).
+
+So it correctly logs "Kishan".
+
+If we used a normal function instead, it would lose this (since timer runs in global context):
+
+setTimeout(function () {
+  console.log(`Hello, ${this.name}`); // ❌ undefined
+}, 1000);
+
+
+**************************************************************************************************************
+Excellent 👍 — these two concepts bind and inheritance are core JavaScript fundamentals that are easy once you see what’s happening behind the scenes.
+Let’s go step by step in simple language with clear examples 👇
+
+🧩 Part 1: bind() — Fixing this
+💡 What it means:
+
+bind() is used to lock (or bind) the value of this in a function —
+so that no matter how or where you call it, this always refers to what you want.
+
+🔹 Example without bind (Problem)
+const person = {
+  name: "Kishan",
+  greet: function () {
+    console.log("Hello, " + this.name);
+  },
+};
+
+const greetFn = person.greet;
+greetFn(); // ❌ "Hello, undefined" (lost 'this')
+
+
+Why undefined?
+Because when we store person.greet in another variable,
+it’s just a function reference, not tied to person anymore —
+so this becomes global or undefined.
+
+🔹 Fix it using bind()
+const greetFnBound = person.greet.bind(person);
+greetFnBound(); // ✅ "Hello, Kishan"
+
+
+🧠 Explanation:
+
+.bind(person) creates a new function where this is permanently set to person.
+
+Now this.name will always refer to "Kishan", even if you call it separately.
+
+🔹 Another example: setTimeout
+const user = {
+  name: "Kishan",
+  sayHi: function () {
+    setTimeout(function () {
+      console.log("Hi " + this.name);
+    }, 1000);
+  },
+};
+
+user.sayHi(); // ❌ "Hi undefined" — because setTimeout’s 'this' is global
+
+
+✅ Fix it:
+
+const user = {
+  name: "Kishan",
+  sayHi: function () {
+    setTimeout(function () {
+      console.log("Hi " + this.name);
+    }.bind(this), 1000); // bind 'this' to user
+  },
+};
+
+user.sayHi(); // ✅ "Hi Kishan"
+
+🧠 Summary of bind()
+Action	Effect
+func.bind(obj)	Returns a new function with this fixed to obj
+Why needed?	When function loses its this (like callbacks or detached methods)
+Common use	setTimeout, event handlers, callbacks
+
+**************************************************************************************************************
+
+What is a callback function?
+
+A function passed as an argument to another function, executed later.
+
+function greet(name, callback) {
+  console.log("Hello " + name);
+  callback();
+}
+
+function done() {
+  console.log("Greeting complete");
+}
+
+greet("Kishan", done);
+
+
+
+**************************************************************************************************************
+
+What is a higher-order function?
+
+A function that takes another function as input or returns one.
+
+function higher(fn) {
+  return function(name) {
+    fn(name.toUpperCase());
+  };
+}
+
+const shout = higher(console.log);
+shout("hello"); // "HELLO
+
+**************************************************************************************************************
+21. What are anonymous functions?
+
+Functions without a name — used in expressions or callbacks.
+
+setTimeout(function() {
+  console.log("Hi after 1 sec");
+}, 1000);
+**************************************************************************************************************
+Fantastic question 👏 — you’ve just hit a subtle but important JavaScript concept:
+the difference between a function reference and a function value stored in a variable.
+
+Let’s unpack it step by step 👇
+
+🧩 Code Recap
+const greet = function(name) {
+  console.log("Hello " + name);
+};
+
+greet("Kishan"); // ✅ Hello Kishan
+
+🧠 Step 1: What’s happening here
+
+When you write const greet = function(name) { ... };,
+you’re doing two things:
+
+Creating a function value (an object in memory)
+
+Storing a reference (pointer) to it in the variable greet
+
+⚙️ Step 2: Function is an Object in Memory
+
+In JavaScript, functions are actually objects (of type "function").
+So when you write:
+
+function(name) { console.log(name); }
+
+
+→ JS creates a function object in memory.
+
+When you assign it:
+
+const greet = function(name) { console.log(name); };
+
+
+→ The variable greet holds a reference (like a pointer or link)
+to that function object in memory — not the function’s code itself.
+
+🧮 Visual Representation
+Memory:
+-----------------------------
+| Function Object (f1)     |
+| code: console.log(name)  |
+-----------------------------
+
+Variable Table:
+-----------------------------
+| greet --> reference to f1 |
+-----------------------------
+
+
+When you call:
+
+greet("Kishan");
+
+
+JavaScript looks up the variable greet, finds the function it points to,
+and executes it.
+
+🧠 Step 3: Difference between “store” and “reference”
+Term	Meaning
+Store a function	The variable contains (points to) a function object
+Hold a reference	The variable refers to the memory location where the function object lives
+
+In practice, they often sound the same — but technically:
+
+JS does not copy the entire function code into the variable.
+
+It only stores a reference (pointer) to that function object in memory.
+
+⚡ Example to Prove It
+const greet = function() { console.log("Hi"); };
+const sayHello = greet; // copy reference
+
+sayHello(); // ✅ "Hi"
+
+
+✅ Both greet and sayHello refer to the same function in memory.
+
+If it were a full copy, changes to one wouldn’t affect the other —
+but here, both point to the same function object.
+
+✅ Summary
+Concept	Explanation
+Function in JS	A special type of object
+Variable assignment	Stores a reference to that function object
+Calling function	JS uses the reference to execute the code
+Multiple variables	Can point to the same function reference
+
+*************************************************************************************************************
+
+function is special object in js 
+
+in function rexpression it will hold refernce
+**************************************************************************************************************
+
+. What are IIFEs (Immediately Invoked Function Expressions)?
+
+Run as soon as they’re defined.
+
+(function() {
+  console.log("I run instantly");
+})();
+
+
+✅ Used to create private scope before let/const existed.
+**************************************************************************************************************
+
+What is scope in JavaScript?
+
+Scope = where variables are accessible.
+
+Types:
+
+Global Scope
+
+Function Scope
+
+Block Scope (with let, const)
+
+let x = 1;           // global
+function test() {
+  let y = 2;         // function
+  if (true) {
+    let z = 3;       // block
+  }
+}
+
+**************************************************************************************************************
+
+24. What is lexical scope?
+
+Inner functions have access to variables from outer functions.
+
+function outer() {
+  let name = "Kishan";
+  function inner() {
+    console.log(name);
+  }
+  inner();
+}
+outer(); // "Kishan"
+
+
+✅ Inner scope “closes over” outer scope variables.
+
+25. What are closures?
+
+A closure is when an inner function remembers variables from its outer scope, even after the outer function has returned.
+
+function counter() {
+  let count = 0;
+  return function() {
+    count++;
+    console.log(count);
+  };
+}
+
+const c1 = counter();
+c1(); // 1
+c1(); // 2
+
+
+✅ The returned function “closes over” count
+
+**************************************************************************************************************
+
+Note:
+function outer() {
+  const name = "Kishan";
+console.log(1);
+ {
+
+    console.log(name);
+  }
+
+}
+
+
+name is scoped to function here 
+
+**************************************************************************************************************
+
+function outer() {
+  let name = "Kishan";
+console.log(1);
+  function inner() {
+      let name='xyz'
+    console.log(name);
+  }
+console.log(2);
+  inner();
+}
+
+outer(); // Output: "Kishan"
+
+output 1
+2
+xyz
+
+
+Functions don’t run automatically when they’re defined —
+they only run when they’re called.
+
+
+When outer() is called
+
+JS now executes all statements inside outer() line by line.
+
+Let’s go step-by-step:
+
+1️⃣ let name = "Kishan";
+→ Creates variable name inside outer's scope.
+
+2️⃣ console.log(1);
+→ Prints 1
+
+3️⃣ Defines inner function
+→ Note: this does not run yet. It’s only declared.
+
+4️⃣ console.log(2);
+→ Prints 2
+
+5️⃣ inner();
+→ Now JS calls the inner function.
+A new execution context for inner() is created.
+
+Inside inner():
+
+let name = 'xyz';
+
+console.log(name); → Prints "xyz"
+
+🧾 Output sequence:
+1
+2
+xyz
+
+🧩 Step 3: Your main question
+
+“So all statements written inside outer will first execute then inner function — is it a generic case or an exception?”
+
+✅ It’s the generic case.
+
+That’s how JavaScript’s call stack works.
+
+
+**************************************************************************************************************
+
+What is the “scope chain”?
+
+When accessing a variable, JS looks upward through nested scopes until found or reaches global.
+
+let a = 10;
+function outer() {
+  let b = 20;
+  function inner() {
+    let c = 30;
+    console.log(a, b, c);
+  }
+  inner();
+}
+outer(); // 10 20 30
+
+
+✅ If variable isn’t found in local → look in outer → global.
+
+**************************************************************************************************************
+29. What is variable shadowing?
+
+A local variable hides a variable with the same name in an outer scope.
+
+let name = "global";
+function show() {
+  let name = "local";
+  console.log(name); // "local"
+}
+show();
+
+
+✅ Local variable shadows the global one inside the function.
+*************************************************************************************************************
+
+What are Pure Functions?
+
+A pure function:
+
+Returns the same output for the same input.
+
+Has no side effects (doesn’t modify external state).
+
+function add(a, b) {
+  return a + b; // ✅ pure
+}
+
+let total = 0;
+function addToTotal(a) {
+  total += a; // ❌ impure (changes outer variable)
+
+**************************************************************************************************************
+
+What is Recursion?
+
+A function that calls itself until a base condition is met.
+
+function countdown(n) {
+  if (n === 0) return;
+  console.log(n);
+  countdown(n - 1);
+}
+
+countdown(3);
+// 3
+// 2
+// 1
+
+**************************************************************************************************************
+
+Difference between Shallow Copy and Deep Copy
+🔹 Shallow Copy
+
+Copies only top-level properties (nested objects are still referenced).
+
+const user = { name: "Kishan", skills: ["JS", "Node"] };
+const shallow = { ...user };
+
+shallow.skills.push("AWS");
+console.log(user.skills); // ❌ Affected → ["JS", "Node", "AWS"]
+
+🔹 Deep Copy
+
+Copies everything, including nested objects.
+
+const deep = JSON.parse(JSON.stringify(user));
+deep.skills.push("React");
+console.log(user.skills); // ✅ Unchanged
+
+//shallow copy refernce is passed
+************************************************************************************************************** 
+ How Can You Memoize a Function?
+
+Memoization = caching results to avoid recalculating.
+
+function memoizedAdd() {
+  const cache = {};
+  return function(n) {
+    if (n in cache) {
+      console.log("From cache");
+      return cache[n];
+    }
+    console.log("Calculating...");
+    const result = n + 10;
+    cache[n] = result;
+    return result;
+  };
+}
+
+const add = memoizedAdd();
+console.log(add(5)); // Calculating... 15
+console.log(add(5)); // From cache 15
+
+
+
+
+**************************************************************************************************************
+1️⃣4️⃣ What is the Purpose of the arguments Object?
+
+arguments is an array-like object available inside normal functions
+that contains all passed arguments.
+
+function sum() {
+  let total = 0;
+  for (let num of arguments) {
+    total += num;
+  }
+  console.log(total);
+}
+
+sum(1, 2, 3, 4); // 10
+
+
+⚠️ Not available in arrow functions.
+
+*************************************************************************************************************
+
+1️⃣6️⃣ What is the Prototype in JavaScript?
+
+Every JS object has a hidden property called [[Prototype]] (accessible as __proto__)
+that points to another object — this is used for inheritance.
+
+const person = {
+  greet() {
+    console.log("Hello!");
+  },
+};
+
+const user = {
+  name: "Kishan",
+};
+
+// set prototype
+user.__proto__ = person;
+
+user.greet(); // ✅ Hello! (inherited from person)
+
+
+🧠 If a property/method is not found on user, JS looks up the prototype chain.
+
+
+Explain Prototypal Inheritance
+
+JS objects inherit directly from other objects via their prototype chain.
+
+function Person(name) {
+  this.name = name;
+}
+
+Person.prototype.sayHi = function() {
+  console.log(`Hi, I'm ${this.name}`);
+};
+
+const p1 = new Person("Kishan");
+p1.sayHi(); // Hi, I'm Kishan
+
+
+✅ sayHi is shared by all instances via prototype (not duplicated).
+
+**************************************************************************************************************
+
+let x = 1;
+{
+  console.log(x);
+  let x = 2;
+}
+
+error --TDZ concept
+
+Step 1️⃣ — Global scope
+
+let x = 1; declares a block-scoped variable x and initializes it to 1.
+
+Global x = 1.
+
+Step 2️⃣ — Entering the block { ... }
+
+Inside the block, there’s another let x declaration.
+So JavaScript creates a new block-scoped variable x that shadows the outer one.
+
+BUT here’s the key 👇
+Before line execution, JS performs hoisting — all declarations (like let, const, var, function) are known to the engine before execution begins.
+However:
+
+let and const are hoisted without initialization.
+
+They stay in a Temporal Dead Zone (TDZ) from the start of the block until the line where they’re declared.
+
+Step 3️⃣ — Hoisting timeline
+
+When execution reaches console.log(x);:
+
+JS knows there is a let x inside this block.
+
+So the outer x = 1 is not visible anymore (it’s shadowed).
+
+But the inner x is not yet initialized (because the line let x = 2; hasn’t executed yet).
+
+So you’re trying to access a let variable before initialization → ❌ ReferenceError.
+
+****************************************************************************************************************
+
+
+for (var i = 0; i < 3; i++) { setTimeout(() => console.log(i), 0); }
+
+Step 1️⃣ — Understanding var
+
+var is function-scoped, not block-scoped.
+
+So here, there’s only one i variable shared by all loop iterations.
+
+When the loop runs:
+
+i = 0
+
+i = 1
+
+i = 2
+
+Loop exits when i = 3.
+
+By the time the loop ends, i becomes 3.
+
+Step 2️⃣ — What does setTimeout(..., 0) mean?
+
+setTimeout schedules the callback (() => console.log(i)) to be executed after the current call stack is empty.
+
+So, these functions are placed in the callback queue (task queue).
+
+They will run after the synchronous code finishes — through the event loop mechanism.
+
+Each callback executes:
+
+() => console.log(i)
+
+
+But i now equals 3 for all callbacks.
+
+Perfect — this is one of the most asked JavaScript interview questions 👏
+It touches hoisting, closures, the event loop, and async execution (setTimeout).
+
+Let’s break it down step-by-step carefully 👇
+
+🧩 Code
+for (var i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 0);
+}
+
+Step 1️⃣ — Understanding var
+
+var is function-scoped, not block-scoped.
+
+So here, there’s only one i variable shared by all loop iterations.
+
+When the loop runs:
+
+i = 0
+
+i = 1
+
+i = 2
+
+Loop exits when i = 3.
+
+By the time the loop ends, i becomes 3.
+
+Step 2️⃣ — What does setTimeout(..., 0) mean?
+
+setTimeout schedules the callback (() => console.log(i)) to be executed after the current call stack is empty.
+
+So, these functions are placed in the callback queue (task queue).
+
+They will run after the synchronous code finishes — through the event loop mechanism.
+
+Step 3️⃣ — Execution timeline
+🔹 Phase 1 — Main thread (Call Stack)
+
+The loop runs synchronously.
+
+Each iteration registers a timer:
+
+3 callbacks are created (one per iteration).
+
+But none execute yet.
+
+When loop ends, i = 3.
+
+🔹 Phase 2 — Event loop
+
+After the loop finishes, the call stack is empty.
+
+The event loop takes callbacks from the queue and executes them one by one.
+
+Each callback executes:
+
+() => console.log(i)
+
+
+But i now equals 3 for all callbacks.
+
+🧠 Output
+3
+3
+3
+
+⚙️ Internally (Thread Model)
+
+JS is single-threaded for executing code (only one main thread).
+
+setTimeout is handled by the Web APIs (in browser) or libuv (in Node.js) — a background thread in C++ layer.
+
+Once timer expires (0ms here), the callback is queued.
+
+The event loop then picks them up and executes sequentially after the current synchronous code.
+
+So, while timers technically “wait” in another thread pool, JS itself executes callbacks on the main thread only — never in parallel.
+
+✅ To fix it (print 0,1,2)
+
+Use let (block scope):
+
+for (let i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 0);
+}
+
+
+Output:
+
+0
+1
+2
+
+
+Because let creates a new i for each block iteration.
+
+🧩 Or using closure:
+for (var i = 0; i < 3; i++) {
+  ((x) => setTimeout(() => console.log(x), 0))(i);
+}
+
+
+Each iteration now captures a copy of i (x) inside its closure → prints 0 1 2.
+
+⚙️ TL;DR Summary
+Concept	Behavior
+var	Function-scoped; all callbacks share same i
+setTimeout(..., 0)	Runs after main code via event loop
+Background Thread	Timers managed separately, callbacks queued
+Output	3 3 3
+Fix	Use let or closure
+
+
+**************************************************************************************************************
+
+const obj = {
+  name: "Kishan",
+  greet() {
+    console.log(this.name);
+    setTimeout(function() {
+      console.log(this.name);
+    }, 0);
+  }
+};
+obj.greet();
+
+
+Kishan
+undefined
+
+Note : anomous function will loose this
+
+************************************************************************************************************
+
+3 ways to fix it
+✅ Option 1: Use an arrow function
+
+Arrow functions do not have their own this.
+They lexically capture this from their surrounding scope.
+
+const obj = {
+  name: "Kishan",
+  greet() {
+    console.log(this.name);
+    setTimeout(() => {
+      console.log(this.name);
+    }, 0);
+  }
+};
+obj.greet();
+
+
+**************************************************************************************************************
+
+(function() {
+  var a = b = 10;
+})();
+console.log(typeof a, typeof b);
+
+undefined number
+
+Step 1️⃣ — What does var a = b = 10; really mean?
+
+This line looks like it declares both a and b as local variables,
+but that’s not what actually happens.
+
+In JavaScript, the assignment var a = b = 10; is evaluated right-to-left:
+
+b = 10;   // executed first
+var a = b;
+
+
+Now — here’s the catch 👇
+
+a is declared with var → local to the IIFE.
+
+b is not declared with var, let, or const →
+so it becomes a global variable (i.e., property of window in browser or global in Node.js).
+
+Step 2️⃣ — Scope during and after IIFE
+
+Inside the IIFE:
+
+a → local (function-scoped)
+
+b → global (no declaration keyword)
+
+When the IIFE ends, a is destroyed (local scope gone).
+But b still exists globally.
+
+Step 3️⃣ — Outside the IIFE
+console.log(typeof a, typeof b);
+
+
+Now:
+
+a → not defined outside → typeof a = "undefined"
+(no ReferenceError, because typeof safely checks existence)
+
+b → global → typeof b = "number"
+
+**************************************************************************************************************
+What is an object in JavaScript?
+
+An object is a collection of key–value pairs (properties and methods).
+
+const person = {
+  name: "Kishan",
+  age: 25,
+  greet() {
+    console.log(`Hello, I'm ${this.name}`);
+  }
+};
+
+*************************************************************************************************************
+
+differnt way to create it
+
+// 1. Object literal
+const obj1 = { name: "Kishan" };
+
+// 2. Using new Object()
+const obj2 = new Object();
+obj2.name = "Kishan";
+
+// 3. Using constructor function
+function Person(name) {
+  this.name = name;
+}
+const obj3 = new Person("Kishan");
+
+// 4. Using class (ES6)
+class PersonClass {
+  constructor(name) {
+    this.name = name;
+  }
+}
+const obj4 = new PersonClass("Kishan");
+
+// 5. Using Object.create()
+const proto = { greet() { console.log("Hi"); } };
+const obj5 = Object.create(proto);
+*****************************************************************************************************************
+
+Difference between dot and bracket notation
+const person = { name: "Kishan", "user-role": "admin" };
+
+console.log(person.name);        // Dot notation ✅
+console.log(person["user-role"]); // Bracket notation ✅
+
+const key = "name";
+console.log(person[key]);        // Dynamic key ✅
+
+
+✅ Use dot notation for known identifiers
+✅ Use bracket notation for dynamic or special character keys
+
+How do you clone an object?
+const user = { name: "Kishan", details: { age: 25 } };
+
+// 1. Shallow copy
+const copy1 = Object.assign({}, user);
+const copy2 = { ...user };
+
+// 2. Deep copy (structuredClone or JSON)
+const deepCopy1 = structuredClone(user);
+const deepCopy2 = JSON.parse(JSON.stringify(user));
+
+
+🔹 Shallow copy copies top-level only
+🔹 Deep copy copies nested objects to
+
+
+**************************************************************************************************************
+
+What is the this keyword?
+
+this refers to the object that is currently executing the function.
+
+const person = {
+  name: "Kishan",
+  greet() {
+    console.log(this.name);
+  }
+};
+person.greet(); // "Kishan"
+
+
+If you call it standalone → this refers to global object (window in browser, global in Node).
+
+**************************************************************************************************************
+this in arrow functions vs normal functions
+const obj = {
+  name: "Kishan",
+  normal: function() {
+    console.log(this.name); // "Kishan"
+  },
+  arrow: () => {
+    console.log(this.name); // undefined (lexically bound)
+  }
+};
+obj.normal();
+obj.arrow();
+
+
+✅ Arrow functions don’t have their own this — they inherit it from the surrounding scope. why ?
+
+**************************************************************************************************************
+
+What is the prototype chain?
+
+Every object has an internal link ([[Prototype]]) to another object, forming a chain.
+
+const arr = [1, 2, 3];
+console.log(arr.__proto__ === Array.prototype); // true
+console.log(Array.prototype.__proto__ === Object.prototype); // true
+
+
+✅ JS looks up properties along the prototype chain until found (or null).
+
+*************************************************************************************************************
+
+How can you check if an object has a property?
+const user = { name: "Kishan" };
+
+console.log("name" in user);          // ✅ true
+console.log(user.hasOwnProperty("name")); // ✅ true
+console.log(user.name !== undefined); // also works
+
+**************************************************************************************************************
+12️⃣ How does Object.assign() work?
+
+Copies properties from one or more source objects to a target object.
+
+const target = { a: 1 };
+const source = { b: 2, c: 3 };
+
+Object.assign(target, source);
+console.log(target); // { a: 1, b: 2, c: 3 }
+
+
+🔹 Shallow copy only
+🔹 Mutates target
+
+**************************************************************************************************************
+13️⃣ Difference between Object.freeze() and Object.seal()
+const obj = { name: "Kishan" };
+
+Object.freeze(obj);
+obj.name = "Aman"; // ❌ ignored
+delete obj.name;   // ❌ ignored
+
+Object.seal(obj);
+obj.name = "Aman"; // ✅ allowed (modify existing)
+delete obj.name;   // ❌ not allowed
+
+Method	Add/Remove Props	Modify Existing	
+Object.freeze()	❌ No	❌ No	Fully immutable
+Object.seal()	❌ No	✅ Yes	Partially locked
+
+**************************************************************************************************************
+
+| Category       | Common Methods                                                   | Description                                             |
+| -------------- | ---------------------------------------------------------------- | ------------------------------------------------------- |
+| Iteration      | `forEach()`                                                      | Loop through array elements                             |
+| Transformation | `map()`                                                          | Returns a **new array** after transforming each element |
+| Filtering      | `filter()`                                                       | Returns elements that pass a condition                  |
+| Reduction      | `reduce()`                                                       | Reduces all values to a single result                   |
+| Search         | `find()`, `findIndex()`, `includes()`, `indexOf()`               | Search elements                                         |
+| Modification   | `push()`, `pop()`, `shift()`, `unshift()`, `splice()`, `slice()` | Add/remove elements                                     |
+| Check          | `every()`, `some()`                                              | Test conditions                                         |
+| Others         | `concat()`, `flat()`, `sort()`, `reverse()`                      | Combine, flatten, or reorder arrays                     |
+
+
+
+************************************************************************************************************
+
+==========================
+ JAVASCRIPT ARRAY METHODS
+==========================
+
+ITERATION
+---------
+forEach()      → Loops through array elements
+   Params: (element, index, array)
+   Example: [1,2,3].forEach((x,i)=>console.log(i, x))
+   Output: 0 1, 1 2, 2 3
+
+TRANSFORMATION
+--------------
+map()          → Creates a new array by transforming each element
+   Params: (element, index, array)
+   Example: [1,2,3].map(x => x * 2)
+   Output: [2,4,6]
+
+FILTERING
+---------
+filter()       → Returns elements that satisfy a condition
+   Params: (element, index, array)
+   Example: [1,2,3,4].filter(x => x % 2 === 0)
+   Output: [2,4]
+
+REDUCTION
+---------
+reduce()       → Reduces array to a single value
+   Params: (acc, cur, index, array), initialValue
+   Example: [1,2,3,4].reduce((sum, x) => sum + x, 0)
+   Output: 10
+
+SEARCH
+------
+find()         → Returns first element that matches condition
+   Example: [10,20,30].find(x => x > 15)
+   Output: 20
+
+findIndex()    → Returns index of first matching element
+   Example: [10,20,30].findIndex(x => x > 15)
+   Output: 1
+
+includes()     → Checks if element exists
+   Example: [1,2,3].includes(2)
+   Output: true
+
+indexOf()      → Returns index (or -1 if not found)
+   Example: [1,2,3].indexOf(2)
+   Output: 1
+
+MODIFICATION
+------------
+push()         → Add to end
+   Example: let arr=[1]; arr.push(2,3)
+   Output: [1,2,3]
+
+pop()          → Remove from end
+   Example: let arr=[1,2]; arr.pop()
+   Output: [1]
+
+unshift()      → Add to start
+   Example: let arr=[2,3]; arr.unshift(1)
+   Output: [1,2,3]
+
+shift()        → Remove from start
+   Example: let arr=[1,2,3]; arr.shift()
+   Output: [2,3]
+
+splice()       → Add/Remove elements at any index
+   Params: (start, deleteCount, ...items)
+   Example: let arr=[1,2,3]; arr.splice(1,1,9)
+   Output: [1,9,3]
+
+slice()        → Returns shallow copy (non-mutating)
+   Params: (start, end)
+   Example: [1,2,3,4].slice(1,3)
+   Output: [2,3]
+
+CHECK
+-----
+every()        → True if all elements pass
+   Example: [2,4,6].every(x => x % 2 === 0)
+   Output: true
+
+some()         → True if at least one passes
+   Example: [1,2,3].some(x => x > 2)
+   Output: true
+
+OTHERS
+------
+concat()       → Merge arrays
+   Example: [1,2].concat([3,4])
+   Output: [1,2,3,4]
+
+flat()         → Flatten nested arrays
+   Params: (depth)
+   Example: [1,[2,[3]]].flat(Infinity)
+   Output: [1,2,3]
+
+sort()         → Sorts in place (lexicographically by default)
+   Example: [10,2,5].sort((a,b)=>a-b)
+   Output: [2,5,10]
+
+reverse()      → Reverses array (in place)
+   Example: [1,2,3].reverse()
+   Output: [3,2,1]
+
+
+UTILITY METHODS
+---------------
+Array.isArray()  → Check if value is array
+   Example: Array.isArray([1,2,3]) → true
+
+Array.from()     → Convert array-like or iterable object
+   Example: Array.from("Kishan") → ['K','i','s','h','a','n']
+
+Array.of()       → Create array from arguments
+   Example: Array.of(1,2,3) → [1,2,3]
+
+join()           → Combine elements into string
+   Example: [1,2,3].join('-') → "1-2-3"
+
+toString()       → Converts array to comma string
+   Example: [1,2,3].toString() → "1,2,3"
+
+flatMap()        → Map + flatten one level
+   Example: [1,2,3].flatMap(x => [x, x*2])
+   Output: [1,2,2,4,3,6]
+
+
+NOTES
+-----
+- forEach() doesn’t return anything.
+- map(), filter(), reduce() return new arrays or values (immutable).
+- push(), pop(), splice(), reverse(), sort() modify the original array.
+- slice(), concat(), map() do NOT modify the original array.
+
+
+*************************************************************************
+const arr = ["a", "b", "c"];
+
+for (let i = 0; i < arr.length; i++) console.log(arr[i]); // a b c
+for (let key in arr) console.log(key); // 0 1 2
+for (let val of arr) console.log(val); // a b c
+
+****************************************************************************
+
+Difference between find() and findIndex()
+const nums = [10, 20, 30, 40];
+console.log(nums.find(n => n > 25));     // 30  ✅ value
+console.log(nums.findIndex(n => n > 25)); // 2   ✅ index
+
+
+find() → returns the first matching element
+
+findIndex() → returns the index of the first match
+
+
+*************************************************************************************************************
+Remove duplicates from an array
+const arr = [1, 2, 2, 3, 3, 4];
+const unique = [...new Set(arr)];
+console.log(unique); // [1,2,3,4]
+
+
+OR using filter():
+
+const unique = arr.filter((item, index) => arr.indexOf(item) === index);
+**************************************************************************************************************
+
+7️⃣ Flatten a nested array
+const nested = [1, [2, [3, [4]]]];
+
+const flat1 = nested.flat(2);        // [1, 2, [3, [4]]]
+const flat2 = nested.flat(Infinity); // [1,2,3,4]
+
+
+
+*************************************************************************************************************
+function flatten(arr) {
+  return arr.reduce((acc, val) => acc.concat(Array.isArray(val) ? flatten(val) : val), []);
+}  explain it 
+
+
+const data = { a: 1, b: { c: 2, d: { e: 3 } } };
+
+function flattenObject(obj, parentKey = '', result = {}) {
+  for (let key in obj) {
+    const newKey = parentKey ? `${parentKey}.${key}` : key;
+    if (typeof obj[key] === 'object' && !Array.isArray(obj[key])) {
+      flattenObject(obj[key], newKey, result);
+    } else {
+      result[newKey] = obj[key];
+    }
+  }
+  return result;
+}
+
+console.log(flattenObject(data));
+
+
+{ a: 1, 'b.c': 2, 'b.d.e': 3 }
+
+*************************************************************************************************************
+Difference between some() and every()
+Method	Returns true if...	Example
+some()	At least one element passes	[1,2,3].some(x => x>2) → true
+every()	All elements pass	[1,2,3].every(x => x>0) → true
+**************************************************************************************************************
+
+Difference between includes() and indexOf()
+const arr = [1, 2, 3];
+
+console.log(arr.includes(2));   // true
+console.log(arr.indexOf(2));    // 1
+console.log(arr.indexOf(5));    // -1
+
+
+✅ includes() → Boolean
+✅ indexOf() → Index (or -1 if not found)
+
+***************************************************************************************************
+Difference between includes() and indexOf()
+const arr = [1, 2, 3];
+
+console.log(arr.includes(2));   // true
+console.log(arr.indexOf(2));    // 1
+console.log(arr.indexOf(5));    // -1
+
+
+✅ includes() → Boolean
+✅ indexOf() → Index (or -1 if not found)
+*****************************************************************************************************
+11️⃣ Merge two arrays
+const a = [1, 2];
+const b = [3, 4];
+
+const merged1 = a.concat(b);
+const merged2 = [...a, ...b];
+console.log(merged2); // [1,2,3,4]
+***************************************************************************************************
+ What happens internally
+Both concat() and the spread syntax [...a, ...b] do essentially the same thing under the hood:
+
+
+A new array is created
+
+
+All elements from a are copied into it
+
+
+Then all elements from b are copied into it
+
+
+So each element of both arrays must be visited and inserted once.
+
+⏱️ Time Complexity
+OperationDescriptionTime Complexitya.concat(b)Creates new array, copies bothO(n + m)[...a, ...b]Same as concat under the hoodO(n + m)
+
+Where n = a.length and m = b.length.
+
+
+💾 Space Complexity
+Both methods also require O(n + m) extra space
+since a new array is created.
+
+🔍 Example for large arrays
+const arr1 = new Array(1_000_000).fill(1);
+const arr2 = new Array(1_000_000).fill(2);
+
+const merged = [...arr1, ...arr2]; // O(2,000,000) → linear time
+
+✅ Runs in linear time — no nested loops involved.
+
+⚡ Minor differences
+MethodMutates Original?Return TypePerformanceconcat()❌ NoNew arraySlightly faster (optimized in V8)Spread (...)❌ NoNew arraySimilar but may use extra stack for large arrays
+
+✅ Final Answer
+
+Time Complexity: O(n + m)
+Space Complexity: O(n + m)
+Both methods perform a linear merge (each element is copied once).
+
+
+Would you like me to add this kind of time and space complexity column for all array methods (map, filter, reduce, etc.) in a neat table? It’s very handy for interview quick revision.
+*************************************************************************************************************
+Convert array-like object to array
+
+const arrLike = {0: "a", 1: "b", length: 2};
+const realArray = Array.from(arrLike); // ['a', 'b']
+
+
+Check if a variable is an array
+Array.isArray([1,2,3]);  // ✅ true
+Array.isArray("abc");    // ❌ false
+
+
+✅ Recommended way → Array.isArray()
+
+*************************************************************************************************************
+Sort numbers correctly in an array
+
+By default, sort() compares as strings — wrong for numbers:
+
+[10, 2, 5].sort(); // [10,2,5] → "1","2","5" order
+
+
+✅ Correct way:
+
+[10, 2, 5].sort((a, b) => a - b); // [2,5,10]
+
+*************************************************************************************************************
+Excellent 👏 — this is one of the most important but tricky JavaScript array questions!
+Let’s break down exactly how sort() works — and why you need a comparator like (a, b) => a - b.
+
+🧠 1️⃣ Default behavior of Array.prototype.sort()
+[10, 2, 5].sort(); 
+// → [10, 2, 5] (wrong for numbers!)
+
+
+By default, sort():
+
+Converts all elements to strings
+
+Compares them lexicographically (dictionary or Unicode order)
+
+So "10" comes before "2" because "1" is smaller than "2" in string comparison.
+
+✅ That’s why it sorts correctly for strings, but not numbers.
+
+["banana", "apple", "cherry"].sort(); // ["apple", "banana", "cherry"]
+
+🧩 2️⃣ Correct way: use a compare function
+[10, 2, 5].sort((a, b) => a - b);
+
+
+The compareFunction tells sort() how to order two values a and b.
+
+⚙️ 3️⃣ How the compare function works
+array.sort((a, b) => a - b);
+
+
+During sorting, for each pair (a, b):
+
+If result < 0 → a comes before b
+
+If result > 0 → a comes after b
+
+If result === 0 → keep their relative order (stable sort since ES2019)
+
+So:
+
+Pair	a-b	Result	Order
+(10, 2)	8	>0	swap → 2 before 10
+(10, 5)	5	>0	swap → 5 before 10
+(2, 5)	-3	<0	keep → 2 before 5
+
+✅ Final → [2, 5, 10]
+
+🧮 4️⃣ Sorting descending
+[10, 2, 5].sort((a, b) => b - a);
+// [10, 5, 2]
+
+🧩 5️⃣ Sorting strings correctly (case-insensitive)
+["Banana", "apple", "Cherry"].sort((a, b) =>
+  a.localeCompare(b, undefined, { sensitivity: 'base' })
+);
+// ["apple", "Banana", "Cherry"]
+
+
+✅ localeCompare() is better for strings (handles accents, cases, etc.)
+
+🧠 6️⃣ Time complexity
+Aspect	Detail
+Algorithm	Typically Timsort (hybrid of Merge + Insertion Sort) in V8
+Average / Worst case	O(n log n)
+Space complexity	O(n)
+Stable sort	Yes (since ES2019)
+✅ Quick summary
+Case	Example	Explanation
+Default sort	[10, 2, 5].sort()	Converts to strings → "10" < "2"
+Numeric sort	[10, 2, 5].sort((a,b)=>a-b)	Correct numeric order
+Descending	[10, 2, 5].sort((a,b)=>b-a)	Reverse order
+String sort	["b","a"].sort()	Alphabetical order
+Case-insensitive	a.localeCompare(b, undefined, {sensitivity:'base'})	Locale-aware
+
+So:
+
+🧩 sort() sorts strings by default; for numbers or cu
+*************************************************************************************************************
+What is Array Destructuring?
+
+A concise way to unpack array values into variables.
+
+const arr = ["Kishan", 25, "Node.js Developer"];
+
+const [name, age, role] = arr;
+console.log(name); // Kishan
+console.log(age);  // 25
+console.log(role); // Node.js Developer
+
+
+You can skip values or use defaults:
+
+const [a, , c = "Default"] = [10, 20];
+console.log(a, c); // 10 "Default
+
+*************************************************************************************************************
+What are ES6 modules?
+
+ES6 modules allow you to split JavaScript code into multiple files.
+Each file can export variables, functions, or classes, and import them in other files.
+
+✅ Example:
+
+// math.js
+export function add(a, b) {
+  return a + b;
+}
+
+// main.js
+import { add } from './math.js';
+console.log(add(2, 3)); // 5
+
+
+➡ Helps with code reusability, encapsulation, and maintainability.
+
+2. Difference between import and require()
+Feature	import	require()
+Type	ES6 syntax	CommonJS syntax
+Loading	Static (at compile-time)	Dynamic (at runtime)
+Scope	Works only at top-level	Can be used anywhere
+File Extension	Works with .mjs or when "type": "module" is in package.json	Works in .js by default
+Usage	Browser & Node (modern)	Node.js only (legacy)
+
+✅ Example:
+
+// ES6 module
+import { add } from './math.js';
+
+// CommonJS
+const { add } = require('./math');
+******************************************************************************************************
+What are rest and spread operators?
+
+Both use ..., but behave differently.
+
+✅ Spread (...) – expands an array/object:
+
+const arr1 = [1, 2];
+const arr2 = [...arr1, 3, 4]; // [1, 2, 3, 4]
+
+
+✅ Rest (...) – collects multiple arguments into one:
+
+function sum(...nums) {
+  return nums.reduce((a, b) => a + b);
+}
+sum(1, 2, 3); // 6
+*************************************************************************************************************
+What are Map and Set objects?
+Map
+
+Stores key-value pairs where keys can be any type.
+
+const map = new Map();
+map.set('name', 'Kishan');
+console.log(map.get('name')); // Kishan
+
+Set
+
+Stores unique values only.
+
+const set = new Set([1, 2, 2, 3]);
+console.log(set); // Set {1, 2, 3}
+*************************************************************************************************************
+
+Symbol
+
+
+const user = {
+  name: "Kishan",
+  id:10
+};
+
+const id = Symbol("id");
+user[id] = 101;
+
+console.log(user); // { name: 'Kishan', [Symbol(id)]: 101 }
+console.log(user.id); // undefined
+console.log(user[id]); // 101 ✅
+
+
+1. we can not overwrite id
+2.symbol can be acessed via only [] notation
+3. Symbols are not shown in normal loops like for...in or Object.keys()
+so Useful when you want to store private-like data in an object that shouldn’t appear during normal iteration.
+
+*************************************************************************************************************
+What is Promise?
+
+A Promise represents a value that will be available now, later, or never.
+
+✅ Example:
+
+const fetchData = new Promise((resolve, reject) => {
+  setTimeout(() => resolve("Done!"), 1000);
+});
+
+fetchData.then(console.log); // "Done!" after 1s
+
+
+States:
+Pending → Fulfilled → Rejected
+*************************************************************************************************************
+What is optional chaining (?.)?
+
+Allows you to safely access nested properties without throwing an error if something is undefined or null.
+
+✅ Example:
+
+const user = { profile: { name: "Kishan" } };
+console.log(user.profile?.name); // Kishan
+console.log(user.address?.city); // undefined (no error)
+*************************************************************************************************************
+🧩 1️⃣ Callback
+
+A callback is a function passed as an argument to another function, which is executed after some operation completes.
+
+It’s the oldest way to handle asynchronous code in JS.
+
+✅ Example
+function getData(callback) {
+  setTimeout(() => {
+    console.log("Data fetched");
+    callback();
+  }, 1000);
+}
+
+getData(() => {
+  console.log("Processing done");
+});
+
+
+🧠 Output:
+
+Data fetched
+Processing done
+
+⚠️ Problem: Callback Hell (nested callbacks)
+getData(() => {
+  getMoreData(() => {
+    getFinalData(() => {
+      console.log("All done!");
+    });
+  });
+});
+
+
+This becomes hard to read and maintain → known as callback hell.
+
+🧩 2️⃣ Promise
+
+A Promise is an object that represents a value that may be available now, later, or never.
+It replaces nested callbacks with a cleaner chain of .then() calls.
+
+✅ Example
+const getData = () => {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve("Data fetched");
+    }, 1000);
+  });
+};
+
+getData()
+  .then((result) => {
+    console.log(result); // "Data fetched"
+    return "Processing done";
+  })
+  .then((msg) => console.log(msg))
+  .catch((error) => console.error(error));
+
+
+🧠 Output:
+
+Data fetched
+Processing done
+
+
+Promises have 3 states:
+
+pending
+
+fulfilled (→ calls .then)
+
+rejected (→ calls .catch)
+
+🧩 3️⃣ Async / Await
+
+async and await are syntactic sugar over Promises — they make asynchronous code look synchronous and more readable.
+
+✅ Example
+const getData = () => {
+  return new Promise((resolve) => {
+    setTimeout(() => resolve("Data fetched"), 1000);
+  });
+};
+
+async function processData() {
+  console.log("Fetching...");
+  const result = await getData(); // Waits until Promise resolves
+  console.log(result);
+  console.log("Processing done");
+}
+
+processData();
+
+
+🧠 Output:
+
+Fetching...
+Data fetched
+Processing done
+
+🔁 Summary Table
+Feature	Callback	Promise	Async/Await
+Definition	Function passed into another function	Object representing async result	Cleaner syntax built on Promises
+Syntax	Nested functions	.then() / .catch()	async / await
+Error Handling	Manual try/catch inside callback	.catch()	try...catch
+Readability	Hard to read (callback hell)	Better	Very clean and synchronous-like
+Introduced in	ES5	ES6	ES8
+Return Type	undefined	Promise object	Promise object
+
+**************************************************************************************************************
+
+
+
+
+
+
+
+data models
+
+OLTP--online transactional processing --handles transaction easily
+
+write data effeciently in table 
+
+--normalization concept used
+
+id  name dept  company
+
+1  abc   it     xyz
+2   bb   it    xxz
+3   cc   hr   xyz
+
+do not keep reduntant data
+
+may be use differnt table  
+
+OLAP--online analitcal processing
+
+blend of normalized and unnoormalized
+
+--dimensional data model used
+
+customer table
+
+
+
+id  name dept  company
+
+1  abc   it     xyz
+2   bb   it    xxz
+3   cc   hr   xyz
+
+
+xyz is contextual table
+
+we create table based on nature
+
+cloud dwh
+
+snowflake
+
+bigquery
+
+databrick
+
+ETL Pipeline
+
+path of journey 
+
+SQL SERVER ---->B (olap)
+
+
+
+
+
+G:\spring\demo>
+

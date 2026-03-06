@@ -1,0 +1,3088 @@
+Recursion
+
+void fun (int n){
+
+}
+
+int main()
+
+
+{
+1
+2
+fun(x)*2
+4
+5
+}
+
+
+
+
+execution starts from main function
+
+function call
+
+then execution go to line 3
+
+
+anything pending in line 3 will do 
+
+then line 4 , 5
+
+
+*****************************************************
+
+if a function calling itself then it is recursive condion
+
+
+recursion has base condition to terminate function call
+
+
+
+type fun( param){
+
+if (base condition)
+
+1
+2 fun (param)
+
+3
+
+}
+
+void fun (int n)
+{
+if(n>0){
+1.    printf("%d",n);
+2.    fun(n-1);
+}
+
+}
+
+
+
+void main()
+{
+int x=3;
+
+fun1(x);
+}
+
+
+
+
+
+Note --->recursive functions are traced in form of tray
+
+        fun(3)
+print 3         fun(2)
+
+             print 2      fun(1)
+                       print 1     fun(0)
+
+
+
+fun(0) 
+
+wont enter statement written inside if condition
+
+no printing no further calling 
+
+it will come out of function
+
+
+
+then it will backtrack
+
+
+go to previous call then previous call 
+
+at the end it will terminate
+
+
+
+
+void fun (int n)
+{
+if(n>0){
+
+1.    fun(n-1);
+2.    printf("%d",n);
+}
+
+}
+
+
+
+void main()
+{
+int x=3;
+
+fun1(x);
+}
+
+
+
+
+                          fun(3)
+
+                   fun(2)    
+             fun(1)
+         fun(0)
+
+
+Note ---first function call has to be finished then anythinh pending will be done
+
+
+
+then it will backtrack
+
+********************************************
+recursion has two phase
+
+
+calling
+
+returing phase
+
+********************************************
+
+
+
+void fun (int n)
+{
+if(n>0){
+
+1.    calling time
+2.    fun(n-1)*2;
+3.    returing time
+}
+
+}
+
+
+
+1. will be executed at calling time
+
+3. returning time 
+
+anything pending in statement 2 will be also done while returning time 
+
+
+*********************************************************************************************
+
+
+
+
+Recurion                             Loop
+
+repeating statement             repeating statement
+
+have both ascending and descending phase     ascending phase
+
+
+**********************************************************************************************
+
+Use of stack
+
+
+type fun( param){
+
+if (base condition)
+
+1 int x=3;
+2 fun (param)
+
+3
+
+}
+
+void fun (int n)
+{
+if(n>0){
+1.    printf("%d",n);
+2.    fun(n-1);
+}
+
+}
+
+
+Memory manangement 
+
+
+Heap
+
+
+stack
+
+
+
+
+code                fun1
+                    main
+
+
+1.Machine code of both functions -----fun1 and main inside the code section 
+
+2. Let us run programm 
+
+
+
+
+programm starts executing from main
+
+
+Activation record for main is created inside stack
+Stack
+
+
+
+
+
+x
+
+[3]
+
+
+then call to fun1 
+
+fun1 has 1 variable only activation record for fun1 will be created
+
+
+stack
+    fun1    n
+           [0]
+
+    fun1    n
+           [1]
+    fun1    n
+           [2]
+
+    fun1    n
+           [3]
+
+  main()        x
+              [3]
+
+
+
+
+
+
+for last call when n=0 
+
+it wont enter inside if condition
+
+
+the last activation record deleted once that cal is done 
+
+
+
+Stack pop will happen
+
+
+---Size of stack apart from main ---4
+how much memory it consuming 
+each activation record having just 1 variable name n
+
+total n =4 times
+
+size of memory 
+
+4* size of variable n
+
+n+1 calls
+
+n+1 activation record
+
+memory consumed 
+
+
+Order of n
+
+n+1 --polynomial ----higher degree is defined as Order
+
+
+
+**************************************************************************************
+
+Time complexity of recursion 
+
+
+unit of time
+
+
+if (base condition)
+
+1 int x=3;
+2 fun (param)
+
+3
+
+}
+
+void fun (int n)
+{
+if(n>0){
+1.    printf("%d",n);
+2.    fun(n-1);
+}
+
+}
+
+
+
+printing takes 1 unit time
+
+
+n times it is printing 
+
+
+so it will take n unit of time 
+
+
+using  recursce relation
+
+
+let us say fun1 takes T(n) time
+
+
+this should be equal to sum of all statement written withing function
+
+
+
+if(n>0)---1 unit
+{
+
+print ()---1 unit
+
+
+fun(n-1)-----1==T(n-1) unit : how many times function call happeing
+
+}
+
+
+
+T(n)=T(n-1)+2    when n>0
+
+     1             n=0    it will just check if condition
+
+let us mark constant as 1
+
+
+T(n)=T(n-1)+1    when n>0
+
+
+subtitute n=n-1   in eq 1
+
+T(n-1)=T(n-2)+1=====2
+
+
+put this  =T(n-2)+1=====2
+in eq 1
+
+
+
+T(n)=T(n-2)+2
+
+
+
+till k times we perform above operations
+
+
+
+T(n)=T(n-k)+K=======(4)
+
+
+keep on subtitute break till smaller vakue
+
+
+assume n-k=0
+
+n=k;
+
+
+put this vale
+
+
+
+T(n)=T(n-n)+n=T(0)+n;
+
+
+*****************************************
+
+static variable in recursion
+
+
+
+int fun(int n){
+
+if(n>0){
+return fun(n-1)+n;
+}
+return 0;
+}
+
+
+
+
+fun(5)
+
+
+
+               fun(5)
+           fun(4)+4
+        fun(3)+3
+     fun(2)+2
+    fun(1)+1
+   fun(0)
+     0
+
+
+
+while returning n will be added
+
+
+
+heap
+z
+
+stack
+    fun1    n
+           [0]
+
+    fun1    n
+           [1]
+    fun1    n
+           [2]
+
+    fun1    n
+           [3]
+
+  main()        x
+              [3]
+
+
+
+code 
+
+
+
+int fun(int n){
+
+static int  x=0;
+
+  
+if(n>0){
+x++;
+return fun(n-1)+x;
+}
+return 0;
+}
+
+
+
+
+inside code section it will be created   x
+
+
+
+
+          x[0]  1
+
+
+
+
+
+
+
+all time we will have single copy of x
+
+
+
+
+
+        fun(5)
+           fun(4)+
+        fun(3)+
+     fun(2)+
+    fun(1)+
+  fun(0)
+
+
+
+at the end x will be 5
+
+
+while returning
+
+       fun(5)
+           fun(4)+5
+        fun(3)+5
+     fun(2)+5
+    fun(1)+5
+  fun(0)+5
+
+ans 25
+
+same for global variable as welll
+
+
+
+
+***********************************************************************************
+
+
+
+
+Types of Recursion
+
+
+1.  Tail 
+2.  Head
+3. Tree
+
+
+
+
+
+
+
+Tail-------------recursive statement at the end
+
+
+void fun (int n)
+{
+if(n>0){
+1.    printf("%d",n);
+2.    fun(n-1);
+}
+
+}
+
+
+
+
+operations will be performed at calling;
+
+
+
+
+tail recursion            loop
+
+
+
+void fun(int n){
+while(n>0)
+{
+print (n);
+n--;
+}
+
+}
+
+
+
+Time----same   printing 3 times
+
+Space
+
+retursion ---O(n)
+
+only 1 activation record created
+
+
+Tail recursion better t covert in loop
+
+
+
+
+
+
+Head Recursion
+
+
+
+void fun (int n)
+{
+if(n>0){
+1. 
+2.    fun(n-1);
+
+   printf("%d",n);
+}
+
+}
+
+
+
+
+function call at top before that there is no operation
+
+
+Head Recursion
+
+
+
+Loop version 
+
+
+
+void fun(int n){
+int i=1;
+
+while(i<n){
+
+print(i);
+
+i++;
+
+
+}
+
+
+}
+
+
+Linear recursion----function calling only  one time
+
+******************************************************************************************
+
+Tree Recursion------recusrsive function calling more than one time
+
+
+void fun (int n)
+{
+if(n>0){
+1.   fun(n-1);
+2.    fun(n-1);
+
+   printf("%d",n);
+}
+
+}
+
+
+
+
+
+                    fun(3)
+
+
+
+
+
+
+
+
+
+
+
+[3]
+
+
+
+
+
+
+total
+
+
+1+2+4+8=15  total calss
+
+sum of GP Series
+
+
+2 pow {n-1}-1
+
+O(2 pow {n})
+
+
+Space  --Mximum height
+
+
+same space reuse
+
+***********************************************************************
+Indirect Recursion
+
+void funB(int n);---------->because in funA we are using FunB but its function definiotion is below in C like langauge   ----function prototype must be defined
+
+void funA(int n)
+
+
+{
+if (n>0){
+printf(n);
+funnB(n-1)
+
+
+}
+
+}
+
+void funB(int n)
+
+{
+if (n>1){
+print(n)
+
+funA(n/2);
+}
+}
+
+
+
+
+
+more than function they will call each other in circular fashiion
+
+
+funA(20)
+
+
+
+
+
+
+
+
+        funA(20)
+
+    20          funB(19)
+               19       funA(19/2)
+
+                        9     funB(8)
+                             8    funA(4)
+                                    4    funB(3)
+
+
+3    funA(1)
+
+     1   FunB(0)
+
+
+
+
+
+terminates
+
+
+
+one of the terminates and all stops
+
+
+ **********************************************************************************************
+
+
+Nested Recursion 
+
+
+Nested Recursion is when   it takes parameter as function as recusive calll
+
+
+void fun (int n){
+if(){
+
+fun(fun(n-1));
+}
+
+}
+
+**********************************************************************************************
+
+
+
+Sum of first N natural  
+
+
+1+ 2 +3+ 4 +5 +6 +7 +8+ 9
+
+
+first n
+
+1 + 2 +3 ................+n
+
+
+sum(n)=1+2...............+(n-1)+n;
+
+sun(n)=sum(n-1)+n
+
+sum(n)={  0     n=0
+
+        sum(n-1)+n    n>0
+
+
+large value --- formula
+
+
+small value --ans
+
+
+
+
+
+int sum (int x){
+
+
+if(n==0)
+return 0;
+
+else 
+
+return sum(n-1)+n;
+
+
+
+}
+
+
+
+
+n(n+1)/2
+
+
+using loop we can write as well
+
+
+int sum(int n)
+
+{
+
+
+return n*n(+1)/2
+
+
+}
+
+
+
+time taken ==O (1)
+
+
+
+using loop
+
+
+int sum(int n)
+
+{
+
+
+int i,s=0;
+
+for (i=1;i<=n;i++)
+
+s = s+i;
+
+return s
+
+}
+
+
+time taken O (N)
+
+Memory taken i , n ,x variable
+
+
+
+recursion ----n activation record
+
+
+   
+
+
+      sum(5)
+
+
+
+     sum(4)+5
+
+     sum(3)+4
+
+    sum(2)+3
+     
+    sum(1)+2
+
+   sum(0)+1
+
+
+    while returning addition is done
+
+
+n+1 call ---Time taken --n+1
+
+
+space n+1 record created O (N)
+
+
+
+
+*********************************************************************************************
+
+
+Factorial   
+
+
+n!= 1*2*3*.......*(n-1)*n
+
+
+fac(n)= 1*2*3*.......*(n-1)*n
+
+    = fac(n-1)*n
+
+
+0!=1
+
+
+1!=1
+
+
+fac(n)={ 1 =======n =0
+
+        fac(n-1)*n   ---n>0
+
+
+
+int fact(int n)
+{
+
+if n==0)
+
+return 1
+
+
+else return fac(n-1)*n 
+
+}
+
+
+
+Size of memory ---O (n)
+
+
+Time complexity ---O (n)
+
+
+
+
+*********************************************************************************************
+
+Exponent (m) pow n
+
+
+ m *m*m --------n times
+
+m* m  n-1 times
+
+
+fun(m,n)=  m* m  n-1 times
+
+
+        fun (m,n-1)*m;
+
+
+fun(m,n)= { 1 ------n=0
+
+            fun (m,n-1)*m;}
+
+
+
+
+int fun (int m,int n){
+
+
+if(n==0)
+  return 1;
+
+
+return fun(m,n-1)*m
+
+}
+
+
+
+
+
+           fun(2,9)
+
+
+             fun(2,8) *2
+
+              fun(2,7)*2
+
+
+              fun(2,6)*2
+
+
+
+
+
+
+
+       fun(2,0)*2
+
+       
+fun(2,0)=1
+
+
+then it will return
+
+
+
+N+1 calls made
+
+
+Time  N+1 calls made
+
+
+Space N+1 memory
+
+
+
+
+2 ,8=    2 *2 ,4
+
+2,9=2* 2 *2 ,4
+
+
+
+
+
+int fun (int m,int n){
+
+
+if(n==0)
+  return 1;
+
+if(m%2===0){
+
+return (fun (m*m,n/2)
+
+else 
+
+return (m*fun (m*m,n-1/2)
+
+}
+
+**********************************************************************************************
+
+
+e^x = 1 + x + (x^2)/2! + (x^3)/3! + (x^4)/4! + (x^5)/5! + ... + (x^n)/n! + ...
+
+
+ sum(pow/fac)
+
+
+nth term= pow/fac
+
+
+multiple value are involved
+
+
+use static variable
+
+
+
+   till 4
+
+
+
+     e(x,4)
+
+
+
+    e(x,3)
+
+
+
+
+   e(x,2)=1+x/1  +x^2/2!+x^3/3
+
+
+
+   e(x,1)=1+x/1  +x^2/2!
+
+
+
+  e(x,0)=1+x/1
+
+
+
+
+
+
+
+
+take 
+
+
+p   1
+
+
+f   1
+
+
+
+
+p=p*x
+
+
+f=f*n
+
+
+
+*********************************************************************************************
+
+
+
+
+Fibbonacci Series
+
+
+
+
+
+
+0 1 1 2 3 5 
+
+
+
+
+add previous two terms
+
+
+
+
+fib(n)== { 0 ----0
+           1-------1
+
+         fib(n-2)+fib(n-1)
+
+
+}
+
+
+
+
+int fib( int n)
+{
+
+if n<=1  return n
+
+
+return fib(n-2)*+fib(n-1)
+
+
+}
+
+
+
+int fib(int n)
+
+{
+
+if n<=1  return n
+
+
+int t1=0,t2=1,s=0
+
+for (int i=2;i<=n;i++)
+
+{
+s=t1+t2;
+
+t1=t2;
+
+t2=s
+
+}
+
+return s;
+
+
+}
+
+
+
+
+
+Time taken 4 n
+
+
+
+            fib(5)
+
+
+      fib(3)        
+
+
+fib(1)         fib(2)
+
+1              fib(0)       fib(1)
+
+
+
+
+search for fib recursion tree
+
+
+
+
+**********************************************************************************************
+
+
+
+
+Combination Formula
+
+
+nCr = n! / ( r! * (n - r)! )
+
+
+
+A B C D E F G
+
+
+How to select 3 select out of it
+
+
+
+0<=r<=5;
+
+
+int C (int n , int r){
+
+int t,t2,t3;
+
+
+t1=fanct(n)
+
+t2=fact(r)
+
+t3=fact(n-r)
+
+return t1/t2*t3;
+}
+
+
+
+
+
+fact takes order of N
+
+
+Total time 3N O(n)
+
+
+Can we write recursive function
+
+
+Pascals triangle
+
+
+
+        1
+      1   1
+    1   2   1
+  1   3   3   1
+1   4   6   4   1
+
+
+
+
+
+Row 0: 0C0
+Row 1: 1C0   1C1
+Row 2: 2C0   2C1   2C2
+Row 3: 3C0   3C1   3C2   3C3
+Row 4: 4C0   4C1   4C2   4C3   4C4
+Row 5: 5C0   5C1   5C2   5C3   5C4   5C5
+
+
+
+
+
+nCr=(n-1Cr-1)+   (n-1Cr)
+
+
+n==r return 1 
+
+r=0 return 1
+
+int C (int n, int r){
+n==r return 1 
+
+r=0 return 1
+
+
+else return (n-1Cr-1)+   (n-1Cr);
+}
+
+***********************************************
+
+
+
+Tower of hannoi 
+
+
+
+Initial Setup (3 disks on A):
+
+    |           |           |
+   ===          |           |
+  =====         |           |
+ =======        |           |
+---------------------------------
+   A           B           C
+
+
+ from        Aux          to
+
+
+
+Single Disc move A to C
+
+
+n=2 Disc--> move A to B 
+
+
+
+TOH(2,A,B,C)
+
+
+TOH(1,A,C,B)
+
+
+move disc A to C using B
+
+
+TOH(1,B,A,C)
+
+
+
+3 Disc
+
+
+TOH(3,A,B,C)
+
+
+1 TOH(2,A,C,B)
+
+
+MOVE DISC FROM A TO C USING B
+
+
+TOH(2,B,A,C)
+
+
+
+
+
+
+
+Search for tracing 
+
+
+
+Printing done in inOrder traversal
+
+
+
+For n=3 
+
+
+15 calls
+
+
+
+n=2  7 calls
+
+
+1+2+.........2^N
+
+
+
+=2^n+1-1
+
+
+
+
+**********************************************************************************************
+
+
+
+
+
+
+Quiz 1
+
+
+
+
+
+int fun(int n){
+
+
+stactic int i=1;
+
+
+in(n>=5) return n;
+
+
+n=n+i;
+
+i++;
+
+
+return f(n)
+
+
+
+}
+
+
+
+
+f(1)
+
+
+
+
+*********************************************************************************************************************************************
+
+
+
+Recursion Geek for Geeks
+
+
+
+rishika();
+}
+
+public static void rishika(){
+    System.out.println("archit");
+    ishan();
+}
+
+public static void ishan(){
+    System.out.println("lakshay");
+    varad();
+}
+
+public static void varad(){
+    System.out.println("malini");
+    rishika();
+}
+
+
+
+
+
+
+
+
+at the end we will get stack overflow error 
+
+
+
+
+
+package Recursion;
+
+public class FunctionCallingItself {
+    public static void main(String[] args) {
+        ajay();
+    }
+
+    public static void ajay(){
+        System.out.println("Priya");
+        ajay();
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+package Recursion;
+
+public class FunctionCallingItself {
+    public static void main(String[] args) {
+        ajay(1);
+    }
+
+    public static void ajay(int n){
+
+      if (n==10 ) return ;
+        System.out.println("Priya");
+        ajay(n+1);
+    }
+}
+
+
+
+
+
+
+*********************************************************************************************
+
+
+
+
+
+
+Recursion
+
+
+
+Pepcoding 
+
+
+2 3 9 8 7 6 4 12 7 3 8
+
+
+rerturn first index 
+
+
+if  not found return -1 
+
+code should be before recursive call 
+
+
+set faith ---->fun (arr,1,data)---give occurnce from idx 1
+
+
+expectation ---->fun (arr,0,data) if arr[i]=data return i else return idx return by faith
+
+
+fun (arr,idx,data){
+if (idx==arr.lenth{
+return -1}
+
+
+if (arr[idx]==data)
+
+return idx;
+}
+
+return (arr,idx+1,data);
+
+
+
+}
+
+
+
+
+
+
+
+********* set faith
+
+**********set expectation 
+
+******* do minimal work rest recursion should 
+
+
+*********************************************************************************************
+
+
+
+
+
+Last index of occurnce 
+
+
+
+
+set faith ---->fun (arr,1,data)---give occurnce from idx 1
+
+
+expectation ---->fun (arr,0,data) if arr[i]=data return i else return idx return by faith
+
+
+
+if previous caLL !=-1 return lasioo--last insdex of ocuurnnce
+
+
+
+fun (arr,idx,data){
+if (idx=arr.length){
+
+return -1}
+
+
+if (idx==arr.lenth{
+return -1}
+
+
+
+ int liis=(arr,idx+1,data);
+if (liss==-1)
+
+return idx;{
+reurn -1
+}
+}
+
+else {
+return lissa;
+}
+
+}
+
+
+**********************************************************************************************
+
+
+
+All indices of arr
+
+
+
+fun(arr,indx,data,ans arr)
+
+{
+if (arr.length=idx)
+{
+return ans arr;
+}
+
+if (arr[idx]=data){
+ans arr.push(idx)
+}
+fun(arr,indx+1,data,ans arr)
+}
+
+
+
+
+
+in laungauge where we need to declare array of particular lentgh 
+
+
+
+create variable fsf ---found so for ---count occurnce here 
+
+
+declare arr of that fsf legth 
+
+
+
+and fill arr fill returning 
+
+
+function fun(arr, idx, data, ans_arr) {
+    if (idx === arr.length) {
+        return ans_arr;   // base case
+    }
+
+    if (arr[idx] === data) {
+        ans_arr.push(idx); // collect index if match found
+    }
+
+    return fun(arr, idx + 1, data, ans_arr);
+}
+
+let x = fun([1,1,1,1,2,2,2,3,3,1], 0, 1, []);
+console.log(x); // [0, 1, 2, 3, 9]
+
+
+
+
+
+
+
+unction fun(arr,idx,data,ans_arr) { if (arr.length=idx) { return ans_arr; } if (arr[idx]=data){ ans_arr.push(idx) } return fun(arr,idx+1,data,ans_arr); } let x=fun([1,1,1,1,2,2,2,3,3,1],0,1,[]) console.log(x) correct this version of return all indec problem what is issue with code
+
+
+❌ Problems
+
+Wrong comparison operator
+You used = instead of ===.
+
+= → assignment
+
+=== → equality comparison
+
+if (arr.length=idx)  // ❌ assigning idx to arr.length
+if (arr[idx]=data)   // ❌ assigning data to arr[idx]
+
+
+Base condition
+if (arr.length=idx) is wrong because you’re overwriting arr.length.
+It should be if (idx === arr.length) (stop recursion when index reaches array length).
+
+
+
+
+
+
+***************************************************************************
+
+
+
+GET Subequences 
+
+
+
+
+String str ="hello";
+
+char ch=str.charAt(0)--0th character
+
+
+str.length()---to find length;
+
+
+substring 
+
+
+ss =str.substring(1,3);
+
+
+
+end index wont be considered here ;
+
+
+start to
+
+
+
+
+ss =str.substring(2);-----> index 2 to end print all
+
+
+
+
+
+Arraylis<integer> list=new Arraylis<>();
+
+
+arraylist is dynamic array ---> growing in size 
+
+
+
+list.add(10)
+
+list.add(20)
+
+list.add(40)
+
+
+
+list.get(i)
+
+
+set
+
+
+
+list.set(2,300)---> change the value at 2 nd index
+
+
+
+list.add(2,3000)---- add the value at this index 
+
+
+
+
+
+
+
+
+abc print all subsequensec
+
+
+every character has one choice to include 
+
+
+and 
+
+
+not include
+
+
+
+
+---
+--c
+-b-
+-bc-
+a--
+a-c
+ab-
+abc
+
+
+
+getss(abc)
+
+
+
+Expectation ----
+
+
+
+faith 
+
+
+getss(bc)=
+--
+-c
+b-
+bc
+
+Meet faith expectation
+
+
+getss(abc)=-getss(bc)+ a getss(bc);
+
+
+
+char ch = str.charAt(0); // a
+String ros = str.substring(1); // bc
+ArrayList<String> rres = gss(ros); // [--, -c]
+
+ArrayList<String> mres = new ArrayList<>();
+for(String rstr: rres){
+    mres.add("" + rstr);
+    mres.add(ch + rstr);
+}
+
+return mres;
+
+
+
+
+
+rres is recursion string arraylist which we are getting from recursion
+
+
+
+mres
+
+is my result;
+
+
+
+
+
+
+
+
+do dry run for getting base case 
+
+
+
+
+public static ArrayList<String> gss(String str) {
+    if (str.length() == 0) {
+        ArrayList<String> bres = new ArrayList<>();
+        bres.add("");
+        return bres;
+    }
+
+    char ch = str.charAt(0);   // first char
+    String ros = str.substring(1);  // rest of string
+    ArrayList<String> rres = gss(ros);  // recursive call
+
+    ArrayList<String> mres = new ArrayList<>();
+    for (String rstr : rres) {
+        mres.add("" + rstr);      // without current char
+        mres.add(ch + rstr);      // with current char
+    }
+
+    return mres;
+}
+
+
+
+
+
+
+*********************************************************************************************
+
+
+
+Get keypad code 
+
+
+Key 1 -> . , ? ! :
+Key 2 -> A B C
+Key 3 -> D E F
+Key 4 -> G H I
+Key 5 -> J K L
+Key 6 -> M N O
+Key 7 -> P Q R S
+Key 8 -> T U V
+Key 9 -> W X Y Z
+Key 0 -> (space)
+
+
+
+
+
+let say 573
+
+
+list all character comibantion which is possible from these text 
+
+
+
+faith --73 knows its ans 
+
+
+expetation -->we will have to meet expetation from 573 
+
+7 3
+
+P D
+ 
+
+Q  E
+R  F
+
+S
+
+
+=12 words 
+
+
+Great question 👍 Let's break it down carefully.
+
+From the Nokia keypad mapping:
+
+Key 7 → P Q R S → 4 letters
+
+Key 3 → D E F → 3 letters
+
+When you press 7 3, you are basically forming all combinations:
+
+For each letter from key 7, pair it with each letter from key 3.
+
+👉 Total words possible = 4 × 3 = 12
+
+List of all possible words:
+PD PE PF
+QD QE QF
+RD RE RF
+SD SE SF
+
+
+✅ So the answer is 12 words possible.
+
+Do you want me to also generalize this into a formula/program so you can calculate
+
+
+
+
+1 take codes in static or gloabal array 
+
+
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+        String str = scn.nextInt();
+        ArrayList<String> words = getKPC(str);
+        System.out.println(words);
+    }
+
+    static String[] codes = {
+        ".;", "abc", "def", "ghi", "jkl", 
+        "mno", "pqrs", "tu", "vwx", "yz"
+    };
+
+    public static ArrayList<String> getKPC(String str) {
+        if (str.length() == 0) {
+            ArrayList<String> bres = new ArrayList<>();
+            bres.add("");
+            return bres;
+        }
+
+        char ch = str.charAt(0);       // e.g. '6'
+        String ros = str.substring(1); // rest of string
+
+        ArrayList<String> rres = getKPC(ros); // recursive result
+        ArrayList<String> mres = new ArrayList<>();
+
+        String codeforch = codes[ch - '0'];
+        for (int i = 0; i < codeforch.length(); i++) {
+            char chcode = codeforch.charAt(i);
+            for (String rstr : rres) {
+                mres.add(chcode + rstr);
+            }
+        }
+
+        return mres;
+    }
+}
+
+
+
+
+
+adding base case 
+
+
+
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+        String str = scn.next();
+        ArrayList<String> words = getKPC(str);
+        System.out.println(words);
+    }
+
+    static String[] codes = {".", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
+
+    public static ArrayList<String> getKPC(String str) {
+        if (str.length() == 0) {
+            ArrayList<String> bres = new ArrayList<>();
+            bres.add("");
+            return bres;
+        }
+
+        char ch = str.charAt(0);
+        String ros = str.substring(1);
+        ArrayList<String> rres = getKPC(ros);
+
+        ArrayList<String> mres = new ArrayList<>();
+        String codeforch = codes[ch - '0'];
+        for (int i = 0; i < codeforch.length(); i++) {
+            char chcode = codeforch.charAt(i);
+            for (String rstr : rres) {
+                mres.add(chcode + rstr);
+            }
+        }
+        return mres;
+    }
+}
+
+
+
+
+
+
+this is how we extract ASCII
+
+
+
+ArrayList<String> mres = new ArrayList<>();
+String codeforch = codes[ch - '0'];
+for (int i = 0; i < codeforch.length(); i++) {
+    char chcode = codeforch.charAt(i);
+    for (String rstr : rres) {
+        mres.add(chcode + rstr);
+    }
+}
+
+
+
+
+
+**********************************************************************************************
+
+
+Get stair path
+
+
+Objective: Given a number n, representing the total number of stairs, print all the possible ways to climb the stairs. You can take 1 step, 2 steps, or 3 steps at a time.
+
+Input: An integer n (0 ≤ n ≤ 20)
+
+Output: A list of strings, where each string represents a valid path to climb the stairs. Each character in the string is either '1', '2', or '3', indicating the number of steps taken at that point.
+
+
+
+
+Input: 3  
+Output: [111, 12, 21, 3]
+
+
+
+
+Explanation:
+
+111 → 1 step + 1 step + 1 step
+
+12 → 1 step + 2 steps
+
+21 → 2 steps + 1 step
+
+3 → 3 steps
+
+              destination
+
+
+
+
+
+
+
+
+               sorce
+
+
+
+
+
+
+
+
+
+
+
+
+
+Expectation
+
+n 0  k raste chahiye 
+
+
+Faith 
+
+n-1 , 0
+
+n-2, 0
+
+
+n-3, 0
+
+
+
+
+faith to expectation
+
+
+all raste from n-1,0 plus 1
+
+
+all raste from n-2,0 plus 2
+
+
+
+
+all raste from n-3,0 plus 3
+
+
+
+public static ArrayList<String> getStairPaths(int n) {
+    if (n == 0) {
+        ArrayList<String> base = new ArrayList<>();
+        base.add(""); // One valid path: do nothing
+        return base;
+    }
+
+    if (n < 0) {
+        return new ArrayList<>(); // No valid path
+    }
+
+    ArrayList<String> paths1 = getStairPaths(n - 1);
+    ArrayList<String> paths2 = getStairPaths(n - 2);
+    ArrayList<String> paths3 = getStairPaths(n - 3);
+
+    ArrayList<String> paths = new ArrayList<>();
+
+    for (String path : paths1) {
+        paths.add("1" + path);
+    }
+
+    for (String path : paths2) {
+        paths.add("2" + path);
+    }
+
+    for (String path : paths3) {
+        paths.add("3" + path);
+    }
+
+    return paths;
+}
+
+
+addiing negative base case 
+
+
+*********************************************************************************************
+
+GET MAZE PATHS 
+
+
+
+n m 
+
+given 
+
+
+you are on 0 0 column 
+
+how many ways to reach
+
+
+at 7 7 
+
+one time we can go horizontal or vertical 
+
+
+
+put that in arraylist give ans
+
+
+faith 
+
+
+public static ArrayList<String> getMazePaths(int sr, int sc, int dr, int dc) {
+    if (sr == dr && sc == dc) {
+        ArrayList<String> base = new ArrayList<>();
+        base.add(""); // Reached destination
+        return base;
+    }
+
+    ArrayList<String> hpaths = new ArrayList<>();
+    ArrayList<String> vpaths = new ArrayList<>();
+
+    if (sc < dc) {
+        hpaths = getMazePaths(sr, sc + 1, dr, dc); // Move right
+    }
+
+    if (sr < dr) {
+        vpaths = getMazePaths(sr + 1, sc, dr, dc); // Move down
+    }
+
+    ArrayList<String> paths = new ArrayList<>();
+
+    for (String path : hpaths) {
+        paths.add("h" + path);
+    }
+
+    for (String path : vpaths) {
+        paths.add("v" + path);
+    }
+
+    return paths;
+}
+
+
+
+
+
+**********************************************************************************************
+
+
+
+
+	GET MAZE PATH WITH JUMPS
+
+
+
+
+public static ArrayList<String> getMazePaths(int sr, int sc, int dr, int dc) {
+    if (sr == dr && sc == dc) {
+        ArrayList<String> base = new ArrayList<>();
+        base.add(""); // Reached destination
+        return base;
+    }
+
+    ArrayList<String> paths = new ArrayList<>();
+
+    // Horizontal moves
+    for (int ms = 1; ms <= dc - sc; ms++) {
+        ArrayList<String> hpaths = getMazePaths(sr, sc + ms, dr, dc);
+        for (String path : hpaths) {
+            paths.add("h" + ms + path);
+        }
+    }
+
+    // Vertical moves
+    for (int ms = 1; ms <= dr - sr; ms++) {
+        ArrayList<String> vpaths = getMazePaths(sr + ms, sc, dr, dc);
+        for (String path : vpaths) {
+            paths.add("v" + ms + path);
+        }
+    }
+
+    // Diagonal moves
+    for (int ms = 1; ms <= dr - sr && ms <= dc - sc; ms++) {
+        ArrayList<String> dpaths = getMazePaths(sr + ms, sc + ms, dr, dc);
+        for (String path : dpaths) {
+            paths.add("d" + ms + path);
+        }
+    }
+
+    return paths;
+}
+
+
+
+
+
+
+**********************************************************************************************
+
+Print Subseques
+
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+        String str = scn.nextLine();
+        printSS(str, "");
+    }
+
+    public static void printSS(String ques, String ans) {
+        if (ques.length() == 0) {
+            System.out.println(ans);
+            return;
+        }
+
+        char ch = ques.charAt(0);
+        String roq = ques.substring(1);
+
+        // Exclude current character
+        printSS(roq, ans);
+
+        // Include current character
+        printSS(roq, ans + ch);
+    }
+}
+
+
+
+
+
+
+
+**********************************************************************************************
+
+
+
+
+
+static ArrayList<String> getStairPaths(int n) {
+    if (n == 0) {
+        ArrayList<String> bres = new ArrayList<>();
+        bres.add(""); // One valid path: do nothing
+        return bres;
+    } else if (n < 0) {
+        return new ArrayList<>(); // No valid path
+    }
+
+    ArrayList<String> paths1 = getStairPaths(n - 1);
+    ArrayList<String> paths2 = getStairPaths(n - 2);
+    ArrayList<String> paths3 = getStairPaths(n - 3);
+
+    ArrayList<String> paths = new ArrayList<>();
+
+    for (String path : paths1) {
+        paths.add("1" + path);
+    }
+
+    for (String path : paths2) {
+        paths.add("2" + path);
+    }
+
+    for (String path : paths3) {
+        paths.add("3" + path);
+    }
+
+    return paths;
+}
+
+
+**********************************************************************************************
+
+
+
+
+
+Print KPC 
+
+
+
+
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+        String str = scn.next();
+        printKPC(str, "");
+    }
+
+    static String[] codes = {
+        ".;", "abc", "def", "ghi", "jkl", "mno",
+        "pqrs", "tuv", "wxyz"
+    };
+
+    public static void printKPC(String ques, String ans) {
+        if (ques.length() == 0) {
+            System.out.println(ans);
+            return;
+        }
+
+        char ch = ques.charAt(0);
+        String roq = ques.substring(1);
+
+        String codeforch = codes[ch - '0'];
+        for (int i = 0; i < codeforch.length(); i++) {
+            char chcode = codeforch.charAt(i);
+            printKPC(roq, ans + chcode);
+        }
+    }
+}
+
+
+
+
+if u are calling recursion in loop u are runiing loop in loop in loop
+
+
+
+**********************************************************************************************
+
+Print stair paths
+
+
+
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+        int n = scn.nextInt();
+        printStairPaths(n, "");
+    }
+
+    public static void printStairPaths(int n, String path) {
+        if (n < 0) {
+            return; // Invalid path
+        }
+
+        if (n == 0) {
+            System.out.println(path); // Valid path found
+            return;
+        }
+
+        printStairPaths(n - 1, path + "1"); // Take 1 step
+        printStairPaths(n - 2, path + "2"); // Take 2 steps
+        printStairPaths(n - 3, path + "3"); // Take 3 steps
+    }
+}
+
+
+
+
+
+*******************************************************************
+
+
+
+Print Permutations - Solution | Recursion | 
+
+
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+        String str = scn.next();
+        printPermutations(str, "");
+    }
+
+    public static void printPermutations(String ques, String asf) {
+        if (ques.length() == 0) {
+            System.out.println(asf);
+            return;
+        }
+
+        for (int i = 0; i < ques.length(); i++) {
+            char ch = ques.charAt(i);
+            String qlpart = ques.substring(0, i);
+            String qrpart = ques.substring(i + 1);
+            String roq = qlpart + qrpart;
+            printPermutations(roq, asf + ch);
+        }
+    }
+}
+
+********************************************************************
+Target Sum Subsets - Question | Recursion | Data Structure and Algorithms in JAVA
+
+
+10 20 30 40 50 
+
+
+print all subset jiska sum 60 k equal h
+
+
+every element has two choice to be part of subset and to not be part of subset
+
+
+    
+
+
+
+
+
+
+
+         
+
+
+
+
+         
+
+
+
+          10
+          ___
+
+
+
+
+
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+        int n = scn.nextInt();
+        int[] arr = new int[n];
+
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] = scn.nextInt();
+        }
+
+        int tar = scn.nextInt();
+        printTargetSumSubsets(arr, 0, "", 0, tar);
+    }
+
+    // arr = input array
+    // idx = current index
+    // set = current subset (as string)
+    // sos = sum of subset
+    // tar = target sum
+    public static void printTargetSumSubsets(int[] arr, int idx, String set, int sos, int tar) {
+        if (idx == arr.length) {
+            if (sos == tar) {
+                System.out.println(set + ".");
+            }
+            return;
+        }
+
+        // include current element
+        printTargetSumSubsets(arr, idx + 1, set + arr[idx] + ", ", sos + arr[idx], tar);
+
+        // exclude current element
+        printTargetSumSubsets(arr, idx + 1, set, sos, tar);
+    }
+}
+
+
+
+
+
+************************************************************************
+
+
+N Queens - Question | Recursion | Data Structures and Algorithms in JAVA
+
+
+
+
+N*N Sqaure put queens in such way so that no other queen can kill other queen 
+
+
+ek row me ek rani baith sakti h
+
+
+n rows --n place krni h 
+
+so ek row me ek hi place krengi 
+
+
+because wo to dusre ko kill kr degi
+
+
+parameter -will be coming as level
+
+
+jispe loop lgate h ya calls lgate h wo option me 
+
+option--loop ya col me
+
+let us we are trying to solve 2*2 matrix
+
+row 0 
+
+has 2 options 0th column and 1st column
+
+
+1st place queen
+
+public class Main {
+
+    public static void main(String[] args) {
+        int n = 4; // Example: 4x4 chessboard
+        int[][] chess = new int[n][n];
+        printNQueens(chess, "", 0);
+    }
+
+    // chess = board
+    // qsf = queen positions so far
+    // row = current row
+    public static void printNQueens(int[][] chess, String qsf, int row) {
+        if (row == chess.length) {
+            System.out.println(qsf);
+            return;
+        }
+
+        for (int col = 0; col < chess.length; col++) {
+             {
+                chess[row][col] = 1; // place queen
+                printNQueens(chess, qsf + row + "-" + col + ", ", row + 1);
+                chess[row][col] = 0; // backtrack
+            }
+        }
+    }
+
+
+
+2nd step to check if it is safe or not
+
+
+let  us check if it is vertically up safe
+
+
+
+
+
+
+
+
+
+
+left diagonal up
+
+
+
+
+public static boolean isItaSafePlaceForTheQueen(int[][] chess, int row, int col) {
+    // check vertical upwards
+    for (int i = row - 1; i >= 0; i--) {
+        if (chess[i][col] == 1) {
+            return false;
+        }
+    }
+
+    // check left diagonal upwards
+    for (int i = row - 1, j = col - 1; i >= 0 && j >= 0; i--, j--) {
+        if (chess[i][j] == 1) {
+            return false;
+        }
+    }
+
+    // check right diagonal upwards
+    for (int i = row - 1, j = col + 1; i >= 0 && j < chess.length; i--, j++) {
+        if (chess[i][j] == 1) {
+            return false;
+        }
+    }
+
+    return true; // safe if no conflicts found
+}
+
+
+
+
+
+full code 
+
+
+
+public class Main {
+
+    public static void main(String[] args) {
+        int n = 4; // Example: 4x4 chessboard
+        int[][] chess = new int[n][n];
+        printNQueens(chess, "", 0);
+    }
+
+    // chess = board
+    // qsf = queen positions so far
+    // row = current row
+    public static void printNQueens(int[][] chess, String qsf, int row) {
+        if (row == chess.length) {
+            System.out.println(qsf);
+            return;
+        }
+
+        for (int col = 0; col < chess.length; col++) {
+            if (isSafe(chess, row, col)) {
+                chess[row][col] = 1; // place queen
+                printNQueens(chess, qsf + row + "-" + col + ", ", row + 1);
+                chess[row][col] = 0; // backtrack
+            }
+        }
+    }
+
+    // Check if placing queen at (row, col) is safe
+    public static boolean isSafe(int[][] chess, int row, int col) {
+        // check vertical
+        for (int i = row - 1; i >= 0; i--) {
+            if (chess[i][col] == 1) return false;
+        }
+
+        // check left diagonal
+        for (int i = row - 1, j = col - 1; i >= 0 && j >= 0; i--, j--) {
+            if (chess[i][j] == 1) return false;
+        }
+
+        // check right diagonal
+        for (int i = row - 1, j = col + 1; i >= 0 && j < chess.length; i--, j++) {
+            if (chess[i][j] == 1) return false;
+        }
+
+        return true;
+    }
+}
+
+
+
+
+
+************************************************************************
+
+
+
+
+right diagonal up
+
+
+   
+******************************************************************
+
+
+
+Knights Tour - Question | Recursion | Data Structures and Algorithms in JAVA
+
+
+
+
+given Chessboard
+
+
+first place of knight is given 
+
+we are free to move knight 
+
+is tarah se ki sara square visi;t kre lekin kisi bhi cell ko do baar visit naa kare 
+
+
+so knight equal to horse
+
+
+
+***********************************************************************
+
+
+
+Recursion 2
+
+
+How to Solve Maximum Score of Words Problem | Recursion and Backtracking
+
+
+N->4
+W->dog cat dad good
+M 9
+F->a b c d d g o o
+Wt->1 0 9 5 0 0 3 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0
+
+
+
+Problem Statement:
+------------------
+You are given:
+1. A list of N words.
+2. A set of M characters (letters) that can be used to form words.
+3. A frequency array F[] representing how many times each letter is available.
+4. A weight array Wt[] representing the score of each letter.
+
+Task:
+-----
+Select a subset of words such that:
+- Each word can be formed using the available letters (respecting frequency limits).
+- The total score is maximized, where the score of a word is the sum of the weights of its letters.
+
+Constraints:
+------------
+- Each letter can only be used as many times as allowed by F[].
+- Words can overlap in letters only if frequencies allow.
+- Use recursion and backtracking to explore subsets of words.
+
+Input Example:
+--------------
+N = 4
+Words = [dog, cat, dad, good]
+M = 9
+Letters = [a, b, c, d, d, g, o, o]
+//Frequency Array F = [1, 0, 9, 5, 0, 0, 3, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Weight Array Wt = [1, 0, 9, 5, 0, 0, 3, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+Output:
+-------
+Maximum possible score achievable by selecting a valid subset of words.
+
+
+
+
+
+Subset = [dad, good]
+
+Check feasibility:
+- "dad" needs d=2, a=1 → available (d=5, a=1).
+- "good" needs g=1, o=2, d=1 → available (g=3, o=2, d=5).
+
+Both words can be formed together:
+Remaining letters after forming:
+d=2 left, a=0 left, g=2 left, o=0 left.
+
+
+
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) {
+        Scanner scn = new Scanner(System.in);
+
+        int nofWords = scn.nextInt();
+        String[] words = new String[nofWords];
+        for (int i = 0; i < words.length; i++) {
+            words[i] = scn.next();
+        }
+
+        int nofLetters = scn.nextInt();
+        char[] letters = new char[nofLetters];
+        for (int i = 0; i < letters.length; i++) {
+            letters[i] = scn.next().charAt(0);
+        }
+
+        int[] score = new int[26];
+        for (int i = 0; i < score.length; i++) {
+            score[i] = scn.nextInt();
+        }
+
+        if (words == null || words.length == 0 ||
+            letters == null || letters.length == 0 ||
+            score.length == 0) {
+            System.out.println(0);
+            return;
+        }
+    }
+}
+
+
+
+
+here idx is idx of word
+
+
+
+
+
+
+
+****************************************************************************************
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+
+    public static int solution(String[] words, int[] farr, int[] score, int idx) {
+        if (idx == words.length) {
+            return 0;
+        }
+
+        // Case 1: Exclude current word
+        int sno = solution(words, farr, score, idx + 1);
+
+        // Case 2: Try to include current word
+        int sword = 0;
+        String word = words[idx];
+        boolean flag = true;
+
+        for (int i = 0; i < word.length(); i++) {
+            char ch = word.charAt(i);
+            if (farr[ch - 'a'] == 0) {
+                flag = false;
+            }
+            farr[ch - 'a']--;
+            sword += score[ch - 'a'];
+        }
+
+        int syes = 0;
+        if (flag) {
+            syes = sword + solution(words, farr, score, idx + 1);
+        }
+
+        // Backtrack: restore frequencies
+        for (int i = 0; i < word.length(); i++) {
+            char ch = word.charAt(i);
+            farr[ch - 'a']++;
+        }
+
+        return Math.max(sno, syes);
+    }
+
+    public static void main(String[] args) {
+        Scanner scn = new Scanner(System.in);
+
+        int nofWords = scn.nextInt();
+        String[] words = new String[nofWords];
+        for (int i = 0; i < words.length; i++) {
+            words[i] = scn.next();
+        }
+
+        int nofLetters = scn.nextInt();
+        char[] letters = new char[nofLetters];
+        for (int i = 0; i < letters.length; i++) {
+            letters[i] = scn.next().charAt(0);
+        }
+
+        int[] score = new int[26];
+        for (int i = 0; i < score.length; i++) {
+            score[i] = scn.nextInt();
+        }
+
+        // Build frequency array from letters
+        int[] farr = new int[26];
+        for (char ch : letters) {
+            farr[ch - 'a']++;
+        }
+
+        if (words == null || words.length == 0 ||
+            letters == null || letters.length == 0 ||
+            score.length == 0) {
+            System.out.println(0);
+            return;
+        }
+
+        int ans = solution(words, farr, score, 0);
+        System.out.println(ans);
+    }
+}
+
+
+*****************************************************************************
+
+Note --->
+
+we will be originally having this much only
+
+
+
+N = 4
+Words = [dog, cat, dad, good]
+M = 9
+Letters = [a, b, c, d, d, g, o, o]
+//Frequency Array F = [1, 0, 9, 5, 0, 0, 3, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Weight Array Wt = [1, 0, 9, 5, 0, 0, 3, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+
+we will build frequency array with letters 
+
+        // Build frequency array from letters
+        int[] farr = new int[26];
+        for (char ch : letters) {
+            farr[ch - 'a']++;
+        }
+
+int[] farr = new int[26]; for (char ch : letters) { farr[ch - 'a']++; }  are we saying farr first we will create intialize with all zero then we will go to that particular index and increase it 
+
+
+
+for sake of our simpilcity
+
+
+
+understanding function---->
+
+
+
+
+public static int solution(String[] words, int[] farr, int[] score, int idx) {
+    if (idx == words.length) {
+        return 0;
+    }
+
+
+//we are not including word 
+    int sno = 0 + solution(words, farr, score, idx + 1); // word not include
+
+    // word to include
+    int sword = 0;
+    String word = words[idx];
+    boolean flag = true; // true if yes call can be made
+
+    for (int i = 0; i < word.length(); i++) {
+        char ch = word.charAt(i);
+
+        if (farr[ch - 'a'] == 0) {
+            flag = false;
+        }
+
+        farr[ch - 'a']--;
+        sword += score[ch - 'a'];
+    }
+
+    int syes = 0;
+    if (flag) {
+        syes = sword + solution(words, farr, score, idx + 1);
+    }
+
+************************************************************************
+
+
+
+
+
+Game of Execution - Josephus Problem | Recursion & Backtracking
+
+
+

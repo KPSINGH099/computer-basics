@@ -1,0 +1,2947 @@
+Stack and Queque
+
+
+Stack
+
+--dynamic size grow
+
+--add  push--top/end
+
+--removal pop---top
+
+
+--get peek --top
+
+remove--top
+
+
+
+
+push 10
+push 20
+push 30
+push 40
+
+
+in java delare-----Stack<integer> st =new Stack<>();
+
+
+Operation: push 10
+Stack:
++----+
+| 10 |
++----+
+
+Operation: push 20
+Stack:
++----+
+| 20 |
++----+
+| 10 |
++----+
+
+Operation: push 30
+Stack:
++----+
+| 30 |
++----+
+| 20 |
++----+
+| 10 |
++----+
+
+Operation: push 40
+Stack:
++----+
+| 40 |
++----+
+| 30 |
++----+
+| 20 |
++----+
+| 10 |
++----+
+
+
+
+
+#include <iostream>
+#include <stack>  // include stack header
+
+int main() {
+    std::stack<int> myStack;  // declaring a stack of integers
+
+    // pushing elements
+    myStack.push(10);
+    myStack.push(20);
+    myStack.push(30);
+
+    // accessing top element
+    std::cout << "Top element: " << myStack.top() << std::endl;
+
+    // popping top element
+    myStack.pop();
+
+    std::cout << "Top element after pop: " << myStack.top() << std::endl;
+
+    return 0;
+}
+
+
+
+
+
+
+
+printing stack---
+
+
+    std::stack<int> temp = s;  // copy the stack
+
+    while (!temp.empty()) std::cout << temp.top() << " ", temp.pop();
+
+
+
+auto container = s._Get_container();
+
+    for (auto it = container.rbegin(); it != container.rend(); ++it)
+        std::cout << *it << " ";
+
+
+
+
+Because std::stack is an adapter — it uses an internal container (default std::deque) but doesn't give you access to it.
+
+
+
+
+push()
+
+pop()
+
+top()
+
+empty()
+
+size()
+
+**********************************************************
+JS STACK
+
+class Stack {
+  constructor() {
+    this.items = [];
+  }
+
+  push(element) {
+    this.items.push(element);
+  }
+
+  pop() {
+    if (this.isEmpty()) {
+      return null;
+    }
+    return this.items.pop();
+  }
+
+  peek() {
+    return this.items[this.items.length - 1];
+  }
+
+  isEmpty() {
+    return this.items.length === 0;
+  }
+
+  size() {
+    return this.items.length;
+  }
+}
+
+
+const stack = new Stack();
+stack.push(10);
+stack.push(20);
+console.log(stack.peek()); // 20
+console.log(stack.pop());  // 20
+console.log(stack.size()); // 1
+
+
+
+
+Q1--------------duplicate brackets-------------------
+
+
+📝 Problem Statement: Duplicate Brackets
+You are given a string expression that contains only:
+
+lowercase English alphabets (a-z),
+
+arithmetic operators (+, -, *, /),
+
+and parentheses ( and ).
+
+Your task is to check whether the given expression contains duplicate brackets or not.
+
+👉 Duplicate brackets means:
+
+
+There are unnecessary brackets that do not enclose any meaningful expression.
+
+Example of duplicate brackets:
+"((a+b))" → duplicate brackets around (a+b)
+
+"(a+(b)/c)" → no duplicate brackets
+
+"(a)" → duplicate brackets around a
+
+
+
+In other words, if you have a pair of brackets that directly wrap another pair of brackets or a single variable without any operator, they’re considered duplicates.
+
+
+| Input           | Output  | Explanation                           |
+| --------------- | ------- | ------------------------------------- |
+| `(a+b)`         | `false` | One pair of brackets, necessary.      |
+| `((a+b)*(c-d))` | `false` | Both brackets are needed.             |
+| `((a+(b)))`     | `false` | Inner brackets around `b` are needed. |
+| `(a+(b/c)+d)`   | `false` | All brackets have valid purpose.      |
+
+
+
+Algo 
+
+enter all characters inside stack 
+
+if got ) bractes pop untill ( is found
+
+
+
+while doing pop -------bina kuch pop kiye agar ( mil gya to means unke bich ka koi content hi nhi h 
+
+
+
+🔧 Algorithm (restating your logic):
+1️⃣ Iterate each character:
+
+If character != ) → push into stack.
+
+If character == ) →
+
+Pop until ( is found.
+
+If 0 elements are popped (i.e. nothing between ()), duplicate brackets found.
+
+🎯 Graphical dry run example:
+Let’s take input:
+
+css
+Copy
+Edit
+((a+b))
+We go step-by-step:
+
+Character	Stack Content	Action	Remarks
+(	(	push	
+(	( (	push	
+a	( ( a	push	
++	( ( a +	push	
+b	( ( a + b	push	
+)	( (	pop b, +, a	popped 3 items
+)	( )	pop ( directly	0 items popped → Duplicate found
+
+👉 Duplicate brackets detected!
+
+🎯 Another example:
+Input:
+
+css
+Copy
+Edit
+(a+(b)/c)
+Character	Stack Content	Action	Remarks
+(	(	push	
+a	( a	push	
++	( a +	push	
+(	( a + (	push	
+b	( a + ( b	push	
+)	( a +	pop b	popped 1 item
+/	( a + /	push	
+c	( a + / c	push	
+)	(	pop c, /	popped 2 items
+)	(END)	stack empty	No duplicate
+
+👉 No duplicate brackets
+
+✅ C++ Code:
+cpp
+Copy
+Edit
+#include <iostream>
+#include <stack>
+using namespace std;
+
+bool hasDuplicateBrackets(string expr) {
+    stack<char> s;
+
+    for (char ch : expr) {
+        if (ch == ')') {
+            if (s.top() == '(') {
+                // No content between brackets
+                return true;
+            }
+            int count = 0;
+            while (!s.empty() && s.top() != '(') {
+                s.pop();
+                count++;
+            }
+            s.pop();  // pop the opening '('
+
+            if (count == 0) {
+                return true;
+            }
+        }
+        else {
+            s.push(ch);
+        }
+    }
+    return false;
+}
+
+int main() {
+    string expr;
+    cout << "Enter expression: ";
+    cin >> expr;
+
+    if (hasDuplicateBrackets(expr)) {
+        cout << "Duplicate brackets found." << endl;
+    } else {
+        cout << "No duplicate brackets." << endl;
+    }
+
+    return 0;
+}
+✅ Key point:
+
+Every time we encounter ) → we check how many elements are between it and (.
+
+If none, duplicate brackets are found.
+
+
+
+
+
+
+
+Q2-----------------balanced brackets ----------------------------
+
+📝 Balanced Brackets Problem
+You are given a string that contains:
+
+Round brackets: ( and )
+
+Curly brackets: { and }
+
+Square brackets: [ and ]
+
+Your task is to check whether the brackets are balanced or not.
+
+✅ Balanced means:
+Every opening bracket has a corresponding closing bracket.
+
+Brackets are closed in the correct order (proper nesting).
+
+🔖 Input:
+A string containing brackets.
+
+The string may also contain other characters (optional).
+
+🔖 Output:
+Print "true" if brackets are balanced.
+
+Print "false" if not.
+
+🔎 Example 1:
+css
+Copy
+Edit
+Input:  { [ ( ) ] }
+Output: true
+All brackets opened and closed properly.
+
+🔎 Example 2:
+yaml
+Copy
+Edit
+Input:  [ ( { ) } ]
+Output: false
+Here, ) comes before matching { is closed → wrong order.
+
+🔎 Example 3:
+css
+Copy
+Edit
+Input:  { [ ( ] ) }
+Output: false
+The brackets are mismatched.
+
+
+
+
+
+Algo
+
+we will put opening brackets inside stack 
+
+once got closing bracket check if in top we have its counterpart
+
+pop 
+
+
+if counterpart does not exist then return false
+
+1 if stack already 0 nothing to pop then return false means closin is more
+
+3 at end if st.size>0 then false
+
+if st.size=0 then true
+
+
+
+
+
+🧮 Algorithm Using Stack:
+1️⃣ Initialize an empty stack.
+
+2️⃣ Traverse the string character by character.
+
+3️⃣ For every opening bracket (, {, [, push it into the stack.
+
+4️⃣ For every closing bracket ), }, ]:
+
+If the stack is empty → unbalanced.
+
+Else, pop the top element from the stack, check if it matches with corresponding opening bracket.
+
+If not matching → unbalanced.
+
+5️⃣ After traversing the string:
+
+If stack is empty → balanced.
+
+If not empty → unbalanced.
+
+🎯 Graphical Dry Run Example:
+Input: { [ ( ) ] }
+
+Character	Stack Content	Action
+{	{	push
+[	{ [	push
+(	{ [ (	push
+)	{ [	pop (
+]	{	pop [
+}	(empty)	pop {
+
+Stack empty → ✅ Balanced
+
+✅ C++ Code:
+cpp
+Copy
+Edit
+#include <iostream>
+#include <stack>
+using namespace std;
+
+bool isMatching(char open, char close) {
+    return (open == '(' && close == ')') ||
+           (open == '{' && close == '}') ||
+           (open == '[' && close == ']');
+}
+
+bool isBalanced(string expr) {
+    stack<char> s;
+
+    for (char ch : expr) {
+        if (ch == '(' || ch == '{' || ch == '[') {
+            s.push(ch);
+        }
+        else if (ch == ')' || ch == '}' || ch == ']') {
+            if (s.empty() || !isMatching(s.top(), ch)) {
+                return false;
+            }
+            s.pop();
+        }
+    }
+
+    return s.empty();
+}
+
+int main() {
+    string expr;
+    cout << "Enter expression: ";
+    cin >> expr;
+
+    if (isBalanced(expr)) {
+        cout << "Balanced" << endl;
+    } else {
+        cout << "Not Balanced" << endl;
+    }
+
+    return 0;
+}
+👉 Time Complexity: O(N)
+👉 Space Complexity: O(N) for stack
+
+Shall I give you:
+
+Full dry run on a wrong input?
+
+Optimized version?
+
+Handle string with extra characters (like a + (b * c))?
+
+
+
+
+
+
+
+
+
+Q3-----------------Next Greater element on righ--------------------------------
+
+📝 Problem Statement: Next Greater Element on Right
+You are given an array of integers.
+For every element, you need to find the next greater element to its right side.
+
+If no such element exists, print -1.
+
+🔖 Input:
+Array of size n: arr[0..n-1]
+
+🔖 Output:
+For every index i, output the next greater element on the right.
+
+🔎 Example 1:
+Input:
+
+ini
+Copy
+Edit
+arr = [4, 5, 2, 25]
+Output:
+
+Copy
+Edit
+5 25 25 -1
+For 4 → next greater is 5.
+
+For 5 → next greater is 25.
+
+For 2 → next greater is 25.
+
+For 25 → no greater element → -1.
+
+
+Reverse for loop
+use stack for last element print -1 
+push last element inside stack 
+for n-2th element
+check if stack top >elem push (ele) print stack top
+if stack top <elem pop (ele) keep on poping
+
+
+🔎 Example 2:
+Input:
+
+ini
+Copy
+Edit
+arr = [13, 7, 6, 12]
+Output:
+
+diff
+Copy
+Edit
+-1 12 12 -1
+
+
+
+
+
+Algo 
+
+ans----pop ans push 
+
+use reverse for loop
+
+put last element inside stack mark -1
+
+Input: [4, 5, 2, 25]
+
+We process from right to left
+
+Initialize: stack = empty
+
+---------------------------------------
+i = 3 (arr[3] = 25)
+Stack: empty
+Stack empty → ans[3] = -1
+Push 25 into stack
+
+Stack now: [25]
+
+---------------------------------------
+i = 2 (arr[2] = 2)
+Stack top: 25
+25 > 2 → ans[2] = 25
+Push 2 into stack
+
+Stack now: [25, 2]
+
+---------------------------------------
+i = 1 (arr[1] = 5)
+Stack top: 2
+2 <= 5 → pop 2
+Stack top: 25
+25 > 5 → ans[1] = 25
+Push 5 into stack
+
+Stack now: [25, 5]
+
+---------------------------------------
+i = 0 (arr[0] = 4)
+Stack top: 5
+5 > 4 → ans[0] = 5
+Push 4 into stack
+
+Stack now: [25, 5, 4]
+
+---------------------------------------
+
+Final Answer: [5, 25, 25, -1]
+
+
+next element will pop th smaller element if peek is graeater than 
+next coming element print peek as ans
+
+
+and push itself
+
+if stack is empty in case pri nt -1
+
+
+
+
+
+
+
+Q4----------------------Stock span--------------------------------------
+Problem: Stock Span Problem
+You are given the prices of a stock for n consecutive days. The span of the stock's price on a given day is defined as the maximum number of consecutive days just before the given day (including the current day itself) for which the price of the stock was less than or equal to its price on the current day.
+
+Your task is to calculate the span of stock’s price for all n days.
+
+Input:
+An integer n — the number of days.
+
+An array price[0..n-1] — where price[i] is the price of the stock on day i.
+
+Output:
+An array span[0..n-1] — where span[i] is the span of stock price for day i.
+
+Example:
+Input:
+ini
+Copy
+Edit
+n = 7
+price = [100, 80, 60, 70, 60, 75, 85]
+Output:
+ini
+Copy
+Edit
+span = [1, 1, 1, 2, 1, 4, 6]
+
+
+
+
+
+problem statement
+
+
+first person span===1
+
+if (next_greater_ele_left)
+
+your index - indeex of next grater element on left
+
+
+else 
+
+your index +1 
+
+
+
+Algo
+
+make stack  
+
+we will add index inside stack
+
+put first elemen index mark span 1
+
+
+
+for next element 
+
+come
+
+
+pop smaller element inside stack stop if stack size=0
+
+if stack becomes empty mark span=index+1
+
+
+then push itself
+
+      if all stack is not empty then span =its indx-top
+
+
+if next coming element less than top then push its index inside stack---
+span=1
+
+
+Let’s take an example array:
+
+makefile
+Copy
+Edit
+Price:   [100, 80, 60, 70, 60, 75, 85]
+Index:    0    1   2   3   4   5   6
+Span:     1    1   1   2   1   4   6
+Day (Index)	Price	Stack (stores index)	Top of Stack Price	Span Calculation
+0	100	[] → [0]	-	Span = 0+1 = 1
+1	80	[0] → [0, 1]	100	Span = 1 - 0 = 1
+2	60	[0, 1] → [0, 1, 2]	80	Span = 2 - 1 = 1
+3	70	[0, 1, 2] → pop 2 → [0, 1]	80	Span = 3 - 1 = 2
+4	60	[0, 1, 4]	70	Span = 4 - 3 = 1
+5	75	[0, 1, 4] → pop 4, 3, 1 → [0]	100	Span = 5 - 0 = 5
+6	85	[0, 5] → pop 5, 0 → []	-	Span = 6 + 1 = 7
+
+📄 C++ Pseudocode
+cpp
+Copy
+Edit
+vector<int> calculateSpan(vector<int>& prices) {
+    int n = prices.size();
+    vector<int> span(n); // Output array to store span
+    stack<int> s; // Stack to store indices
+
+    for (int i = 0; i < n; i++) {
+        // Pop from stack while stack is not empty and top is less than or equal to current price
+        while (!s.empty() && prices[s.top()] <= prices[i]) {
+            s.pop();
+        }
+
+        // If stack is empty, span is i+1
+        if (s.empty()) {
+            span[i] = i + 1;
+        } else {
+            span[i] = i - s.top();
+        }
+
+        // Push current index onto stack
+        s.push(i);
+    }
+
+    return span;
+}
+✅ Time Complexity
+O(n) — Each element is pushed and popped at most once.
+
+
+
+
+psedo
+
+int [] span=new arr.lenth;
+
+stack <int>
+st;
+
+st.push(0)
+span[0]=1;
+
+
+for (int i=1;i<arr.length;i++)
+{
+
+while(st.size()>0 && arr[i]>=arr[st.peek()]
+{
+st.pop();
+
+if(st.size()=0){
+span[i]=i+1;}
+else{
+span[i]=i-st.peek();
+}
+
+st.push(i)
+}
+}
+
+
+
+Q5_________--------lARGEST Area Histogram---------------------
+
+✅ Problem Statement
+You are given an array of integers heights[] representing the heights of bars in a histogram. Each bar has width 1.
+Find the area of the largest rectangle that can be formed within the bounds of the histogram.
+
+
+Level 6 |         █
+Level 5 |       █ █
+Level 4 |       █ █
+Level 3 |           █   █
+Level 2 | █       █ █ █ █
+Level 1 | █   █   █ █ █ █
+         -----------------
+Index:    0   1   2 3 4 5
+
+🧠 Idea (Using Stack)
+
+
+width =till next smaller element on right-next smaller element on-1 left
+
+
+
+psuedo code====
+
+make right and left boundary array put indexes inside
+
+int [] rb =new int[arr.legth];
+
+int [] lb=new int[arr.lemgth]
+
+max area=0;
+
+for(int i=0;i<arr.lentgh;i++){
+int width=rb[i]-lb[i]-1;
+
+int area =arr[i]*width;
+
+if(area>maxarea
+
+{
+
+maxarea=area}
+}
+
+
+next smaller element on right=right to left loop
+
+stack int st;
+
+st.push(arr.lenght-1);
+
+if there is no next element on right mar it as =legth
+lek last ele
+
+rb[arr.leght-1]=arr.length;
+
+for (int i=arr.lenght-2;i>=0;i--)
+
+{
+while(st.size()>0 && arr[i]<arr[st.peek()])
+
+{
+//removing all big elements
+st.pop();
+}
+if(st.size()==0){
+rb[i]=arr.lenght;
+}else{
+rb[i]=st.peek();
+}
+
+st.push(i)
+}
+
+
+
+next smaller element on left==left to right loop
+
+stack int st;
+
+st.push(0);
+
+if there is no next element on right mar it as =legth
+lek last ele
+
+lb[0]=-1;
+
+for (int i=i;i<arr.legth;i++)
+
+{
+while(st.size()>0 && arr[i]<arr[st.peek()])
+
+{
+//removing all big elements
+st.pop();
+}
+if(st.size()==0){
+lb[i]=-1;
+}else{
+lb[i]=st.peek();
+}
+
+st.push(i)
+}
+
+
+
+
+
+
+
+
+
+For each bar, you want to find:
+
+Previous Smaller Element (on the left)
+
+Next Smaller Element (on the right)
+
+With that, you can compute width = right - left - 1
+
+Area = height[i] * width
+
+📊 Example:
+mathematica
+Copy
+Edit
+Input: heights = [2, 1, 5, 6, 2, 3]
+         Index:  0  1  2  3  4  5
+
+→ Largest Rectangle Area = 10 (from bar 5 and 6)
+🔧 Steps Using Stack
+Traverse left to right:
+
+Use a monotonic increasing stack to find Next Smaller for each bar.
+
+Traverse right to left:
+
+Use a similar stack to find Previous Smaller for each bar.
+
+For each bar:
+
+Width = right[i] - left[i] - 1
+
+Area = heights[i] * width
+
+Take max(area) across all bars.
+
+📄 C++-Style Pseudocode
+cpp
+Copy
+Edit
+int largestRectangleArea(vector<int>& heights) {
+    int n = heights.size();
+    vector<int> left(n), right(n);
+    stack<int> s;
+
+    // Step 1: Find Previous Smaller Element (Left Boundary)
+    for (int i = 0; i < n; i++) {
+        while (!s.empty() && heights[s.top()] >= heights[i])
+            s.pop();
+        left[i] = s.empty() ? -1 : s.top();
+        s.push(i);
+    }
+
+    // Clear stack for reuse
+    while (!s.empty()) s.pop();
+
+    // Step 2: Find Next Smaller Element (Right Boundary)
+    for (int i = n - 1; i >= 0; i--) {
+        while (!s.empty() && heights[s.top()] >= heights[i])
+            s.pop();
+        right[i] = s.empty() ? n : s.top();
+        s.push(i);
+    }
+
+    // Step 3: Calculate area using left and right bounds
+    int maxArea = 0;
+    for (int i = 0; i < n; i++) {
+        int width = right[i] - left[i] - 1;
+        int area = heights[i] * width;
+        maxArea = max(maxArea, area);
+    }
+
+    return maxArea;
+}
+📈 Visual Stack Example
+For heights = [2,1,5,6,2,3]
+
+Index	Height	Left Smaller	Right Smaller	Width	Area
+0	2	-1	1	1	2
+1	1	-1	6	6	6
+2	5	1	4	2	10
+3	6	2	4	1	6
+4	2	1	6	4	8
+5	3	4	6	1	3
+
+✅ Max Area = 10
+
+Let me know if you'd like step-by-step tracing with stack visuals or animated image to understand better.
+
+
+Q6-------Sliding window maximum-----------
+
+You're given an array arr[] and a window size k.
+Your task is to print the maximum of each sliding window of size k.
+
+🔖 Input:
+Array: arr[] = [1, 3, -1, -3, 5, 3, 6, 7]
+
+Window size: k = 3
+
+🔖 Output:
+csharp
+Copy
+Edit
+[3, 3, 5, 5, 6, 7]
+👉 Because:
+
+Max of [1, 3, -1] → 3
+
+Max of [3, -1, -3] → 3
+
+Max of [-1, -3, 5] → 5
+
+Max of [-3, 5, 3] → 5
+
+Max of [5, 3, 6] → 6
+
+Max of [3, 6, 7] → 7
+
+
+
+
+take two pointers i and j
+
+a b c d
+
+
+start 
+i 
+j 
+
+both from 
+a
+
+
+
+windo size  4
+
+
+j will provide next greater if it is in same window move to that next greater j
+
+
+now j will check if its next greater is in same window or not 
+
+
+if no then make that element is ans because all the element is smaller than it
+
+if j<i 
+
+j=i
+
+inside window j will jump from next greater to next greater till next greaer is not out of scope or window is over
+
+stack <int> st;
+int [] nge;
+st.push(arr.legth-1);
+nge[arr.legth-1]=arr.legth;
+
+pop ans push
+
+
+
+
+
+
+
+again move i
+
+arr = [4, 5, 2, 10, 8]
+[5, 10, 10, Infinity, Infinity]
+
+
+Q7-----------------infix Evaluation---------------------------
+
+
+
+a*b + c/d
+
+human readable
+
+( ) 
+
+
+operands are single digit
+
+
+* / presendece> + -
+
+if presendance is same then go for asscociativity
+
+
+Q1---2+3/4-(5*6)
+
+
+2 + (5 - 3 * 6/2)
+
+
+
+
+
+
+opeands stack
+
+operator stack
+
+
+iterate over
+
+now divide come pop * and pop 3 6 from operator stack and push its valu 3*6 inside operator
+
+
+6                 *
+3                 ___
+5                (
+2                +
+
+operand       opetors
+
+
+
+                   //
+18                 ___
+5                (
+2                +
+
+operand       opetors
+
+now push 2 inside operand
+
+
+
+
+2                  //
+18                 ___
+5                (
+2                +
+
+operand       opetors
+
+
+now closing bracket comes process till opening bracket
+
+divide  pop 2 18 pop  
+
+
+18/2=9
+
+
+
+9                 ___
+5                (
+2                +
+
+operand       opetors
+
+
+now minus will be processe
+
+
+-4                (
+2                +
+
+operand       opetors
+
+
+now closing bracket will pop
+
+
+then finally array khatam
+
+-2 ans
+
+
+algo  ----tab tak process kro agar lower presendace wala na aa jaye
+
+means if stack.peek>= prsendc coming operad pop 
+
+if inside is opening bracket push yourself
+
+keep pop big or equal prority utill opening prioity stack size zeo
+
+or smaller priprity is not there
+
+
+closing bracket keep on pop untill opening bracket come
+
+presedance fun(char op){
+if(op == '+){
+return 1 ;} else if if(op == '-'){
+return 1 ;}
+if(op == '*'){
+return 2 ;}
+if(op == '/){
+return 2 ;}
+}
+
+
+
+fun operation(int v1 ,int 2,char opr){
+
+if(op == '+){
+return v1+v2;} else if if(op == '-'){
+return v1-v ;}
+if(op == '*'){
+return v1*v2 ;}
+if(op == '/){
+return v1/v2 ;}
+}
+
+
+stac<int > operands;
+
+stac<char> operation;
+
+
+
+for(int i=0;i<expression.legth;i++){
+char ch=exp.charat[i]
+
+if(ch =='('){
+operator.pus('(')
+
+
+}
+
+else if (ch == ')'){
+
+operans.push(ch-'0')
+}
+
+else if (ch==')'){
+while(operator.peek()!='(')
+char optor=operar.pop();
+int v2=operand.pop();
+int v2=operand.pop();
+
+ans=operation(v1,v2,char);
+operand.push(ans);
+}
+optor.pop()
+}
+
+
+else if (ch=='+' || '-' || '*' || '/'){
+while(operator.size()>0 && operator.peek()!='(' &&  presence(ch)<=presens(operans.peek())
+char optor=operar.pop();
+int v2=operand.pop();
+int v2=operand.pop();
+
+ans=operation(v1,v2,char);
+operand.push(ans);
+
+
+
+}
+operator.pus(ch)
+
+
+case 2+3 *6
+
+while(operands.size!=0){
+
+char optor=operar.pop();
+int v2=operand.pop();
+int v2=operand.pop();
+
+ans=operation(v1,v2,char);
+operand.push(ans);}
+
+
+
+
+
+
+
+ans= operand.peek()
+
+**********************************************************************************************************************************
+Celebrity Problem
+
+
+n=5 
+
+    0    1    2    3   4
+0
+
+1
+
+2
+
+3
+
+4
+
+
+
+
+A[
+    0   1   2   3   4
+0 | 0+  1   1   1   1
+1 | 1   0   0   1   0
+2 | 1   0   0   1   0
+3 | 0   0   0   0   0
+4 | 0   1   1   1   0
+
+
+
+
+A[0][1] --1  means 0 1 ko janta h 
+A[0][2]---1 means 0 2 ko janta h 
+A[0][3] ---means 0 3 ko janta h
+
+
+
+
+
+Celebrity--known by everybody 
+knows nobody 
+
+
+
+2 celebrity not possible 
+
+
+info is in kind of nsqare but 
+
+we need to do in On
+
+
+
+Note -- diagonal pe sab 0 h means koi khud ko janta h doesnt matter 
+
+so le suppose 3 ki column me sab true h means isko sab janta h means ye celebrity h 
+
+
+do celebrity nhi ho skte 
+
+let say 3 celebrity h 
+
+h 
+
+means 3 ,0 1 2 4 ko nahi janta so iske alawa koi aur celebrity nhi ho sakta kyki celebrity ko sab jante h 
+
+
+it is possible koi bhi celebrity na ho
+
+
+
+Elimintation approach use that 
+
+
+
+
+    0   1   2   3
+0 | x   ✓   ✓   ✓
+1 | ✓   x   ✓   x
+2 | x   x   x   x
+3 | ✓   ✓   ✓   x
+
+
+
+
+
+let sat take stack put  every element in stack
+
+
+2 element pop kro 
+
+
+let say 
+
+
+stack 0 1 2 3 
+
+
+pop 2 3 
+
+
+check if 2 3 ko janta h-->2 3 ko nhi janta means 3 can not be celebrity 
+
+pop 3 
+
+push 2
+
+
+now stack 0 1 2 
+
+pop 
+pop 1 
+2 
+
+kya 1 2 ko janta h yes --1 is not celebrity 
+
+
+push 2 
+
+pop 
+pop
+
+0 2 
+
+kya 0 2 ko janta h yes -->2 may be celebrity 
+
+
+
+Now 0 1 3 celebrity nhi h 
+
+
+need to check if 2 celebrity h 
+
+its potential 
+
+so need to check complete row 
+
+complete row should be false 
+
+and complete column should be checked 
+
+public static void main(String[] args) throws Exception {
+    BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+    int n = Integer.parseInt(br.readLine());
+    int[][] arr = new int[n][n];
+
+    for (int j = 0; j < n; j++) {
+        String line = br.readLine();
+        for (int k = 0; k < n; k++) {
+            arr[j][k] = line.charAt(k) - '0';
+        }
+    }
+
+    findCelebrity(arr);
+}
+
+
+
+public static void findCelebrity(int[][] arr) {
+    // if a celebrity is there print its index (not position)
+    Stack<Integer> st = new Stack<>();
+    for (int i = 0; i < arr.length; i++) {
+        st.push(i);
+    }
+
+    while (st.size() >= 2) {
+        int i = st.pop();
+        int j = st.pop();
+
+        if (arr[i][j] == 1) {
+            // if i knows j -> i is not a celebrity
+            st.push(j);
+        } else {
+            // if i does not know j -> j is not a celebrity
+            st.push(i);
+        }
+    }
+
+    int pot = st.pop();
+    for (int i = 0; i < arr.length; i++) {
+        if (i != pot) {
+            // candidate should not know anyone
+            if (arr[pot][i] == 1) {
+                System.out.println("No celebrity");
+                return;
+            }
+            // everyone should know candidate
+            if (arr[i][pot] == 0) {
+                System.out.println("No celebrity");
+                return;
+            }
+        }
+    }
+
+    System.out.println("Celebrity index: " + pot);
+}
+
+
+***********************************************************
+Postfix Evaluations and Conversions
+
+
+INPUT-->
+
+
+EX.ab+
+
+264*8/+3-
+
+
+
+VS     IS      PS
+
+
+
+
+
+OPERAND
+
+
+VS--VALUES STACK
+
+IS--INFIX STACK 
+
+
+PS--POSTFIX STACK
+
+
+
+
+if operandd push 
+
+
+if operator --
+pop
+pop 
+
+pop 2 times perform operation push into stack 
+
+ab+
+
+
+a--push
+b--push
+
+
+
+
+
+
+
+NOTE-->VALUE1 IS BELOW ONE i.e 2nd popped item
+
+
+a+b----infix
+
+ab+ --postfix
+
+
++ab----- prefix
+
+note niche wala val1 because - and / will cause issue
+
+
+Postfix Expressions | Solution
+
+
+
+BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+String exp = br.readLine();
+
+// code
+Stack<Integer> vs = new Stack<>();
+Stack<String> is = new Stack<>();
+Stack<String> ps = new Stack<>();
+
+for (int i = 0; i < exp.length(); i++) {
+    char ch = exp.charAt(i);
+
+    if (ch == '+' || ch == '-' || ch == '*' || ch == '/') {
+        int v2 = vs.pop();
+        int v1 = vs.pop();
+        int val = operation(v1, v2, ch);
+        vs.push(val);
+    } else {
+        vs.push(ch - '0');
+        is.push(ch + "");
+        ps.push(ch + "0");
+    }
+}
+
+
+
+public static int operation(int v1, int v2, char op) {
+    if (op == '+') {
+        return v1 + v2;
+    } else if (op == '-') {
+        return v1 - v2;
+    } else if (op == '*') {
+        return v1 * v2;
+    } else {
+        return v1 / v2;
+    }
+}
+ 
+
+
+
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.util.Stack;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        String exp = br.readLine();
+
+        Stack<Integer> vs = new Stack<>();   // value stack
+        Stack<String> is = new Stack<>();    // infix stack
+        Stack<String> ps = new Stack<>();    // postfix stack
+
+        for (int i = 0; i < exp.length(); i++) {
+            char ch = exp.charAt(i);
+
+            if (ch == '+' || ch == '-' || ch == '*' || ch == '/') {
+                // Pop values
+                int v2 = vs.pop();
+                int v1 = vs.pop();
+                int val = operation(v1, v2, ch);
+                vs.push(val);
+
+                // Infix
+                String iv2 = is.pop();
+                String iv1 = is.pop();
+                String ival = "(" + iv1 + ch + iv2 + ")";
+                is.push(ival);
+
+                // Postfix
+                String pv2 = ps.pop();
+                String pv1 = ps.pop();
+                String pval = pv1 + pv2 + ch;
+                ps.push(pval);
+
+            } else {
+                // Operand
+                vs.push(ch - '0');
+                is.push(ch + "");
+                ps.push(ch + "");
+            }
+        }
+
+        System.out.println("Value   : " + vs.pop());
+        System.out.println("Infix   : " + is.pop());
+        System.out.println("Postfix : " + ps.pop());
+    }
+
+    public static int operation(int v1, int v2, char op) {
+        if (op == '+') {
+            return v1 + v2;
+        } else if (op == '-') {
+            return v1 - v2;
+        } else if (op == '*') {
+            return v1 * v2;
+        } else {
+            return v1 / v2;
+        }
+    }
+}
+
+
+
+
+******************************************************************************
+
+
+Merge Overlapping Intervals | Question
+
+
+Merge Overlapping Interval
+
+Question:
+1. You are given a number n, representing the number of time-intervals.
+2. In the next n lines, you are given a pair of space separated numbers.
+3. The pair of numbers represent the start time and end time of a meeting 
+   (first number is start time and second number is end time).
+4. You are required to merge the meetings and print the merged meetings 
+   output in increasing order of start time.
+
+Example:
+Let us say there are 6 meetings:
+1 8
+5 12
+14 19
+22 28
+25 27
+27 30
+
+Output of merged meetings:
+1 12
+14 19
+22 30
+
+Note:
+The given input may not be sorted by start-time.
+
+Input Format:
+Input is managed for you.
+
+Output Format:
+Print merged meeting start time and end time separated by a space in a line.
+Print all merged meetings one in each line.
+
+
+
+Algo
+
+
+
+sort it in start time of meeting array
+
+
+1 - 8   ✓
+5 - 12
+17 - 19
+22 - 28
+25 - 27
+27 - 30
+
+
+
+
+Now create stack 
+
+
+
+put everything inside stack 
+
+
+agar pehle wale ka start time greater than next coming element ka start time merge it like 
+
+
+
+
+
+fisrt value in stack     1  -     8 
+
+
+next coming              5  -    12  
+
+
+
+so now in stack its 1-12
+
+
+End time may be updated or may not be updated 
+
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        // write your code here
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        int n = Integer.parseInt(br.readLine());
+        int[][] arr = new int[n][2];
+
+        for (int j = 0; j < n; j++) {
+            String line = br.readLine();
+            arr[j][0] = Integer.parseInt(line.split(" ")[0]);
+            arr[j][1] = Integer.parseInt(line.split(" ")[1]);
+        }
+
+        mergeOverlappingIntervals(arr);
+    }
+
+    public static void mergeOverlappingIntervals(int[][] arr) {
+        // merge overlapping intervals and print in increasing order of start
+    }
+}
+
+
+
+public static class Pair {
+    int st;
+    int et;
+
+    Pair(int st, int et) {
+        this.st = st;
+        this.et = et;
+    }
+
+ 
+
+
+}
+
+
+
+modifying to comparable 
+
+to sort object ka array
+
+
+
+public static class Pair implements Comparable<Pair> {
+    int st;
+    int et;
+
+    Pair(int st, int et) {
+        this.st = st;
+        this.et = et;
+    }
+
+    // this > other return +ve
+    // this = other return 0
+    // this < other return -ve
+    public int compareTo(Pair other) {
+        if (this.st != other.st) {
+            return this.st - other.st;
+        } else {
+//agar dono ka start time barabar h to sort on the basis of end time
+            return this.et - other.et;
+        }
+    }
+}
+
+
+
+
+public static void mergeOverlappingIntervals(int[][] arr) {
+    // merge overlapping intervals and print in increasing order of start
+    Pair[] pairs = new Pair[arr.length];
+    for (int i = 0; i < arr.length; i++) {
+        pairs[i] = new Pair(arr[i][0], arr[i][1]);
+    }
+    Arrays.sort(pairs);
+    
+
+Stack<Pair> st = new Stack<>();
+for (int i = 0; i < pairs.length; i++) {
+ //first element pushed 
+    if (i == 0) {
+        st.push(pairs[i]);
+    } else {
+
+    Pair top = st.peek();
+     // this case 5  8     9  12 clearly not overlapping since the end time of element inside stack  less than stat time of next coming element
+    if (pairs[i].st > top.et) {
+        st.push(pairs[i]);
+    }else {
+    //  now we may get 7 12    6 15 --->7 15 
+    //or            7    12     5 9 --->7  12 
+   top.et = Math.max(top.et, pairs[i].et);
+
+
+
+}
+
+}
+
+}
+
+
+
+}
+
+
+
+but in stack we will get 
+
+
+33     56
+15    22
+7     12
+1     5
+
+we can put this inside another stack and print result
+
+
+1     5
+7     12
+15    22
+33    56 
+
+
+***************************************************************************************************************
+
+
+Smallest number following Pattern | Questions
+
+8
+
+
+
+di di  ddi  d
+
+smallest number 
+
+
+
+which will use 1 -9
+
+no duplicate digit 
+
+
+
+d means decrease i means increase 
+
+
+
+so our number should follow above pattern only 
+
+
+let say 
+
+d d d
+
+4 3 2 1
+
+i i i
+
+1 2 3 4
+
+d d i d d i d d
+
+3 2 1 6 5 4 9 8 7
+
+
+
+
+let say for 
+
+
+ d
+
+2 1
+
+
+number.len =  string.len+1
+
+
+   i 
+
+1      2 
+
+
+ d  d  i  d  d
+
+3  2  1  6  5  4
+
+
+i splits the string 
+
+
+
+choti digit should be on more siginificant place 
+
+
+left side me 
+
+
+
+ d 
+
+2   1
+
+
+  i
+
+1    2 
+
+
+  d   d   d 
+
+4   3    2   1
+
+
+ i   i   i    i    i    i    i 
+1  2   3   4    5    6    7
+
+
+
+ d   i  d   d   i    d  i
+
+2   1  5  4   3  7     6  8
+
+
+
+i pe split 
+
+
+
+  d   d      i     d     d    i      d    d
+
+3  2      1     6    5     4     9      8    7 
+
+
+
+1). just choose spot before i 
+
+usse 1 se start kro
+
+
+2) i k baad 2 d h next increase +2 se krna hoga lea possible is 6 nhi to repeate ho jayega 
+
+note 3 2 1 already used ho gya h
+
+
+soln -->https://www.youtube.com/watch?v=GOCbsY7Arw4&list=PL-Jc9J83PIiEyUGT3S8zPdTMYojwZPLUM&index=27
+
+
+
+
+
+
+**********************************************************************************************************************
+
+
+OOP's - Classes and Objects
+
+
+Class Person{
+int age;
+string name;
+
+void sayhi(){
+syso(name,age)
+}
+
+}
+
+
+
+
+in class we can have data member and method 
+
+
+person p1=new person();
+
+data memebers and functions are encapsulated inside class
+
+
+import java.util.*;
+
+public class Main {
+    public static class Person {
+        int age;
+        String name;
+
+        void saysHi() {
+            System.out.println(name + "[" + age + "] says hi");
+        }
+    }
+
+    public static void main(String[] args) {
+        Person p1 = new Person();
+        p1.age = 10;
+        p1.name = "A";
+        p1.saysHi();
+
+        Person p2 = new Person();
+        p2.age = 20;
+        p2.name = "B";
+        p2.saysHi();
+    }
+}
+
+
+
+
+IN memory -->
+
+
+
+
+
+p1 refernce created         new person 
+4k adress                   space allocated 
+                            for person means name + age;
+inside stack                heap
+
+
+
+
+p1 is instance 
+
+4k is refernce to instance 
+
+
+
+
+
+
+
+
+p1 p2 ka apna apna sayshii h
+
+
+
+
+
+
+
+
+
+
+
+
+public static void main(String[] args) {
+    Person p1 = new Person();
+    p1.age = 10;
+    p1.name = "A";
+    p1.saysHi();
+
+    Person p2 = new Person();
+    p2.age = 20;
+    p2.name = "B";
+    p2.saysHi();
+
+    Person p3 = p1;
+    p3.age = 30;
+    p3.saysHi();
+    p1.saysHi();
+}
+
+
+
+
+A[10] says hi
+B[20] says hi
+A[30] says hi
+A[30] says hi
+
+
+
+
+Reason 
+
+P3 me p1 ka adress save ho jayega 
+so 4k.ag=30
+
+now p1 is also refering to 4k hence 
+4k.age=30
+
+
+
+so we have 3 refernce and 2 instance only
+
+
+**************************************************************************************
+
+OOP's | Swap Game 1
+
+
+public static void main(String[] args) {
+    Person p1 = new Person();
+    p1.age = 10;
+    p1.name = "A";
+    // p1.saysHi();
+
+    Person p2 = new Person();
+    p2.age = 20;
+    p2.name = "B";
+    // p2.saysHi();
+
+    p1.saysHi();
+    p2.saysHi();
+    swap1(p1, p2);
+    p1.saysHi();
+    p2.saysHi();
+}
+
+public static void swap1(Person psn1, Person psn2) {
+    Person temp = psn1;
+    psn1 = psn2;
+    psn2 = temp;
+}
+
+
+
+A[10] says hi
+B[20] says hi
+A[10] says hi
+B[20] says hi
+
+
+
+
+
+
+
+
+
+
+function will called
+refernce swapped 
+
+after function call it is popped 
+
+inside main function nothing is changed
+
+
+
+p2   5k 
+p1   4k
+Inside stack
+
+**********************************************************************************************************************************
+OOP's | Swap Game 2
+
+
+
+Person p1 = new Person();
+p1.age = 10;
+p1.name = "A";
+// p1.saysHi();
+
+Person p2 = new Person();
+p2.age = 20;
+p2.name = "B";
+// p2.saysHi();
+
+p1.saysHi();
+p2.saysHi();
+swap1(p1, p2);
+p1.saysHi();
+p2.saysHi();
+}
+
+public static void swap1(Person psn1, Person psn2) {
+    int age = psn1.age;
+    psn1.age = psn2.age;
+    psn2.age = age;
+
+    String name = psn1.name;
+    psn1.name = psn2.name;
+    psn2.name = name;
+}
+
+
+
+
+A[10] says hi
+B[20] says hi
+B[20] says hi
+A[10] says hi
+
+
+
+
+now it will be swapped
+
+here instance is changed 
+
+
+change is done in heap
+
+
+
+
+
+*********************************************************************************************************************************
+OOP's | Swap Game 3
+
+
+
+
+public static void swap1(Person psn1, Person psn2) {
+    psn1 = new Person();
+
+    int age = psn1.age;
+    psn1.age = psn2.age;
+    psn2.age = age;
+
+    psn2 = new Person();
+
+    String name = psn1.name;
+    psn1.name = psn2.name;
+    psn2.name = name;
+}
+
+
+
+
+
+
+
+integer by default 0 
+
+and string by default null
+
+
+
+
+
+psn2 5k 
+psn1 4k     
+
+P2---5K     a:20  n:B 
+
+P1---4k     age:10 name:A
+
+
+
+OP
+
+A   10
+B    0
+
+******************************************************************************
+
+OOP's | Constructors and This
+
+
+java adds constructor by defalt
+
+constructor with parameter called default constructor 
+
+and wit parameter called parameterized 
+
+
+import java.util.*;
+
+public class Main {
+    public static class Person {
+        int age;
+        String name;
+
+        void saysHi() {
+            System.out.println(name + "[" + age + "] says hi");
+        }
+
+        // if we forget, java provides our class a default constructor
+        Person() {
+            // constructor
+        }
+    }
+
+    public static void main(String[] args) {
+        Person p1 = new Person();
+        p1.age = 10;
+        p1.name = "A";
+        p1.saysHi();
+    }
+}
+
+
+
+
+
+
+
+
+new person 
+
+
+
+space allocated jitna name age k liye chahiye 
+
+
+and default values get allocated 
+
+
+
+public static class Person {
+    int age;
+    String name;
+
+    void saysHi() {
+        System.out.println(name + "[" + age + "] says hi");
+    }
+
+    // if we forget, java provides our class a default cons
+    Person() {
+        // constructor
+    }
+
+    // parametrized
+    Person(int age, String name) {
+        this.age = age;
+        this.name = name;
+    }
+}
+
+public static void main(String[] args) {
+    Person p1 = new Person();
+    p1.age = 10;
+    p1.name = "A";
+    p1.saysHi();
+
+    Person p2 = new Person(20, "B");
+    p2.saysHi();
+}
+
+    Person p2 = new Person(20, "B");
+
+space allocation
+
+
+
+age
+name
+this  -->5k
+
+
+
+
+constructor by default returns this 
+
+
+so p2 will have 5k
+
+
+
+
+1 space allocation
+2 parsing
+3 construction
+
+
+******************************************************************************
+build normal stack
+
+
+Problem Statement:
+
+1. You are required to complete the code of our CustomStack class. 
+   The class should mimic the behaviour of java.util.Stack class 
+   and implement Last-In-First-Out (LIFO) semantics.
+
+2. Here is the list of functions that you are supposed to complete:
+
+   2.1. push 
+        - Should accept new data if there is space available 
+          in the underlying array 
+        - Print "Stack overflow" otherwise
+
+   2.2. pop 
+        - Should remove and return last data if available 
+        - Print "Stack underflow" otherwise and return -1
+
+   2.3. top 
+        - Should return last data if available 
+        - Print "Stack underflow" otherwise and return -1
+
+   2.4. size 
+        - Should return the number of elements available in the stack
+
+   2.5. display 
+        - Should print the elements of stack in LIFO manner 
+          (space-separated) ending with a line-break
+
+3. Input and Output is managed for you.
+
+
+
+
+import java.util.*;
+
+public class CustomStack {
+    private int[] data;
+    private int tos; // top of stack index
+
+    // constructor
+    CustomStack(int capacity) {
+        data = new int[capacity];
+        tos = -1;
+    }
+
+    // push
+    public void push(int val) {
+        if (tos == data.length - 1) {
+            System.out.println("Stack overflow");
+        } else {
+// pehle tos ko increase kiya gya h because ye -1 pe h intially
+            tos++;
+            data[tos] = val;
+        }
+    }
+
+    // pop
+    public int pop() {
+        if (tos == -1) {
+            System.out.println("Stack underflow");
+            return -1;
+        } else {
+            int val = data[tos];
+            tos--;
+            return val;
+        }
+    }
+
+    // top
+    public int top() {
+        if (tos == -1) {
+            System.out.println("Stack underflow");
+            return -1;
+        } else {
+            return data[tos];
+        }
+    }
+
+    // size
+    public int size() {
+        return tos + 1;
+    }
+
+    // display
+    public void display() {
+        for (int i = tos; i >= 0; i--) {
+            System.out.print(data[i] + " ");
+        }
+        System.out.println();
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+******************************************************************************
+
+
+
+BUILD DYNAMIC STACK
+
+
+
+stack overflow nhi hona chahiye 
+
+
+
+
+
+we may create new array of double size 
+
+// change the code of this function according to question
+void push(int val) {
+    if (tos == data.length - 1) {
+        int[] ndata = new int[2 * data.length];
+        for (int i = 0; i < data.length; i++) {
+            ndata[i] = data[i];
+        }
+        data = ndata;
+        tos++;
+        data[tos] = val;
+    } else {
+        tos++;
+        data[tos] = val;
+    }
+}
+
+
+
+******************************************************************************
+QUEUES INTRODUCTION AND USAGE
+
+
+
+Implements FIFO
+
+
+
+add 10
+add 20
+add 30 
+add 40
+
+10 20 30 40
+
+
+remove 10
+20
+30 
+40
+
+
+
+
+Queque is interface 
+
+interface me bas functions ki body hoti h 
+
+
+its kind of abstract class
+
+
+
+ArraYdeque
+
+class implemets deque class
+
+
+and deque --derives queq
+
+
+Queque--Deque--Arraydeque
+
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) {
+        Queue<Integer> que = new ArrayDeque<>();
+
+        que.add(10);
+        System.out.println(que);
+        que.add(20);
+        System.out.println(que);
+        que.add(30);
+        System.out.println(que);
+
+        System.out.println(que.peek());
+        System.out.println(que);
+
+        System.out.println(que.remove());
+        System.out.println(que);
+    }
+}
+
+
+
+*******************************************
+Minimum Stack - 1 | Question
+
+smaleest we should get in O1
+5
+8
+2
+20
+10
+
+
+top 5
+pop 5 
+
+min--2
+
+
+
+
+
+take two stack 
+
+
+1. all data 
+2 . min data 
+
+
+16
+3
+12
+8
+5      2
+30     3
+20     5
+10     10
+ad     md
+
+
+
+
+min data me tabhi push karenge jab next element chota h top se 
+
+
+so top --> ad.top
+
+min-->ms.top
+
+
+
+
+pop-->if ad.top ==md.top 
+
+
+to dono jagah se pop
+
+
+let say 2 pop krna h 
+
+
+to new min will be 3 hence dono jagah se pop
+
+
+
+public static class MinStack {
+    Stack<Integer> allData;
+    Stack<Integer> minData;
+
+    public MinStack() {
+        allData = new Stack<>();
+        minData = new Stack<>();
+    }
+
+    int size() {
+        return allData.size();
+    }
+
+    void push(int val) {
+        allData.push(val);
+
+
+      //minData.size() == 0 intialy mindata stack me kuch nhi h so push
+
+        if (minData.size() == 0 || val <= minData.peek()) {
+            minData.push(val);
+        }
+    }
+}
+
+
+
+
+
+int min() {
+    if (size() == 0) {
+        System.out.println("Stack underflow");
+        return -1;
+    } else {
+        return minData.peek();
+    }
+}
+
+
+
+
+int pop() {
+    if (size() == 0) {
+        System.out.println("Stack underflow");
+        return -1;
+    } else {
+        int val = allData.pop();
+
+        if (val == minData.peek()) {
+            minData.pop();
+        }
+
+        return val;
+    }
+}
+
+int top() {
+    if (size() == 0) {
+        System.out.println("Stack underflow");
+        return -1;
+    } else {
+        return allData.peek();
+    }
+}
+
+
+
+*****************************************************************************
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+database ----store read data
+
+databases are durable--
+
+Zomato
+
+rider---get current location
+---send zomato server
+
+at eac 1 sec ---get current location----zomato server  inser time location
+
+---send to customer
+
+
+
+for analytica purpose storing in db
+
+ops----per second db operation too high
+
+
+db---throughput--less
+
+kitne operation hum per second kr 
+
+Scenerio2
+
+Discord
+
+here we can create group let say of 50000 people
+
+db insertion takes 200ms
+
+
+kafka has high throughput
+
+but storage is temperory very low 
+
+
+db troughput is low 
+but sorage high 
+
+in db we can query fast
+
+kafka should be use  with db
+
+kafka ---uses zookeper
+
+---->docker run -p 2181:2181 zookeper-----use zookeper image and run on 2181 port
+
+----->docker run -p 9092:9092 kafka---->run kafa on this port
+
+
+-e {{give some env =privateip}} 
+
+
+
+Admin have to do infra setup
+
+
+producer
+
+
+consumer
+
+
+
+
+
+create admin.js
+
+
+
+
+Hi, I am Kishan, 24 years old, from Varanasi. I am currently working as a Node.js developer with Finacle Payments (Infosys), with 2.3 years of hands-on experience in backend development. I am now looking for new opportunities where I can further sharpen my skills, contribute to challenging projects, and work in an environment that offers greater growth potential and exposure to the latest technologies, which will help accelerate my career progression.
+
+
+
+
+
+
+
+
+
+Q1. use AWS S3 with nodejs
+
+S3  scalable storage in cloud
+
+storage
+
+to store 
+
+multimedia 
+
+audio,video
+
+AWS --S3 -simple storage service
+
+we have buckets
+
+for data isolation
+
+a particular aws account can have multiple bucket
+
+
+and a bucket can have multiple object bucket can have ultmited
+
+aws has some bucket limit like 100
+
+create user group
+
+DONT USE ROOT USER
+
+IAM>USERS>CREATE USER
+
+
+GIVE PERMISSION FOR S3
+
+BUCKET NAME SHOULD BE UNIQUE GLOBALLY
+
+PULBIC ACESS SHOULD BE BLOCK
+
+BUCKET VERSIONING
+
+EDIT BUCKET POLICY
+
+
+ACTION;S3
+
+GETOBJECT
+
+RESOURECE 
+
+
+WE CAN DO STATIC HOSTING ON BUCKET TOO
+
+GIVE DOMAIN NAME TO BUCKET
+
+
+
+GO ON BUCKET PROPERT
+
+STATIC HOSTING ENABLE
+
+WE CAN USE CUSTOM DOMAIN USING CLOUD FONT
+
+DELETE BUCKE---EMPTY BUCKET (REMOVE ALL OTHER THING INSIDE BUCKE)
+
+THEN DELETE BUCET
+
+
+
+
+EVERYTHING IS API CALL INSIDE AWS
+
+
+
+
+-------------------------------------------
+
+
+PRIVATE BUCKET
+
+
+CREATE NEW PRIVATE BUCKET
+
+BLOCK PUBLICK ACESS
+
+CANT UPLOAD
+
+DOWNLOAD PUBLICLY
+
+PRESIGNED URL
+
+CREATE TEMPORAY TOKEN WITH EXPIRY THEN WE CAN USE OBJECT
+
+

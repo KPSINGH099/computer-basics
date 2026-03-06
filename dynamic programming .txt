@@ -1,0 +1,1553 @@
+dynamic programming 
+
+Fibbonacii
+
+
+
+First=0
+
+Second=1
+
+Next =sum of last two 
+
+
+issue with recursion will perform some calculation again & again
+
+
+
+
+public static int FibMemoized(int n, int[] qb) {
+    // Base cases for Fibonacci sequence
+    if (n == 0 || n == 1) {
+        return n;
+    }
+
+    // Check if the result for n is already stored (memoized)
+    if (qb[n] != 0) {
+        return qb[n];
+    }
+
+    // Calculate F(n-1) recursively
+    int fibnm1 = FibMemoized(n - 1, qb);
+    
+    // Calculate F(n-2) recursively
+    int fibnm2 = FibMemoized(n - 2, qb);
+    
+    // Calculate F(n)
+    int fibn = fibnm1 + fibnm2;
+
+    // Store the result in the memoization array (qb) before returning
+    qb[n] = fibn;
+    return fibn;
+}
+
+
+
+public static void main(String[] args) throws Exception {
+        // write your code here
+        Scanner scn = new Scanner(System.in);
+        int n = scn.nextInt();
+        
+        // Calls the FibMemoized function, initializing the memoization array (qb)
+        // with a size of n + 1 (to handle indices from 0 to n).
+        int fibn = FibMemoized(n, new int[n + 1]);
+        
+        System.out.println(fibn);
+    }
+
+
+
+
+
+//Note QB Size n+1
+
+
+Time complexity ************
+T(n)=T(n-1)+T(n-1)+k 
+
+*****************************************************************
+
+Climb Stairs using tabulation 
+
+
+return count 
+
+
+k=1,2,3
+
+where k denotes step
+
+
+n=6
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        // write your code here
+        Scanner scn = new Scanner(System.in);
+        int n = scn.nextInt();
+        int cp = countPaths(n);
+        System.out.println(cp);
+    }
+
+    public static int countPaths(int n) {
+        // Base Case 1: If target is 0, we've reached it (1 way: by doing nothing).
+        if (n == 0) {
+            return 1;
+        } 
+        // Base Case 2: If target is negative, it's impossible to reach.
+        else if (n < 0) {
+            return 0;
+        }
+
+        // Recursive Step: Sum the paths from the previous possible steps.
+        // Paths from (n - 1) + Paths from (n - 2) + Paths from (n - 3)
+        int nm1 = countPaths(n - 1);
+        int nm2 = countPaths(n - 2);
+        int nm3 = countPaths(n - 3);
+        
+        int cp = nm1 + nm2 + nm3;
+
+        return cp;
+    }
+}
+
+
+
+
+
+Memoization 
+
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        // write your code here
+        Scanner scn = new Scanner(System.in);
+        int n = scn.nextInt();
+        
+        // Calls countPaths with the target n and initializes the memoization array (qb)
+        // with size n+1 (for indices 0 to n).
+        int cp = countPaths(n, new int[n + 1]);
+        
+        System.out.println(cp);
+    }
+
+    public static int countPaths(int n, int[] qb) {
+        // Base Case 1: If target is 0, we've reached it (1 way).
+        if (n == 0) {
+            return 1;
+        } 
+        // Base Case 2: If target is negative, it's impossible to reach.
+        else if (n < 0) {
+            return 0;
+        }
+
+        // Memoization Check: If the result for n is already stored, return it.
+        if (qb[n] > 0) {
+            return qb[n];
+        }
+
+        // (The line System.out.println("Hello " + n); is typically for debugging/visualization 
+        // and is included here as per the image)
+        System.out.println("Hello " + n); 
+
+        // Recursive Step: Sum the paths from the previous possible steps.
+        int nm1 = countPaths(n - 1, qb);
+        int nm2 = countPaths(n - 2, qb);
+        int nm3 = countPaths(n - 3, qb);
+        
+        int cp = nm1 + nm2 + nm3;
+
+        // Memoize: Store the calculated result in the array before returning.
+        qb[n] = cp;
+        return cp;
+    }
+}
+
+
+
+
+tabulation
+
+
+
+1 Storage & Meaning 
+
+2 Direction (where smallproblem lies )
+
+3 travel and solve
+
+
+// Array Indices:
+   0    1    2    3    4    5    6
+
+// Array Elements:
+[ ]  [ ]  [ ]  [ ]  [ ]  [ ]  [ ]
+
+
+
+// Indices:
+   0    1    2    3    4    5    6
+
+// Computed Values (from the image):
+   1    1    2    4    7    -    -
+
+// Explanation of Computed Values:
+// DP[0] = 1 (1 way to reach step 0: do nothing)
+// DP[1] = DP[0] = 1
+// DP[2] = DP[1] + DP[0] = 1 + 1 = 2
+// DP[3] = DP[2] + DP[1] + DP[0] = 2 + 1 + 1 = 4
+// DP[4] = DP[3] + DP[2] + DP[1] = 4 + 2 + 1 = 7  (The arrows in the image show this calculation)
+
+
+public static int countPathsTab(int n) {
+    // 1. Create the DP array (size n + 1 for indices 0 to n)
+    int[] dp = new int[n + 1];
+
+    // 2. Base Case: The number of ways to reach step 0 is 1 (by doing nothing).
+    dp[0] = 1;
+
+    // 3. Iterate from i = 1 up to n to fill the DP array
+    for (int i = 1; i <= n; i++) {
+        
+        // Case 1: i = 1
+        // Can only come from step (i-1) = 0
+        if (i == 1) {
+            dp[i] = dp[i - 1];
+        } 
+        
+        // Case 2: i = 2
+        // Can come from step (i-1) = 1 and (i-2) = 0
+        else if (i == 2) {
+            dp[i] = dp[i - 1] + dp[i - 2];
+        } 
+        
+        // Case 3: i >= 3
+        // Can come from step (i-1), (i-2), and (i-3)
+        else {
+            dp[i] = dp[i - 1] + dp[i - 2] + dp[i - 3];
+        }
+    }
+    
+    // The result is the value stored at the target index n
+    return dp[n];
+}
+
+
+
+
+************************************************************************************************************************
+
+Client Stair with variable jump
+
+u are suppose to climb from 0 to 6
+
+
+// Input Array (arr) - Size 6 (Indices 0 to 5)
+// Indices:
+   0    1    2    3    4    5
+// Values (arr):
+   2    3    0    1    2    3
+
+
+below array is number of jump which is allowed to take at given indices
+
+1 storage & Meaning on ith indice pe store krenge yha se 6 th indic jane k kitne raste h 
+
+2 Direction 6 to 6 smaller problem ans=1
+
+3  travel & solve 
+
+// Dynamic Programming (DP) Array (Target Index up to 6)
+// This array stores the minimum jumps/cost to reach that index.
+
+// Indices:
+   0    1    2    3    4    5    6
+
+// Current DP Values (from the image):
+[ ]  [ ]  [ 0 ]  [ 3 ]  [ 2 ]  [ 1 ]  [ 1 ]
+// Note: The calculation is likely in progress, calculating DP[0] and DP[1].
+
+// ---
+
+// Input Array (arr) - Jump/Cost Values (Indices 0 to 5)
+
+// Indices:
+   0    1    2    3    4    5
+
+// Input Values (arr):
+[ 2 ]  [ 3 ]  [ 0 ]  [ 2 ]  [ 2 ]  [ 3 ]
+
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+        
+        int n = scn.nextInt(); 
+
+        int[] arr = new int[n];
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] = scn.nextInt();
+        }
+
+        int[] dp = new int[n]; 
+
+        dp[n - 1] = 1; 
+
+        for (int i = n - 2; i >= 0; i--) { 
+            
+            for (int j = 1; j <= arr[i]; j++) { 
+                
+                if (i + j < n) { 
+                    dp[i] += dp[i + j];
+                }
+            }
+        }
+        
+        System.out.println(dp[0]);
+    }
+}
+
+
+
+
+***********************************************************************************************************************
+
+Climb stair with minimun move 
+
+
+
+
+
+SOURCE --INTERMEDIATE---DESTINATION 
+
+
+
+
+
+// Dynamic Programming / Minimum Path Concept
+
+// The goal is to find the minimum path (d) from the current step 'd' 
+// to the target 't' by considering all possible next steps (i1, i2, i3).
+
+// d = Minimum Cost from current state 'd' to target 't'
+
+// Paths from next steps (minimum jumps/costs from i1, i2, i3 to t):
+// x = Minimum cost from state i1 to target t
+// y = Minimum cost from state i2 to target t
+// z = Minimum cost from state i3 to target t
+
+// --- Formula ---
+// The Minimum Cost to reach the target 't' from state 'd' is:
+// (Minimum Cost from next steps) + (Cost of the current step)
+
+d = min(x, y, z) + 1
+
+
+
+// Indices (n):
+   0    1    2    3    4    5    6    7    8    9   10
+// Elements: ('n' likely stands for Null/Not yet computed)
+ [n]  [n]  [n]  [n]  [n]  [n]  [n]  [n]  [n]  [n]  [n]
+
+// Input Array (arr) - Jump/Cost Values (Size 10)
+// This array gives the maximum jump size possible from each index.
+
+// Indices:
+   0    1    2    3    4    5    6    7    8    9
+// Values (arr):
+   3    2    4    2    0    2    3    1    2    2
+
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+        
+        int n = scn.nextInt(); 
+        
+        int[] arr = new int[n];
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] = scn.nextInt();
+        }
+
+        Integer[] dp = new Integer[n + 1];
+        
+        dp[n] = 0;
+
+        for (int i = n - 1; i >= 0; i--) {
+            
+            if (arr[i] > 0) {
+                
+                int min = Integer.MAX_VALUE;
+
+                for (int j = 1; j <= arr[i] && i + j <= n; j++) {
+                    
+                    if (dp[i + j] != null) {
+                        min = Math.min(min, dp[i + j]);
+                    }
+                }
+
+                if (min != Integer.MAX_VALUE) {
+                    dp[i] = min + 1;
+                }
+            }
+        }
+        
+        System.out.println(dp[0]);
+    }
+}
+
+
+
+***********************************************************************************************************************
+
+
+Minimun coost path traversal 
+
+
+Find the cheapest route from the top-left corner to the bottom-right corner of a grid, where each step has an associated cost.
+
++---+---+---+---+---+---+---+
+| 2 | 8 | 4 | 1 | 6 | 4 | 2 |
++---+---+---+---+---+---+---+
+| 6 | 0 | 9 | 5 | 3 | 8 | 5 |
++---+---+---+---+---+---+---+
+| 1 | 4 | 3 | 4 | 0 | 6 | 5 |
++---+---+---+---+---+---+---+
+| 6 | 4 | 7 | 2 | 4 | 6 | 1 |
++---+---+---+---+---+---+---+
+| 1 | 0 | 3 | 7 | 1 | 2 | 7 |
++---+---+---+---+---+---+---+
+| 1 | 5 | 3 | 2 | 3 | 0 | 9 |
++---+---+---+---+---+---+---+
+| 2 | 2 | 5 | 1 | 9 | 8 | 0 |
++---+---+---+---+---+---+---+
+
+original array 
+
+make dp array of same size 
+
+
++---+---+---+---+---+---+---+
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 |
++---+---+---+---+---+---+---+
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 |
++---+---+---+---+---+---+---+
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 |
++---+---+---+---+---+---+---+
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 |
++---+---+---+---+---+---+---+
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 |
++---+---+---+---+---+---+---+
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 |
++---+---+---+---+---+---+---+
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 |
++---+---+---+---+---+---+---+
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+
+        // Read grid dimensions
+        int n = scn.nextInt();
+        int m = scn.nextInt();
+
+        // Read the input cost array (arr)
+        int[][] arr = new int[n][m];
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = 0; j < arr[0].length; j++) {
+                arr[i][j] = scn.nextInt();
+            }
+        }
+
+        // Initialize the DP array to store minimum cost from (i, j) to destination
+        int[][] dp = new int[n][m];
+
+        // Traverse the grid backward (from destination to source)
+        for (int i = dp.length - 1; i >= 0; i--) {
+            for (int j = dp[0].length - 1; j >= 0; j--) {
+
+                // 1. Base Case: Destination cell (Bottom-Right)
+                if (i == dp.length - 1 && j == dp[0].length - 1) {
+                    dp[i][j] = arr[i][j];
+                } 
+                // 2. Base Case: Last Row (Only Right move possible)
+                else if (i == dp.length - 1) {
+                    dp[i][j] = dp[i][j + 1] + arr[i][j];
+                } 
+                // 3. Base Case: Last Column (Only Down move possible)
+                else if (j == dp[0].length - 1) {
+                    dp[i][j] = dp[i + 1][j] + arr[i][j];
+                } 
+                // 4. General Case: Choose the minimum of Down or Right moves
+                else {
+                    dp[i][j] = Math.min(dp[i + 1][j], dp[i][j + 1]) + arr[i][j];
+                }
+            }
+        }
+
+        // The minimum cost path starts at (0, 0)
+        System.out.println(dp[0][0]);
+    }
+}
+
+
+**********************************************************************************************************************
+
+
+Goldmine - Question | Dynamic Programming | 
+
+Find the maximum amount of gold a miner can collect starting from any cell in the first column and moving to the right, only allowed to step right, diagonally right-up, or diagonally right-down.
+
+
+
+
++---+---+---+---+---+---+
+| 0 | 1 | 4 | 2 | 8 | 2 |
++---+---+---+---+---+---+
+| 4 | 3 | 6 | 5 | 0 | 4 |
++---+---+---+---+---+---+
+| 1 | 2 | 4 | 1 | 4 | 6 |
++---+---+---+---+---+---+
+| 2 | 0 | 7 | 3 | 2 | 2 |
++---+---+---+---+---+---+
+| 3 | 1 | 5 | 9 | 2 | 4 |
++---+---+---+---+---+---+
+| 2 | 7 | 0 | 8 | 5 | 1 |
++---+---+---+---+---+---+
+
+
+cell once visited cant be visted again 
+
+last vertical column has least problem 
+
+
+
+ans=max of left most column
+
+dp 
+
++----+----+----+----+----+----+
+|    | 24 | 21 | 14 | 12 | 2  |
++----+----+----+----+----+----+
+|    | 26 | 23 | 17 | 6  | 4  |
++----+----+----+----+----+----+
+|    | 27 | 21 | 11 | 10 | 6  |
++----+----+----+----+----+----+
+|    | 25 | 25 | 13 | 8  | 2  |
++----+----+----+----+----+----+
+|    |    | 23 | 18 | 6  | 4  |
++----+----+----+----+----+----+
+|    |    | 18 | 17 | 9  | 1  |
++----+----+----+----+----+----+
+
+
+import java.util.Scanner;
+import java.lang.Math;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        // write your code here
+        Scanner scn = new Scanner(System.in);
+        int n = scn.nextInt();
+        int m = scn.nextInt();
+        
+        // 1. Input and Initialize the Grid (arr)
+        int[][] arr = new int[n][m];
+        
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = 0; j < arr[0].length; j++) {
+                arr[i][j] = scn.nextInt();
+            }
+        }
+        
+        // 2. Initialize the DP Table
+        int[][] dp = new int[n][m];
+        
+        // 3. Populate the DP Table (Iterating right-to-left, bottom-to-top)
+        for (int j = arr[0].length - 1; j >= 0; j--) {
+            for (int i = arr.length - 1; i >= 0; i--) {
+                
+                // Base Case: Last Column
+                if (j == arr[0].length - 1) {
+                    dp[i][j] = arr[i][j];
+                } 
+                // Boundary Case: Top Row (i == 0). Can move right (j+1) or down-right (i+1, j+1).
+                else if (i == 0) {
+                    dp[i][j] = arr[i][j] + Math.max(dp[i][j + 1], dp[i + 1][j + 1]);
+                } 
+                // Boundary Case: Bottom Row (i == arr.length - 1). Can move right (j+1) or up-right (i-1, j+1).
+                else if (i == arr.length - 1) {
+                    dp[i][j] = arr[i][j] + Math.max(dp[i][j + 1], dp[i - 1][j + 1]);
+                } 
+                // General Case: Interior Cells. Can move up-right, right, or down-right.
+                else {
+                    dp[i][j] = arr[i][j] + Math.max(dp[i][j + 1], Math.max(dp[i - 1][j + 1], dp[i + 1][j + 1]));
+                }
+            }
+        }
+        
+        // 4. Find the result (Max value in the first column of DP)
+        int maxPath = 0;
+        for(int i = 0; i < dp.length; i++) {
+            if (dp[i][0] > maxPath) {
+                maxPath = dp[i][0];
+            }
+        }
+        
+        // Output the result
+        System.out.println(maxPath);
+        
+        scn.close();
+    }
+}
+
+
+*********************************************************************************************************************
+
+The Target Sum Subsets problem (often a variation of the classic Subset Sum Problem) can be stated simply as:
+
+Given a list of numbers and a target value, can you find a subset of these numbers that adds up to exactly the target value?
+
+arr=4, 2, 7, 1, 3
+
+target sum =10
+
+$$\{7, 2, 1\}$$$$\{7, 3\}$$$$\{4, 3, 2, 1\}$$
+
+every element has two choice to be included or not 
+
+
+tabulation 
+
+
+dp array 
+
+
+Target Sum (j)	0	1	2	3	4	5	6	7	8	9	10
+0	(Empty Set)	1	0	0	0	0	0	0	0	0	0	0
+1	Item 4	1	0	0	0	1	0	0	0	0	0	0
+2	Item 2	1	0	1	0	1	0	1	0	0	0	0
+3	Item 7	1	0	1	0	1	0	1	1	1	0	1
+4	Item 1	1	1	1	1	2	1	2	2	2	1	2
+5	Item 3	1	1	1	2	2	2	3	3	3	2	3
+
+
+7,5 means is there any subset from 4 2 7 which can give sum 5 
+
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| Elements \ Sum  | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 0 (Empty Set)   | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0  |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 1 (Item 4)      | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0  |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 2 (Item 2)      | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0  |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 3 (Item 7)      | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 1 | 1 | 0 | 1  |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 4 (Item 1)      | 1 | 1 | 1 | 1 | 2 | 1 | 2 | 2 | 2 | 1 | 2  |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 5 (Item 3)      | 1 | 1 | 1 | 2 | 2 | 2 | 3 | 3 | 3 | 2 | 3  |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+
+
+empty array can only make 0 not ant other
+
+
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| Elements \ Sum  | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 0 (Empty Set)   | ✓ | X | X | X | X | X | X | X | X | X | X  |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 1 (Item 4)      |   |   |   |   |   |   |   |   |   |   |    |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 2 (Item 2)      |   |   |   |   |   |   |   |   |   |   |    |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 3 (Item 7)      |   |   |   |   |   |   |   |   |   |   |    |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 4 (Item 1)      |   |   |   |   |   |   |   |   |   |   |    |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 5 (Item 3)      |   |   |   |   |   |   |   |   |   |   |    |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+
+
+
+4 ---sunsets [],[4] so 0 and 4 can be achieve 
+
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| Elements \ Sum  | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 0 (Empty Set)   | ✓ | X | X | X | X | X | X | X | X | X | X  |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 1 (Item 4)      | ✓ | X | X | X | ✓ | X | X | X | X | X | X  |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 2 (Item 2)      |   |   |   |   |   |   |   |   |   |   |    |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 3 (Item 7)      |   |   |   |   |   |   |   |   |   |   |    |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 4 (Item 1)      |   |   |   |   |   |   |   |   |   |   |    |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 5 (Item 3)      |   |   |   |   |   |   |   |   |   |   |    |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+
+
+imagine as test match we have target 6 and two player are 4,2 
+
+2 is involve 
+
+2 not involve 
+
+agar 2 not invlove then iske previous team member ko 6 bnana hoga 
+
+uske pahle wali ka ans 4,6 pe h 
+
+
+
+if 2 involve to target =6-2=4 
+
+uske pehle wali 4 bna payi thi 
+
+DP Table for Subset Sum ({4, 2, 7, 1, 3}, Target = 10)
+
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| Elements \ Sum  | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 0 (Empty Set)   | ✓ | X | X | X | X | X | X | X | X | X | X  |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 1 (Item 4)      | ✓ | X | X | X | ✓ | X | X | X | X | X | X  |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 2 (Item 2)      | ✓ | X | ✓ | X | ✓ | X | ✓ | X | X | X | X  |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 3 (Item 7)      | ✓ | X | ✓ | X | ✓ |  |   | ✓ | X | ✓ | X  |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 4 (Item 1)      |   |   |   |   |   |   |   |   |   |   |    |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+| 5 (Item 3)      |   |   |   |   |   |   |   |   |   |   |    |
++-----------------+---+---+---+---+---+---+---+---+---+---+----+
+
+
+
+
+// Assuming 'scn' is an existing Scanner object
+
+// Input the array
+int[] arr = new int[n]; // Assuming 'n' is the array size, read elsewhere
+for (int i = 0; i < arr.length; i++) {
+    arr[i] = scn.nextInt();
+}
+
+int tar = scn.nextInt(); // Read the target sum
+
+// Initialize DP table: rows for items (n+1), columns for sum (tar+1)
+boolean[][] dp = new boolean[arr.length + 1][tar + 1];
+
+for (int i = 0; i < dp.length; i++) {
+    for (int j = 0; j < dp[0].length; j++) {
+        // Initialization (Base Cases)
+        if (i == 0 && j == 0) {
+            dp[i][j] = true;
+        } else if (i == 0) {
+            dp[i][j] = false; // Sum > 0 with 0 items
+        } else if (j == 0) {
+            dp[i][j] = true;  // Sum 0 is always possible
+        } 
+        // General Case (i > 0 and j > 0)
+        else {
+            // 1. Exclude the current item (arr[i-1])
+            if (dp[i - 1][j] == true) {
+                dp[i][j] = true;
+            } 
+            // 2. Include the current item
+            else {
+                int val = arr[i - 1]; // Value of the current item
+                
+                if (j >= val) { // Check if the item can be included
+                    // Check if the remaining sum (j - val) was possible WITHOUT the current item
+                    if (dp[i - 1][j - val] == true) {
+                        dp[i][j] = true;
+                    }
+                }
+            }
+        }
+    }
+}
+
+System.out.println(dp[arr.length][tar]); // Final result: dp[n][tar]
+
+
+
+
+***********************************************************************************
+
+
+Coin Change Combination - Question | Dynamic Programming | 
+
+
+Given a set of coin denominations and a target total amount, find the total number of unique ways (combinations) to make up that amount.
+
+target 7 
+
+coin 2 3 5 
+
+Index (Amount)	0	1	2	3	4	5	6	7
+
+
+
+
+
+on 7 th index 7 ko pay krne ki kitni combination h in coins ko use krk 
+
+first we will take 2 and find combination
+
+
+Coin Change Combination DP Array (Target: 7, Coins: {2, 3, ...})
+
+Amount (Index) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7
+---------------+---+---+---+---+---+---+---+---
+Ways (DP[j])   | 1 | 0 | 1 |   |   |   |   |
+                 .       .2
+
+
+0 ko pay krne ka 1 tarkia h . means pay mt kro 
+
+
+at 1
+
+if try to pay 1 using 2 next target 1-2 =-1 invalid hence 1 can not be paid using 2 
+
+if on 2 so 2-2=0 0 ko pay krne ka 1 tarka h hence 2 ko pay krne ka 1 tarka .2 
+
+
+using sorce destination climb stair
+concept 
+
+Coin Change Combination DP Array (Partial)
+
+Amount (Index) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7
+---------------+---+---+---+---+---+---+---+---
+Ways (DP[j])   | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0
+
+
+take 3 as well 
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+        int n = scn.nextInt();
+
+        int[] arr = new int[n];
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] = scn.nextInt();
+        }
+
+        int amt = scn.nextInt();
+
+        int[] dp = new int[amt + 1];
+        for (int i = 0; i < arr.length; i++) {
+
+        }
+    }
+}
+
+
+arr is coin arr 
+
+
+taking impact of each array one by one hence running coin in outer loop 
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+        int n = scn.nextInt();
+
+        int[] arr = new int[n];
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] = scn.nextInt();
+        }
+
+        int amt = scn.nextInt();
+
+        int[] dp = new int[amt + 1];
+        dp[0] = 1;
+
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = arr[i]; j < dp.length; j++) {
+                dp[j] += dp[j - arr[i]];
+            }
+        }
+
+        System.out.println(dp[amt]);
+    }
+}
+
+
+
+running inner loop from arr[i] because we can not pay target 1 using 2 its effect will be added after 2 only 
+
+
+**************************************************************************************************************
+
+Coin Change Permutations Problem Dynamic Programming 
+
+
+
+coin arr 2 3 5 
+target 7
+
+
+2 5 
+5 2 
+2 2 3
+2 3 2 
+3 2 2 
+
+
+return count 
+
+
+Q2 
+
+2 3 5 6 
+
+10 
+
+
+Coins (Items): $\{2, 3, 5, 6\}$
+Target Amount: $10$
+
+
+Amount (Index) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
+---------------+---+---+---+---+---+---+---+---+---+---+---
+Ways (DP[j])   |   |   |   |   |   |   |   |   |   |   |
+
+
+
+                 1  0    1   1   1   3    
+                 .      .2  .3  .22  .5
+                                     .32
+                                     .23
+
+
+
+
+amount must be greater >= coin
+
+
+
+
+Note --> in permutation question we will take all impact 
+
+Storage & Meaning 
+
+at 6 th index we will store 
+
+in how many ways i can pay 6 using 2 3 5 6 coin
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+        int n = scn.nextInt();
+
+        int[] coins = new int[n];
+        for (int i = 0; i < coins.length; i++) {
+            coins[i] = scn.nextInt();
+        }
+
+        int tar = scn.nextInt();
+
+        int[] dp = new int[tar + 1];
+        dp[0] = 1;
+
+        for (int amt = 1; amt <= tar; amt++) {
+            for (int coin : coins) {
+                if (coin <= amt) {
+                    int ramt = amt - coin;
+                    dp[amt] += dp[ramt];
+                }
+            }
+        }
+
+        System.out.println(dp[tar]);
+    }
+}
+
+
+**************************************************************************************************************
+
+0-1 Knapsack Problem Dynamic Programming 
+
+Given a set of items, each with a weight and a value, determine which items to include in a knapsack of a fixed capacity to achieve the maximum total value.
+
+A: w=3, v=9
+
+B: w=4, v=8
+
+C: w=5, v=10
+
+
+Capacity (W) = 7
+
+
+0     1     2     3     4     5     6     7
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+X |     |     |     |     |     |     |     |     |
+  +-----+-----+-----+-----+-----+-----+-----+-----+
+2-15|     |     |     |     |     |     |     |     |
+  +-----+-----+-----+-----+-----+-----+-----+-----+
+5-14|     |     |     |     |     |  * |     |     |
+  +-----+-----+-----+-----+-----+-----+-----+-----+
+1-10|     |     |     |     |     |     |     |     |
+  +-----+-----+-----+-----+-----+-----+-----+-----+
+3-45|     |     |     |     |     |     |     |     |
+  +-----+-----+-----+-----+-----+-----+-----+-----+
+4-30|     |     |     |     |     |     |     |     |
+  +-----+-----+-----+-----+-----+-----+-----+-----+
+
+
+at indicated * position we will store to
+
+ki weight is 6 
+
+using x , 2 , 5 ki kya combination select kre ki 6 kg k bag me maximum value bn jaye 
+
+
+
+corresponsind to X  row will store 0 
+
+and 1st column 0 
+
+we have two option for each element include not include 
+
+we will see using which option max can be produced
+
+
+if --do  not includde just see what is scored previously by previous team 
+
+if include then new add value of curr element + value stored at target new= current target -weight of given current  
+
++-----+-----+-----+-----+-----+-----+-----+-----+
+X   |  0  |  0  |  0  |  0  |  0  |  0  |  0  |  0  |
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+2-15|  0  |  0  | 15  | 15  |     |     |     |     |
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+5-14|  0  |     |     |     |     |     |     |     |
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+1-10|  0  |     |     |     |     |     |     |     |
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+3-45|  0  |     |     |     |     |     |     |     |
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+4-30|  0  |     |     |     |     |     |     |     |
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+
+
+
+0     1     2     3     4     5     6     7
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+X   |  0  |  0  |  0  |  0  |  0  |  0  |  0  |  0  |
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+2-15|  0  |  0  | 15  | 15  | 15  | 15  | 15  | 15  | <-- (Small x next to 15 in column 7)
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+5-14|  0  |  2  | 15  | 15  | 15  | 15  | 15  | 29  |
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+1-10|  0  |     |     |     |     |     |     |     |
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+3-45|  0  |     |     |     |     |     |     |     |
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+4-30|  0  |     |     |     |     |     |     |     |
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+
+
+
+0     1     2     3     4     5     6     7
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+X   |  0  |  0  |  0  |  0  |  0  |  0  |  0  |  0  |
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+2-15|  0  |  0  | 15  | 15  | 15  | 15  | 15  | 15  |
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+5-14|  0  |  2  | 15  | 15  | 15  | 15  | 15  | 29  |
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+1-10|  0  | 10  | 15  | 25  |     |     |     |     |
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+3-45|  0  |     |     |     |     |     |     |     |
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+4-30|  0  |     |     |     |     |     |     |     |
+    +-----+-----+-----+-----+-----+-----+-----+-----+
+
+
+note our 2d array 1 rows index conside items arr 0 
+
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+    
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+        
+        int n = scn.nextInt();
+        int[] vals = new int[n];
+        int[] wts = new int[n];
+        
+        for(int i = 0; i < vals.length; i++){
+            vals[i] = scn.nextInt();
+        }
+        
+        for(int i = 0; i < wts.length; i++){
+            wts[i] = scn.nextInt();
+        }
+        
+        int cap = scn.nextInt();
+        //one extra in n to store X row
+
+1st row & column have 0 so starting from 1
+        int[][] dp = new int[n + 1][cap + 1];
+        for(int i = 1; i < dp.length; i++){
+            for(int j = 1; j < dp[0].length; j++){
+             
+            }
+        }
+    }
+}
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+    
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+        
+        // Read input N, initialize arrays
+        int n = scn.nextInt();
+        int[] vals = new int[n];
+        int[] wts = new int[n];
+        
+        // Read values (vals)
+        for(int i = 0; i < vals.length; i++){
+            vals[i] = scn.nextInt();
+        }
+        
+        // Read weights (wts)
+        for(int i = 0; i < wts.length; i++){
+            wts[i] = scn.nextInt();
+        }
+        
+        // Read knapsack capacity (cap)
+        int cap = scn.nextInt();
+        
+        // Close scanner
+        scn.close();
+
+        // Initialize DP table: (items + 1) x (capacity + 1)
+        int[][] dp = new int[n + 1][cap + 1];
+        
+        // DP loop starts from i=1 (first item) and j=1 (capacity of 1)
+        for(int i = 1; i < dp.length; i++){
+            for(int j = 1; j < dp[0].length; j++){
+                
+                // Check if current capacity 'j' is enough for the item's weight
+                // Item index in arrays is (i - 1)
+                if (j >= wts[i - 1]) { 
+                    // Case 1: Item CAN be included
+                    
+                    // Remaining Capacity (rCap) after taking the item
+                    int rCap = j - wts[i - 1];
+                    
+                    // Check if including the item (new value = previous max for rCap + current val)
+                    // gives a better result than excluding it (previous max for capacity j)
+                    if (dp[i - 1][rCap] + vals[i - 1] > dp[i - 1][j]) {
+                        // Option A: INCLUDE the item
+                        dp[i][j] = dp[i - 1][rCap] + vals[i - 1];
+                    } else {
+                        // Option B: EXCLUDE the item
+                        // (Value is same as max value with i-1 items at capacity j)
+                        dp[i][j] = dp[i - 1][j]; 
+                        // The comment in the screenshot is "when i doesn't bat" - this is likely
+                        // an analogy specific to the video's creator, meaning "when item i is excluded"
+                    }
+                    
+                } else {
+                    // Case 2: Item CANNOT be included (weight is too high)
+                    
+                    // We must exclude the item, taking the max value from the previous row
+                    dp[i][j] = dp[i - 1][j]; 
+                    // The comment in the screenshot is "when i doesn't bat"
+                }
+            }
+        }
+        
+        // The result is the max value in the bottom-right corner
+        System.out.println(dp[n][cap]); 
+    }
+}
+
+
+**************************************************************************************************************Unbounded Knapsack using Dynamic Programming Explained with Code
+
+
+The Unbounded Knapsack problem asks for the maximum total value of items that can be placed into a knapsack with a fixed capacity, where multiple instances of each type of item are available.
+
+
+Make 1D aray 
+
+0 1 2 3 4 5 6 7
+
+
+Storage & Meaning ---if size is 5 to maximum hum kitna amount generate kr skte h 
+
+Number of Items (N): 5
+
+Values (V): 15 14 10 45 30 
+Weights (W): 2 5 1 3 4 
+
+Knapsack Capacity (C): 7
+
+
+0   1    2    3     4    5     6    7
+
+
+
+taking all impact together 
+
+Knapsack Capacity (C): 7
+
+Capacity Index: 0 1 2 3 4 5 6 7
+Max Value (DP[i]): 0 10 20 45 55 65 90 100
+
+-- Item Notes (Implied Items from Calculation Steps) --
+Item 1: Weight 1, Value 10 (1-10)
+Item 2: Weight 3, Value 45 (3-45)
+
+0 1 2 3 4 5 6 7
+0 10 20 45 55 65 90 100
+
+1-10
+1-10 
+1-10
+3-45
+3-45 1-10
+3-45 1-10
+3-45 3-45 
+3-45 1-10
+3-45 3-45 
+1-10
+3-45 
+1-10
+
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+
+        int n = scn.nextInt();
+
+        int[] vals = new int[n];
+        for(int i = 0; i < vals.length; i++){
+            vals[i] = scn.nextInt();
+        }
+
+        int[] wts = new int[n];
+        for(int i = 0; i < wts.length; i++){
+            wts[i] = scn.nextInt();
+        }
+
+        int cap = scn.nextInt();
+
+        int[] dp = new int[cap + 1];
+        dp[0] = 0;
+
+
+//filling dp arr 
+        for(int c = 1; c <= cap; c++){
+//i to iterate over wts arr
+//kyki har weight ka impact lena h for given capacity hence running weight loop inside 
+            for(int i = 0; i < n; i++){
+                if(wts[i] <= c){
+
+                }
+            }
+        }
+    }
+}
+
+
+}
+
+    int[] wts = new int[n];
+    for(int i = 0; i < wts.length; i++)
+        wts[i] = scn.nextInt();
+    }
+
+    int cap = scn.nextInt();
+
+    int[] dp = new int[cap + 1];
+    dp[0] = 0;
+
+    for(int bagc = 1; bagc <= cap; bagc++){
+        for(int i = 0; i < n; i++){
+            int max = 0;
+
+            if(wts[i] <= bagc){
+                int rbagc = bagc - wts[i];
+                int rbagv = dp[rbagc];
+                int tbagv = rbagv + vals[i];
+
+                if(tbagv > max){
+                    max = tbagv;
+                }
+            }
+        }
+        dp[bagc] = max;
+    }
+}
+
+
+**************************************************************************************************************
+Use include exclude 
+
+
+Count Binary Strings _ Binary Strings with no consecutive 0 s 
+
+The problem asks to count the total number of binary strings of length $N$ such that no two adjacent bits are $0$ (i.e., you cannot have "00" as a substring). 
+
+0101, 0110, 0111, 1010, 1011, 1101, 1110, 1111
+
+
+take two 1 D array 
+
+of 7 th legth 
+
+
+       0 1 2 3 
+0            *
+1            #
+
+Stoarge & meaning 
+
+in 0 3 i will store that how many binary string which is follwing our rul that is there no cosecutive 0
+
+ends with 0 
+
+at # follow rule + end at 1
+
+N:        0     1     2     3     4
+============================================
+Ends in 0 (a[N]):
+Count:    0     1     1     2     3
+Strings:  -     0     10    100   1010
+                            110   1110
+                                  0110
+
+--------------------------------------------
+Ends in 1 (b[N]):
+Count:    0     1     2     3     5
+Strings:  -     1     01    101   1010
+                      11    011   1110
+                            111   1011
+                                  0111
+                                  1111
+============================================
+
+
+
+N:        0     1     2     3     4     5     6     7
+=========================================================
+Ends in 0 (a[N]):
+Count:    0     1     1     2     3     5     8    13
+Strings:  -     0     10    100   1010  10100 -     -
+                            110   1110  11100
+                                  0110  01100
+                                        10110
+                                        01110
+                                        
+---------------------------------------------------------
+Ends in 1 (b[N]):
+Count:    0     1     2     3     5     8    13    21
+Strings:  -     1     01    101   1010  10101 -     -
+                      11    011   1110  11101
+                            111   1011  10111
+                                  0111  01111
+                                  1111  11111
+                                        10101
+                                        01011
+                                        11011
+=========================================================
+Total Strings:
+Count:    0     2     3     5     8    13    21    34
+
+
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+    
+    public static void main(String[] args) throws Exception {
+        // write your code here
+        Scanner scn = new Scanner(System.in);
+        
+        int n = scn.nextInt();
+        
+        // dp0[i]: count of valid binary strings of length i ending in 0
+        int[] dp0 = new int[n + 1];
+        // dp1[i]: count of valid binary strings of length i ending in 1
+        int[] dp1 = new int[n + 1];
+        
+        // Base case for length 1 (n=1)
+        dp0[1] = 1; // String: "0"
+        dp1[1] = 1; // String: "1"
+        
+        for (int i = 2; i <= n; i++) {
+            // A string of length i ending in 1 can come from any valid string of length i-1
+            dp1[i] = dp1[i - 1] + dp0[i - 1]; 
+            
+            // A string of length i ending in 0 must come from a valid string of length i-1 ending in 1
+            dp0[i] = dp1[i - 1]; 
+        }
+        
+        // The total count is the sum of strings ending in 1 and strings ending in 0 for length n
+        System.out.println(dp1[n] + dp0[n]);
+    }
+}
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+    
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+        
+        int n = scn.nextInt();
+        
+        int oczeroes = 1;
+        int ocones = 1;
+        
+        for(int i = 2; i <= n; i++){
+            int nczeros = ocones;
+            int ncones = ocones + oczeroes;
+            
+            ocones = ncones;
+            oczeros = nczeros;
+        }
+        
+        System.out.println(oczeros + ocones);
+    }
+}
+
+
+
+**************************************************************************************************************
+Arrange Buildings Dynamic Programming
+
+The problem asks for the total number of ways to arrange buildings and spaces on two parallel sides of a road, such that no two buildings are placed adjacently on the same side.
+
+
++-------------------------------------------------------+
+| S     | B     | S     | S     | B     |             |
+|       |       |       |       |       |             |
+|-------------------------------------------------------|
+|                      Road                             |
+|-------------------------------------------------------|
+| B     | S     | B     | S     | B     |             |
+|       |       |       |       |       |             |
++-------------------------------------------------------+
+
+
+ans= soln = square of one side 
+
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+    
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+        
+        int n = scn.nextInt();
+        
+        int ob = 1; 
+        int os = 1;
+        
+        for(int i = 2; i <= n; i++){
+            int nb = os;
+            int ns = os + ob;
+            
+            os = ns;
+            ob = nb;
+        }
+        
+        long total = os + ob; 
+        
+        total = total * total; 
+        
+        System.out.println(total);
+    }
+}
+
+
+
+*************************************************************************************************************
+
+Decode Ways Dynamic Programming _ Total Ways to Decode a String _ Count Encodings
+
+The Decode Ways DP problem finds the number of ways a digit string can be decoded into letters (A-Z, where '1' $\rightarrow$ 'A', ..., '26' $\rightarrow$ 'Z').
+
+
+123-->ABC {1 2 3}
+    -->AW {1 23}
+     -->LC {12 3 }
+
+
+input 2  3   1   0   1   1
+
+                     *         
+
+Storage & Meaning at * we will stor ki wha tak k string ko store krne k kitne tarike h 
+
+
+input 2  3   1   0   1   1
+
+      1  2              
+      b  bc bca
+          w wa
+            

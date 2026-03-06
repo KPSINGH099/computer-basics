@@ -1,0 +1,227 @@
+GENERIC
+TREES
+
+
+
+
+Non linear datastructure
+
+example folders 
+
+
+           D drive
+
+
+   personal      professional
+
+
+song movies tags    
+
+
+Hierarchial
+
+
+to store hirechacial
+
+
+
+*****************
+
+level not having child--leaf
+
+
+ancestor
+
+movie --has acncestor--personal--d drive
+
+
+no parent -----rooot
+
+
+
+descendend ---
+
+***********************************
+
+
+class Node{
+   int data;
+    
+    Arraylist <Node> children=new Arraylist<>();
+}
+
+
+
+main(){
+Node root;
+}
+
+
+            10
+
+
+20        30             40
+
+50  60    70 80 90      100
+
+             110  120
+
+
+
+
+                 10
+           ↙     ↓     ↘
+         20     30     40
+        ↙  ↘   ↙  ↘   ↙
+      50   60 70  80 100
+                   ↙  ↘
+                 110 120
+                     ↓
+                    90
+
+
+\
+
+
+
+Algorithm ------to enter input 
+
+use stack
+
+push 10--since stack was empty make it root make node ---first node
+
+
+push another data make it node pass data 20 since top was 10 make it chiold of 10
+
+again push 50 do same   data make it node pass data 50 since top was 20 make it chiold of 10
+
+
+again coming data is -1 pop the top
+
+since 50 is poped 20 at top
+
+
+again push 60 do same   data make it node pass data 60 since top was 20 make it chiold of 20
+
+
+
+
+
+
+
+class Node{
+   int data;
+    
+    Arraylist <Node> children=new Arraylist<>();
+}
+
+
+
+main(){
+
+
+int [] arr={10,20,50,-1,60,-1,-1,30,70,-1,80,110,-1,120,-1,-1,40,100,-1,-1
+}
+stack<Node> st=new stack<>();
+
+Node root;
+for (int i=0;i<arr.legth;i++){
+if(arr[i]==-1)
+{
+st.pop()
+}
+{
+Node t=New Node();
+t.data=arr[i];
+
+st.peek().children.add(t);
+
+st.push(t)
+
+}
+}
+If(st.size=0){
+root=t;
+}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+_________________________________________________________
+
+
+
+Display
+
+display 20--print itself and failmy
+
+
+
+funnction display (Node node){
+String str=node.data + "------->";
+for(Node child : node.childre){
+str += child.data + ",";
+}
+str +=".";
+
+
+
+for (Node child: node.children){
+
+display(child)
+}
+}
+
+-------------------------------------------------
+
+size of generic tree ---count number of nodes
+
+
+
+
+
+
+
+transplition----higher level langauge---higher level laungauge
+
+try to get abstraction js alreay have
+
+
+TS--JS
+
+
+both higher level laungauges
+
+
+
+npm i -g typesscrpirt -D
+
+
+
+tsc init --y ----tscconfig file to describe how typescript should be converted back to js
+
+typescript---has type inference
+
+
+means typescript compiler can inffer type
+
+for functions we can specify ---type
+
+
+
+npm i -D @types/node--- this is required because nodejs not written in typescript
+
+in production its good 

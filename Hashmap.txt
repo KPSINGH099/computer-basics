@@ -1,0 +1,1675 @@
+Hashmap
+
+population map
+
+India 135
+
+China 200
+
+Pak   40
+
+
+hm.put(India,140)
+
+
+if key is not already there update hashmap table
+
+
+if key not there inseert
+
+
+
+hm.get("India")--->140
+
+hm.get("uthopia")---null
+
+
+hm.containskey()--returns true false
+
+
+
+
+
+***********************************************************************
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+        HashMap<String, Integer> hm = new HashMap<>();
+        hm.put("India", 135);
+        hm.put("China", 200);
+        hm.put("Pak", 30);
+        hm.put("US", 20);
+        hm.put("UK", 10);
+
+        System.out.println(hm);
+
+        hm.put("Nigeria", 5);
+        hm.put("US", 25);
+
+        System.out.println(hm);
+    }
+}
+
+
+
+
+{China=200, UK=10, Pak=30, India=135, US=20}
+{China=200, Nigeria=5, UK=10, Pak=30, India=135, US=25}
+
+
+
+
+// Continuing from the previous logic...
+System.out.println(hm.get("India"));
+System.out.println(hm.get("Utopia"));
+
+System.out.println(hm.containsKey("India"));
+System.out.println(hm.containsKey("Utopia"));
+
+
+
+
+135
+null
+true
+false
+
+
+
+Set<String> keys = hm.keySet();
+System.out.println(keys);
+
+for(String key: hm.keySet()){
+    Integer val = hm.get(key);
+    System.out.println(key + " " + val);
+}
+
+
+[China, Nigeria, UK, Pak, India, US]
+China 200
+Nigeria 5
+UK 10
+Pak 30
+India 135
+US 25
+
+
+***********************************************************************
+
+Highest Frequency Character - Question | Hashmap and Heap |
+
+
+
+a b ra c a d a b r a
+
+
+Map C I 
+
+agar character pehle se padi h to update by 1 otherwise insert 1
+
+public static void main(String[] args) throws Exception {
+    // Reading input string
+    Scanner scn = new Scanner(System.in);
+    String str = scn.nextLine();
+
+    // Creating frequency map
+    HashMap<Character, Integer> hm = new HashMap<>();
+    for(int i = 0; i < str.length(); i++){
+        char ch = str.charAt(i);
+        if(hm.containsKey(ch)){
+            int of = hm.get(ch);
+            int nf = of + 1;
+            hm.put(ch, nf);
+        } else {
+            hm.put(ch, 1);
+        }
+    }
+
+    // Finding the maximum frequency character (mfc)
+    char mfc = str.charAt(0);
+    for(Character key: hm.keySet()){
+        if(hm.get(key) > hm.get(mfc)){
+            mfc = key;
+        }
+    }
+    
+    // To complete the logic from the image
+    System.out.println(mfc);
+}
+
+
+
+
+
+
+
+**********************************************************************
+
+
+Get Common Element 1 - Question | Hashmap and Heap 
+
+
+
+a1     1 1 2 2 2 3 5
+
+a2     1 1 1 1 2 2 4 5
+
+
+
+print intersection of these
+
+
+
+
+create frequency map 
+
+
+for a1 
+
+
+
+
+
+for a2 just iterate on a1 remove from hasmap of a1 and print 
+
+
+Given two arrays of integers, $a1$ and $a2$, your task is to find and print the elements that are common to both arrays.
+
+
+
+Gemini said
+Based on the logic and code provided in the previous steps, the problem statement for Get Common Elements - 1 can be defined as follows:
+
+Problem Statement: Get Common Elements - 1
+Given two arrays of integers, a1 and a2, your task is to find and print the elements that are common to both arrays.
+
+Rules and Constraints
+Unique Output: Even if a common element appears multiple times in both arrays, it should only be printed once in the final output.
+
+Sequence: The common elements must be printed in the order in which they first appear in the second array (a2).
+
+Efficiency: The solution should ideally use a HashMap to achieve linear time complexity.
+
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+
+        // Input for the first array (a1)
+        int n1 = scn.nextInt();
+        int[] a1 = new int[n1];
+        for (int i = 0; i < a1.length; i++) {
+            a1[i] = scn.nextInt();
+        }
+
+        // Input for the second array (a2)
+        int n2 = scn.nextInt();
+        int[] a2 = new int[n2];
+        for (int i = 0; i < a2.length; i++) {
+            a2[i] = scn.nextInt();
+        }
+
+        // HashMap to store unique elements of a1
+        HashMap<Integer, Integer> hm = new HashMap<>();
+        for (int val : a1) {
+            if (hm.containsKey(val)) {
+                int of = hm.get(val);
+                int nf = of + 1;
+                hm.put(val, nf);
+            } else {
+                hm.put(val, 1);
+            }
+        }
+
+        // Printing common elements in the order they appear in a2
+        for (int val : a2) {
+            if (hm.containsKey(val)) {
+                System.out.println(val);
+                // Removing the key ensures it is only printed once
+                hm.remove(val); 
+            }
+        }
+    }
+}
+
+
+
+
+***********************************************************************
+
+Get Common Element 2 - Question 
+
+
+
+a1    1   1   2    2    2      3    5
+
+a2    1   1    1    2    2      4  
+5
+
+
+ouput   1  1   2   2    5
+
+
+
+Gemini said
+Based on the input and output you provided, this is the problem statement for Get Common Elements - 2. It differs from the previous version because it tracks the frequency of intersections rather than just the existence of a common element.
+
+Problem Statement: Get Common Elements - 2
+Given two arrays of integers, a1 and a2, your task is to find and print the common elements based on their frequency in both arrays.
+
+Rules and Constraints
+Frequency-Based Output: An element should be printed as many times as it appears in the intersection of both arrays. For example, if '1' appears twice in a1 and three times in a2, it should be printed exactly twice.
+
+Sequence: The common elements must be printed in the order they appear in the second array (a2).
+
+Efficiency: Use a HashMap to maintain the count of elements in a1 to ensure the solution is efficient.
+
+
+
+
+
+Sol ... frequency map me frequency 1 se kam kar denge
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+
+        // Input for the first array (a1)
+        int n1 = scn.nextInt();
+        int[] a1 = new int[n1];
+        for (int i = 0; i < a1.length; i++) {
+            a1[i] = scn.nextInt();
+        }
+
+        // Input for the second array (a2)
+        int n2 = scn.nextInt();
+        int[] a2 = new int[n2];
+        for (int i = 0; i < a2.length; i++) {
+            a2[i] = scn.nextInt();
+        }
+
+        // Frequency Map for array a1
+        HashMap<Integer, Integer> fmap = new HashMap<>();
+        for (int val : a1) {
+            if (fmap.containsKey(val)) {
+                int oldFreq = fmap.get(val);
+                int newFreq = oldFreq + 1;
+                fmap.put(val, newFreq);
+            } else {
+                fmap.put(val, 1);
+            }
+        }
+
+        // Checking intersection with a2 while maintaining frequency
+        for (int val : a2) {
+            if (fmap.containsKey(val) && fmap.get(val) > 0) {
+                System.out.println(val);
+                int oldFreq = fmap.get(val);
+                int newFreq = oldFreq - 1;
+                fmap.put(val, newFreq);
+            }
+        }
+    }
+}
+
+
+************************************************************************
+
+Longest Consecutive Sequence - Question | Hashmap and Heap 
+
+
+
+
+array
+
+
+10   5    9   1 11     8     6      15       3     12     2
+
+
+
+1 2 3
+
+5 6
+
+8 9 10 11 12
+
+
+15
+
+
+print legth of maximum subequence
+
+
+
+if there is tie between 2 array 
+
+print the one which having starting point first place 
+
+
+
+make hashmap of kind Integer and boolean
+
+
+sabki value true se intialize kar do which denotes ki ye particular element sequece ka starting point 
+
+
+
+now 
+
+
+
+
+2nd loop run krega  hum check krenge array ka current element se ek kam wala hashmap me h ki nahi  agar ek kam h to us wale ki value false kar denge
+
+
+
+
+last me hash map me wahi bachega jo wakai me kisi sequence ka starting point ho
+
+
+
+now jis jis ki value true h uske liye check karenge usse ek bada h ki nhi jab tak ek bada milgya array me store krte jao
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+        
+        // Reading the array size and elements
+        int n = scn.nextInt();
+        int[] arr = new int[n];
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] = scn.nextInt();
+        }
+
+        // Step 1: Assume every element is the start of a sequence
+        HashMap<Integer, Boolean> map = new HashMap<>();
+        for (int val : arr) {
+            map.put(val, true);
+        }
+
+        // Step 2: If (val - 1) exists, then 'val' cannot be the start of a sequence
+        for (int val : arr) {
+            if (map.containsKey(val - 1)) {
+                map.put(val, false);
+            }
+        }
+
+        // The elements still marked 'true' in the map are the valid starting points.
+               
+
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+        Scanner scn = new Scanner(System.in);
+        
+        // Reading array input
+        int n = scn.nextInt();
+        int[] arr = new int[n];
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] = scn.nextInt();
+        }
+
+        // Step 1: Initialize all elements as potential sequence starts
+        HashMap<Integer, Boolean> map = new HashMap<>();
+        for (int val : arr) {
+            map.put(val, true);
+        }
+
+        // Step 2: Filter starts—if (val-1) exists, val cannot be the start
+        for (int val : arr) {
+            if (map.containsKey(val - 1)) {
+                map.put(val, false);
+            }
+        }
+
+        // Step 3: Find the longest sequence starting from identified points
+        int msp = 0; // maximum start point
+        int ml = 0;  // maximum length
+
+        for (int val : arr) {
+            if (map.get(val) == true) { // check if it's a valid start point
+                int tl = 1;      // temporary length
+                int tsp = val;   // temporary start point
+
+                // Count consecutive elements
+                while (map.containsKey(tsp + tl)) {
+                    tl++;
+                }
+
+                // Update global maximums
+                if (tl > ml) {
+                    msp = tsp;
+                    ml = tl;
+                }
+            }
+        }
+
+        // Step 4: Print the longest sequence
+        for (int i = 0; i < ml; i++) {
+            System.out.println(msp + i);
+        }
+    }
+}
+
+
+
+
+Note here i am checking tsp +tl 
+
+
+means 5 6 7 8 so on
+
+5+1    5+2    5+3 consequetive only
+
+
+
+************************************************************************
+
+
+Introduction to Heaps 
+
+
+Priority Queque
+
+
+
+add 
+
+remove peak
+
+
+eg 
+
+
+Rank List
+
+
+Priority higher priority ko pehle bahar nikalta h 
+
+aur mechanism deta h ki choti value ko higher priority mane 
+
+ya badi value ko
+
+peak O1
+
+
+add or remove log n
+
+by default priority queque choti value ko higher priorty deta h
+
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+        // Initializing a PriorityQueue of Integers
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
+        int[] ranks = {22, 99, 3, 11, 88, 4, 1};
+
+        // Adding all elements from the array into the priority queue
+        for (int val : ranks) {
+            pq.add(val);
+        }
+
+        // Removing and printing elements until the queue is empty
+        while (pq.size() > 0) {
+            // Peek displays the element with the highest priority (lowest value)
+            System.out.println(pq.peek());
+            // Remove deletes that element from the queue
+            pq.remove();
+        }
+    }
+}
+
+
+
+
+badi  value ko higher priority dene k liye use collection.reverse 
+
+
+
+ 
+
+
+
+
+
+    }
+}
+
+
+*******************************************************************************
+
+
+How to find K Largest Elements in an Array - Question 
+
+
+
+
+
+
+
+2   10   5   17    7   18    6   4 
+
+
+
+
+k =3
+
+
+
+3 legth ka priority que bnaoo 
+
+
+__[2]_____
+
+2     10 | 
+         |
+         |
+5        |
+__________
+
+
+
+
+
+
+sabse choti highest prority pe kyki easily remove kr sake
+
+agar next element peek se bada h to use priorty queque me add krenge otherwise age badehnege
+
+
+agar next peek se chota h aage badhenge
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        
+        // Reading array size
+        int n = Integer.parseInt(br.readLine());
+        int[] arr = new int[n];
+
+        // Filling the array
+        for (int i = 0; i < n; i++) {
+            arr[i] = Integer.parseInt(br.readLine());
+        }
+
+        // Reading k
+        int k = Integer.parseInt(br.readLine());
+
+        // Logic to find K largest elements
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
+        for (int i = 0; i < arr.length; i++) {
+            if (i < k) {
+                pq.add(arr[i]);
+            } else {
+                if (arr[i] > pq.peek()) {
+                    pq.remove();
+                    pq.add(arr[i]);
+                }
+            }
+        }
+
+        // Printing the K largest elements
+        while (pq.size() > 0) {
+            System.out.println(pq.remove());
+        }
+    }
+}
+
+
+
+************************************************************************
+
+
+
+How to Sort a nearly Sorted Array - Question 
+
+
+
+1 2 3 4 5 6 7 8 9
+
+2 3 1 4 6 7  5 8 9
+
+
+
+K=2
+
+
+each element is atmost 2 left or right 
+
+3 size ka slot lo
+
+
+usme ek ek element ghusate jao 
+
+
+jo sabse min elemnt h print krdo 
+
+
+aur slot min heap rahega 
+
+import java.io.*;
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        
+        // 1. Input: Size of array
+        int n = Integer.parseInt(br.readLine());
+        int[] arr = new int[n];
+
+        // 2. Input: Array elements
+        for (int i = 0; i < n; i++) {
+            arr[i] = Integer.parseInt(br.readLine());
+        }
+
+        // 3. Input: Value of k
+        int k = Integer.parseInt(br.readLine());
+        
+        // 4. Create a PriorityQueue (Min-Heap)
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
+        
+        // 5. Add the first k+1 elements to the heap
+        for (int i = 0; i <= k; i++) {
+            pq.add(arr[i]);
+        }
+
+        // 6. Process the remaining elements
+        for (int i = k + 1; i < arr.length; i++) {
+            // Remove the smallest and print it
+            System.out.println(pq.remove());
+            // Add the next element from the array
+            pq.add(arr[i]);
+        }
+
+        // 7. Empty the heap for the final elements
+        while (pq.size() > 0) {
+            System.out.println(pq.remove());
+        }
+    }
+}
+
+
+
+************************************************************************
+
+Median Priority Queue - Question | Hashmap and Heap | 
+
+
+
+add 10
+
+add 20
+
+add 30
+
+
+
+peak --return median
+
+
+add 40
+
+
+peek --20 ,30 return smaller element
+
+
+add 5
+
+add 50
+
+
+add 70
+
+
+
+peek--return median
+
+
+
+remove peek only
+
+
+
+************************************************************************
+
+odd number of element 
+
+
+--unique median
+
+
+even 2 median
+
+
+l--->smaller half of data
+
+
+
+r==>graeter half of data
+
+
+
+l-->max priority queque
+
+
+r--min priority queque
+
+
+**********************************************************************
+
+
+
+
+
+Merge K sorted Lists - Question | Hashmap and Heap | Data Structure and Algorithms in JAVA
+
+
+
+
+Group 1: 10, 20, 30, 40, 50
+Group 2: 5, 7, 9, 11, 19, 55, 57
+Group 3: 1, 2, 3
+Group 4: 32, 39
+
+
+
+these sorted arrays are give merge this
+
+
+
+
+
+ek priorty ek lenge
+
+
+
+sab array k first element ko
+
+priority queq me dalenge 
+
+
+
+do pop
+
+
+jis list ka banda priorty queue me h next term me usse add krenge
+
+
+
+
+
+
+jahir si baat h iske liye class use krna padega
+
+
+
+    public static class Pair {
+        int li;
+        int di;
+        int val;
+
+        Pair(int li, int di, int val) {
+            this.li = li;
+            this.di = di;
+            this.val = val;
+        }
+    }
+
+
+
+
+li means kis list index --> kis list k ho tum
+
+
+di means tumhara data index kya h
+
+
+val means value
+
+
+
+public static class Pair implements Comparable<Pair> {
+    int li;
+    int di;
+    int val;
+
+    Pair(int li, int di, int val) {
+        this.li = li;
+        this.di = di;
+        this.val = val;
+    }
+
+    @Override
+    public int compareTo(Pair o) {
+        return this.val - o.val;
+    }
+}
+
+
+
+
+
+public static ArrayList<Integer> mergeKSortedLists(ArrayList<ArrayList<Integer>> lists) {
+    ArrayList<Integer> rv = new ArrayList<>();
+
+    PriorityQueue<Pair> pq = new PriorityQueue<>();
+    for (int i = 0; i < lists.size(); i++) {
+        Pair p = new Pair(i, 0, lists.get(i).get(0));
+        pq.add(p);
+    }
+
+    while (pq.size() > 0) {
+        Pair p = pq.remove();
+        rv.add(p.val);
+        p.di++;
+
+        if (p.di < lists.get(p.li).size()) {
+            p.val = lists.get(p.li).get(p.di);
+            pq.add(p);
+        }
+    }
+
+    return rv;
+}
+
+
+
+
+
+
+**********************************************************************
+
+
+
+Write Priority Queue using Heap- Question | Hashmap and Heap | Data Structure and Algorithms in JAVA
+
+
+
+
+
+PQ
+
+
+
+
+add
+
+
+remove
+
+
+peek
+
+
+
+size
+
+
+
+
+peek---high priority element
+
+
+
+remove ---remove high priority and return it 
+
+
+
+
+
+
+Let say we are using link list 
+
+
+
+
+10->20->5->30->2->1->7
+
+
+add---O(1)
+
+peek---O(n)
+
+
+removO(n)
+
+
+
+
+
+S2
+
+
+doodh kr add krenge
+
+
+Add--On
+
+
+
+so n element k liye nsquare
+
+
+
+
+S3
+
+
+Heap has two property 
+
+
+Heap order property HOP 
+
+
+Complete Binary Tree Propert CBT
+
+
+
+
+HOP--->Parent has higher priority
+
+
+
+Heap is binary tree
+
+
+
+                          10
+
+                    20          30
+
+          40            50   60      70
+
+     80        90                          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CBT
+
+
+
+tree k h-1 level poore bhare hone chahiye 
+
+
+
+aur akhiri level   left se bharna start krega
+
+
+
+************************************************************************
+
+
+LEVEL2
+
+
+
+Introduction to Hashmaps and Heaps | Find Number of Employees under every Employee
+
+
+Employee Manager
+A - C
+B - C
+C - F
+D - E
+E - F
+F - F
+
+
+
+
+
+
+
+we can represnt it in tree
+
+          F
+  C                 E    
+
+
+A     B          D
+
+
+
+
+
+post me traverse krte aao 
+
+
+tree can be represented like this 
+
+HashMap<String, HashSet<String>> tree = new HashMap<>(); String ceo = "";
+
+
+
+so we can represent tree like this 
+
+
+M -> [C, E]
+F -> [A, B]
+C -> [D]
+E -> [C]
+A -> []
+B -> []
+
+
+
+where left side denotes manager and right side denotes employee 
+
+
+\
+In Java, a HashSet is a collection that stores only unique elements — duplicates are automatically removed. It’s part of the Collections Framework and implements the Set interface.
+
+
+
+
+
+private static void findCount(HashMap<String, String> map) {
+    HashMap<String, HashSet<String>> tree = new HashMap<>();
+    String ceo = "";
+
+    for (String emp : map.keySet()) {
+        String man = map.get(emp);
+
+        if (man.equals(emp)) {
+            ceo = man;
+        } else {
+            if (tree.containsKey(man)) {
+                HashSet<String> emps = tree.get(man);
+                emps.add(emp);
+            } else {
+                HashSet<String> emps = new HashSet<>();
+                emps.add(emp);
+                tree.put(man, emps);
+            }
+        }
+    }
+}
+
+
+
+
+So we are given hashmap of employees and managers 
+
+
+
+
+
+
+Key is employee value is manager
+
+
+
+private static void findCount(HashMap<String, String> map) {
+    HashMap<String, HashSet<String>> tree = new HashMap<>();
+    String ceo = "";
+
+    for (String emp : map.keySet()) {
+        String man = map.get(emp);
+        
+// if person reports himself then its CEO
+        if (man.equals(emp)) {
+            ceo = man;
+        } else {
+
+//if tree which we are already builing and have our particular key then add employee inside the hoashmap of same
+            if (tree.containsKey(man)) {
+                HashSet<String> emps = tree.get(man);
+                emps.add(emp);
+            } else {
+
+//otherwise add it as new key value pair
+                HashSet<String> emps = new HashSet<>();
+                emps.add(emp);
+                tree.put(man, emps);
+            }
+        }
+    }
+
+//we will save manager and their employees here
+
+HashMap<String, Integer> result = new HashMap<>(); 
+//to get size of array
+getSize(tree, ceo, result);
+}
+
+
+
+
+public static int getSize(HashMap<String, HashSet<String>> tree, String man, HashMap<String, Integer> result) {
+
+//if no one reports then add 1 because its just employee
+    if (!tree.containsKey(man)) {
+
+       //0 against himself because no ones reports him
+        result.put(man, 0);
+        return 1;
+    }
+
+    int sz = 0;
+
+    for (String emp : tree.get(man)) {
+        int cs = getSize(tree, emp, result);
+        sz += cs;
+    }
+
+    result.put(man, sz);
+    return sz + 1;
+}
+
+
+************************************************************************************************************************************************************************************************************************************************************************************************************************
+
+Reconstruct Itinerary using Hashmaps | Find Itinerary from Tickets using Hashmaps
+
+
+
+4 
+
+Chennai -> Bangalore
+Bombay -> Delhi
+Goa -> Chennai
+Delhi -> Goa
+
+
+
+using this tell banda kha se kha jayega
+
+
+
+Goa -->Chennai
+
+
+
+what is original soure
+
+
+
+hasmap <string ,bool>
+
+
+1->iterate over given hashmap
+
+
+1st column is source aur ye pehle se hashmap me nahi pada h to this can be staring point
+
+
+2nd column represents destination to hum ise false value deke put kr lenge
+
+
+
+agar humare hashmap me wo value pehle se padi huyi h to uske samne ka false kr denge
+
+
+so finally hume ek starting point mil jayega
+
+
+
+staring roaming from original hashmap 
+
+
+uske samne jo pada h wo humara next source ban jayega
+
+
+
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scn = new Scanner(System.in);
+        int noofpairs_src_des = scn.nextInt();
+        HashMap<String, String> map = new HashMap<>();
+
+        for (int i = 0; i < noofpairs_src_des; i++) {
+            String s1 = scn.next();
+            String s2 = scn.next();
+            map.put(s1, s2);
+        }
+
+        // write your code here
+
+        HashMap<String, Boolean> psrc = new HashMap<>();
+        for (String src : map.keySet()) {
+
+        
+            String dest = map.get(src);
+             // for every destination put potential sorce as false
+            psrc.put(dest, false);
+            //if source is already not there then only put inside map and mark as true
+            if (!psrc.containsKey(src)) {
+                psrc.put(src, true);
+            }
+        }
+
+
+
+//so we will get our starting sorce here 
+       String src = "";
+for (String pot : psrc.keySet()) {
+    Boolean val = psrc.get(pot);
+    if (val == true) {
+        src = pot;
+        break;
+    }
+}
+
+
+//from starting sorce start iterating and make destination as new source 
+while (true) {
+    if (map.containsKey(src)) {
+        System.out.print(src + " -> ");
+        src = map.get(src);
+    } else {
+        System.out.print(src + ".");
+        break;
+    }
+}
+
+
+
+
+}
+
+
+***********************************************************************************************************************************************************************************************************************************************************************************************************************
+
+
+Check if Array Pairs are Divisible by K | Hashmap Interview Questions Explained
+
+
+
+int[] arr = {56, 22, 34, 12, 78, 11, 98, 69};
+
+
+
+K=10
+
+
+for every element of array is there pair exist which is divisible by 10
+
+
+12       78
+10n+2     10m+8
+
+
+10n+10m+10
+
+
+
+in generic 
+
+
+do number ka pair hokar apas me divide hone k liye jaruring h unke remainders v apas me add hokar divide ho jaye
+
+
+kn+x     km+(k-x)
+
+
+
+2nd case numbers are completely divisible by given number
+
+
+so both elements should have 0 remainder
+
+
+so divide array by given element and create remainder array 
+
+
+now start creating frequency map for every element 
+
+
+so x and k-x element ki frequjency same honi chahiye
+
+
+k/2 element ki even frequency honi chahiye
+
+
+
+also 0 frequncy must be even
+
+
+
+
+public static void solution(int[] arr, int k) {
+    HashMap<Integer, Integer> rfmap = new HashMap<>();
+
+    for (int val : arr) {
+        int rem = val % k;
+        
+        //agar fmap me nahi h to 0 put kar do 
+        int of = rfmap.getOrDefault(rem, 0);
+       // agar nahi to frequency kr doge
+        rfmap.put(rem, of + 1);
+    }
+
+for (int val : arr) {
+    int rem = val % k;
+
+    if (rem == 0) {
+        int fq = rfmap.get(rem);
+        if (fq % 2 == 1) {
+            System.out.println(false);
+            return;
+        }
+    } else if (2 * rem == k) { // special case for k/2
+        int fq = rfmap.get(rem);
+        if (fq % 2 == 1) {
+            System.out.println(false);
+            return;
+        }
+    } else {
+        int fq = rfmap.get(rem);
+        int ofq = rfmap.get(k - rem);
+        if (fq != ofq) {
+            System.out.println(false);
+            return;
+        }
+    }
+}
+
+System.out.println(true);
+
+
+
+}
+
+
+
+************************************************************************************************************************************************************************************************************************************************************************************************************************
+
+Distinct Elements in Windows of Size K | Hashmaps Interview Questions
+
+
+
+acquire  release kind of question 
+
+
+
+int[] arr = {2, 5, 5, 6, 3, 2, 3, 2, 4, 5, 2, 2, 2, 2, 3, 6};
+
+
+You are given an integer array and a window size k. For each contiguous subarray (window) of size k, determine the number of distinct elements present in that window.
+
+Example
+Input:
+
+Code
+arr = {2, 5, 5, 6, 3, 2, 3, 2, 4, 5, 2, 2, 2, 2, 3, 6}
+k = 4
+Output:
+
+Code
+Window [2, 5, 5, 6] → 3 distinct  
+Window [5, 5, 6, 3] → 3 distinct  
+Window [5, 6, 3, 2] → 4 distinct  
+Window [6, 3, 2, 3] → 3 distinct  
+... and so on
+Constraints
+1 <= arr.length <= 10^5
+
+1 <= k <= arr.length
+
+Elements can be any integers.
+
+
+
+k-1 tak k element ko acquire kr lo frequency increase karo
+
+
+kth elemt acquire 
+
+
+
+print size of hasmap
+
+now 
+
+
+we need to acuquire k+1 th element to do that 
+
+
+first wala element jo h uski frequecy kam kar do agar 0 h to remove it 
+
+
+and aquire next element
+
+
+
+now we are reducing frequency kkykin humare window slide kar rhi h 
+
+so let say
+
+
+-------
+2 2 3 4 5
+  -------
+
+
+is window me ek 2 h 
+
+
+aur upar wale me 2 2 h so frequency reduce hogi 
+
+
+Note maximum number of distinct element == size of window
+
+
+acquire [print release 
+
+
+
+note humesha window k first element ko hum remove kar rhe h 
+
+
+
+public static ArrayList<Integer> solution(int[] arr, int k) {
+    ArrayList<Integer> list = new ArrayList<>();
+    HashMap<Integer, Integer> map = new HashMap<>();
+
+    int i = 0;
+    int j = -1;
+
+    // preload first k-1 elements
+    while (i <= k - 2) {
+        map.put(arr[i], map.getOrDefault(arr[i], 0) + 1);
+        i++;
+    }
+
+    // sliding window
+    while (i < arr.length) {
+        // acquire
+        map.put(arr[i], map.getOrDefault(arr[i], 0) + 1);
+
+        // work
+        list.add(map.size());
+
+        // release
+        int freq = map.get(arr[j + 1]);
+        if (freq == 1) {
+            map.remove(arr[j + 1]);
+        } else {
+            map.put(arr[j + 1], freq - 1);
+        }
+
+        i++;
+        j++;
+    }
+
+    return list;
+}
+
+
+
+***********************************************************************
+public static ArrayList<Integer> solution(int[] arr, int k) {
+    ArrayList<Integer> list = new ArrayList<>();
+    HashMap<Integer, Integer> map = new HashMap<>();
+
+    int i = 0;
+    while (i < k - 2) {
+        map.put(arr[i], map.getOrDefault(arr[i], 0) + 1);
+        i++;
+    }
+
+    i--;
+    int j = -1;
+
+    // sliding window
+    while (i < arr.length - 1) {
+        // acquire
+        i++;
+        map.put(arr[i], map.getOrDefault(arr[i], 0) + 1);
+
+        // work
+        list.add(map.size());
+
+        // release
+        j++;
+        int freq = map.get(arr[j]);
+        if (freq == 1) {
+            map.remove(arr[j]);
+        } else {
+            map.put(arr[j], freq - 1);
+        }
+    }
+
+    return list;
+}
+
+
+
+
+Largest Subarray with 0 Sum | Hashmap & Heaps | Data Structure & Algorithms
+
+
+
+int[] arr = {2, 8, -3, -5, 2, -4, 6, 1, 2, 1, -3, 4};
+
+
+
+Again sliding window type ka question
+
+
+ek window bnate chale jayenge aur sum add  krte rahenge 
+
+aur agar kuch point k baad sum repeat ho gya then 
+we will 
+get a sub array jiske bich ka sum 0 ho rha h 
+
+
+public static void main(String[] args) {
+    Scanner scn = new Scanner(System.in);
+    int[] arr = new int[scn.nextInt()];
+
+    for (int i = 0; i < arr.length; i++) {
+        arr[i] = scn.nextInt();
+    }
+
+    System.out.println(solution(arr));
+}
+
+
+
+
+public static int solution(int[] arr) {
+    HashMap<Integer, Integer> map = new HashMap<>();
+    int mlen = 0;
+
+    int i = -1;
+    int sum = 0;
+    map.put(sum, i);
+
+    while (i < arr.length - 1) {
+        i++;
+        sum += arr[i];
+
+        if (!map.containsKey(sum)) {
+            map.put(sum, i);
+        } else {
+            int len = i - map.get(sum);
+            if (len > mlen) {
+                mlen = len;
+            }
+        }
+    }
+
+    return mlen;
+}
+
+
+
+************************************************************************
+
+
+
+
+Count of Zero Sum Subarray using Hashmaps | Hashmap Interview Questions
+
+
+
+
+same prefix sum 
+
+
+
+
+
+
+
+just do prefix sum
+
+
+
+
+
+create frequecy 
+
+
+
+
