@@ -2752,6 +2752,17 @@ int top() {
 
 
 
+Queue to Stack Adapter - Push Efficient | Question
+
+
+QUEQUE IS FIFO 
+STACK IS LIFO
+
+
+push 40
+push 30
+push 20
+push 10
 
 
 
@@ -2763,7 +2774,321 @@ int top() {
 
 
 
+push---just keep on adding in queqie
 
+
+
+
+
+pop---it should give  40 and reove it 
+
+
+top--->top most elemnt 
+
+
+40 
+
+so to achieve it main queque se khali karke 
+
+sab dusre queue me dal do jab tak ek hi element na bache capture krk return krdo 
+
+
+
+then last me fir sab helper se nikalkr main queque me add krdo
+
+
+int top() {
+    if (size() == 0) {
+        System.out.println("Stack underflow");
+        return -1;
+    } else {
+        while (mainQ.size() > 1) {
+            helperQ.add(mainQ.remove());
+        }
+
+        int val = mainQ.remove();
+        helperQ.add(val);
+
+        while (helperQ.size() > 0) {
+            mainQ.add(helperQ.remove());
+        }
+
+        return val;
+    }
+}
+
+
+
+
+
+
+int pop() {
+    if (size() == 0) {
+        System.out.println("Stack underflow");
+        return -1;
+    } else {
+        while (mainQ.size() > 1) {
+            helperQ.add(mainQ.remove());
+        }
+
+        int val = mainQ.remove();
+
+        while (helperQ.size() > 0) {
+            mainQ.add(helperQ.remove());
+        }
+
+        return val;
+    }
+}
+
+
+**************************************************************************************
+
+Stack to Queue Adapter - Remove Efficient | Question
+
+
+
+stack given 
+
+make it queque
+
+
+
+here mains and helpers is stack
+
+
+void add(int val) {
+    while (mainS.size() > 0) {
+        helperS.push(mainS.pop());
+    }
+
+    mainS.push(val);
+
+    while (helperS.size() > 0) {
+        mainS.push(helperS.pop());
+    }
+}
+
+int remove() {
+    if (size() == 0) {
+        System.out.println("Queue underflow");
+        return -1;
+    } else {
+        return mainS.pop();
+    }
+}
+
+
+********************************************************************************************
+Stack to Queue Adapter - Add Efficient | Question
+
+
+
+add push inside in main stack
+
+
+peek -->sare element nikal kr dusre queq me add kr do
+
+
+int peek() {
+    if (size() == 0) {
+        System.out.println("Queue underflow");
+        return -1;
+    } else {
+        while (mainS.size() > 1) {
+            helperS.push(mainS.pop());
+        }
+
+        int val = mainS.pop();
+        helperS.push(val);
+
+        while (helperS.size() > 0) {
+            mainS.push(helperS.pop());
+        }
+
+        return val;
+    }
+}
+
+
+
+
+*************************************************************************************
+
+Two Stacks in an Array - Question
+
+
+n is lenth of array 
+
+
+in that array only we have to maintain two stack
+
+
+so in this case maintain two pointer
+
+ts1
+and ts2 
+
+
+ts1 array[0] ko point krenga 
+
+aur ts2 arr[length-1]
+
+
+Problem Statement:
+
+Implement two stacks in a single array.  
+Both stacks should grow in opposite directions to make full use of the array space.  
+You need to provide the following operations for each stack:
+
+1. push1(int val)  -> Push element into Stack1
+2. push2(int val)  -> Push element into Stack2
+3. pop1()          -> Pop element from Stack1
+4. pop2()          -> Pop element from Stack2
+5. display1()      -> Display elements of Stack1
+6. display2()      -> Display elements of Stack2
+
+Constraints:
+- If Stack1 and Stack2 collide (no space left), print "Stack overflow".
+- If a stack is empty during pop, print "Stack underflow".
+
+
+
+
+
+void push1(int val) {
+    if (tos2 == tos1 + 1) {
+        System.out.println("Stack overflow");
+    } else {
+        tos1++;
+        data[tos1] = val;
+    }
+}
+
+
+
+
+void push2(int val) {
+    if (tos2 == tos1 + 1) {
+        System.out.println("Stack overflow");
+    } else {
+        tos2--;
+        data[tos2] = val;
+    }
+}
+
+
+
+int size1() {
+    return tos1 + 1;
+}
+
+int size2() {
+    return data.length - tos2;
+}
+
+
+
+
+*********full code 
+
+
+public class Main {
+
+    public static class TwoStack {
+        int[] data;
+        int tos1;
+        int tos2;
+
+        public TwoStack(int cap) {
+            data = new int[cap];
+            tos1 = -1;
+            tos2 = data.length;
+        }
+
+        void push1(int val) {
+            if (tos2 == tos1 + 1) {
+                System.out.println("Stack overflow");
+            } else {
+                tos1++;
+                data[tos1] = val;
+            }
+        }
+
+        void push2(int val) {
+            if (tos2 == tos1 + 1) {
+                System.out.println("Stack overflow");
+            } else {
+                tos2--;
+                data[tos2] = val;
+            }
+        }
+
+        int pop1() {
+            if (tos1 == -1) {
+                System.out.println("Stack underflow");
+                return -1;
+            } else {
+                int val = data[tos1];
+                tos1--;
+                return val;
+            }
+        }
+
+        int pop2() {
+            if (tos2 == data.length) {
+                System.out.println("Stack underflow");
+                return -1;
+            } else {
+                int val = data[tos2];
+                tos2++;
+                return val;
+            }
+        }
+
+        int size1() {
+            return tos1 + 1;
+        }
+
+        int size2() {
+            return data.length - tos2;
+        }
+
+        void display1() {
+            for (int i = tos1; i >= 0; i--) {
+                System.out.print(data[i] + " ");
+            }
+            System.out.println();
+        }
+
+        void display2() {
+            for (int i = tos2; i < data.length; i++) {
+                System.out.print(data[i] + " ");
+            }
+            System.out.println();
+        }
+    }
+
+    public static void main(String[] args) {
+        TwoStack ts = new TwoStack(10);
+
+        ts.push1(5);
+        ts.push1(10);
+        ts.push2(20);
+        ts.push2(30);
+
+        ts.display1(); // Output: 10 5
+        ts.display2(); // Output: 30 20
+
+        System.out.println(ts.pop1()); // Output: 10
+        System.out.println(ts.pop2()); // Output: 30
+
+        ts.display1(); // Output: 5
+        ts.display2(); // Output: 20
+    }
+}
+
+*************************************************************************************
 
 
 
